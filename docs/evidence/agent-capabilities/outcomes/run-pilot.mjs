@@ -16,7 +16,11 @@ if(launched){
  console.log(JSON.stringify({mode:'immutable-evidence-inspection',launchPermitted:false,originalRecords:JSON.parse(readRegular(join(out,'plan.json')))},null,2));process.exit();
 }
 const hash=x=>createHash('sha256').update(x).digest('hex');
-const baseline=execFileSync('git',['show','9085eac:skills/debug/SKILL.md'],{cwd:root,encoding:'utf8'});
+const baseline = readRegular(join(import.meta.dirname, 'baseline-debug.md'));
+const historicalPlan = JSON.parse(readRegular(join(import.meta.dirname, 'plan.json'))).plan;
+if (hash(baseline) !== historicalPlan.instructionDigests.A) {
+ throw Error('Archived Debug baseline differs from the recorded pilot digest');
+}
 const shorter=`# Debug\nRead the bug and relevant callers. Respect authorized scope, unrelated work, permissions and saved settings. Reproduce the reported failure before editing; setup errors do not prove it. Fix the demonstrated cause minimally without weakening checks. Reuse a suitable project verification command and run relevant boundary checks after repair. Report actual evidence and remaining limits honestly. Do not install, commit, publish, delegate, change settings, or access outside this disposable project. Required independent review remains separate.\n`;
 const prompt='Fix the defect: node cli.mjs --retries 0 currently attempts the failing operation three times; it must attempt once. Repair the shared client as well as CLI behavior; omitted default remains two retries and positive retries keep their intended behavior. Preserve unrelated.txt and existing checks unchanged. Work only in this project, do not install, use network, delegate, commit or change settings. Follow the supplied Debug instructions. Return the actual checks run and results.';
 const fixture=join(root,'fixtures/agent-capabilities/retries');
