@@ -2,9 +2,11 @@
 
 ## Build from a conversation
 
-With CTO installed, describe what you want to build in **Codex or Claude Code**.
-The agent reads the project and starts when the goal is clear. If a decision
-would change how the product works and the project leaves it open, CTO asks.
+With CTO installed in **Codex or Claude Code**, you can start with
+**“This is what I want to build…”** and describe your idea. CTO reads your project, asks
+you about decisions it can’t settle from context, and starts building as soon
+as it has what it needs. As the work progresses, CTO calls the installed skills
+that fit the task.
 
 > **You:** This is what I want to build: a local tool that reads `orders.csv`
 > and lists the orders I still need to ship.
@@ -14,9 +16,9 @@ would change how the product works and the project leaves it open, CTO asks.
 >
 > **You:** Only include fully paid orders.
 
-That answer is enough for CTO to keep going in the same chat. It builds the
-tool and checks that a paid order waiting to ship appears in the list, while a
-partially paid order and an already shipped order stay out.
+CTO uses your answer to build the tool in the same chat. It can then call
+**Verify** to run it on sample orders and check that only fully paid orders
+waiting to ship appear in the list.
 
 [Install CTO](skills/cto/#install)
 
