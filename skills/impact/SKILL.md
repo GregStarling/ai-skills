@@ -1,10 +1,11 @@
 ---
 name: impact
 description: >-
-  Review the focused impact of a named change: follow relevant callers and
-  contracts, identify the decisive compatibility assumption and the smallest
-  useful executable probe. Use for /impact, $impact, or a focused blast-radius
-  question. Do not use for a whole-repository audit or automatic implementation.
+  Checks whether a change preserves compatibility for existing callers, saved
+  data, or public contracts. Use when someone asks what a change could break
+  or whether an older client or file still works with the new version, including
+  a compatibility check during a CTO build. Also use for /impact or $impact.
+  Keep the check scoped to the named change.
 ---
 
 # Impact
