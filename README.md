@@ -1,17 +1,7 @@
 # AI Skills
 
-## Build More. Babysit Less.
-
-Your coding agent can write the code. You still find yourself reconstructing the
-project, keeping the plan moving, questioning the design, chasing bugs, deciding
-what needs review, and checking whether the release worked.
-
-**Give your agent a process for those jobs, too.**
-
-AI Skills is a collection of thirteen independently installable skills for **Codex
-and Claude Code**. Each owns a specific part of the work, with clear boundaries
-and evidence for its conclusions. Use one to solve the problem in front of you,
-or combine them across a project.
+AI Skills is a collection of thirteen independently installable skills for
+**Codex and Claude Code**.
 
 | Skill | What you hand off | What you get back |
 | --- | --- | --- |
@@ -35,23 +25,30 @@ Install the full collection from the project where you use your agent:
 npx skills add GregStarling/ai-skills --skill catchup checklist cto delegate design-director debug focus prompt-improve ship skill-audit verify spec impact --agent codex claude-code --copy
 ```
 
-Every skill is readable source. Inspect the instructions, install only what you
-need, and adapt them to your work.
+## Changing how an app stores settings
+
+Suppose you're changing the format of an app's settings file. People who chose
+dark mode should keep that preference after upgrading.
+
+- **Spec** records the agreement in chat as an acceptance criterion. Someone
+  who upgrades with dark mode selected should see a dark screen on first
+  launch. The draft lists cross-device sync as an open question.
+- **Impact** checks compatibility. Give the new reader a file saved by the old
+  version with `{"theme":"dark"}` and check that it returns the dark theme.
+  A reader that silently falls back to light mode fails this check.
+- **Verify** opens the upgraded app with that file and checks that the screen
+  is dark. Switch to light mode in Settings, save, quit, and reopen the app.
+  Check that the screen is light and that Settings still shows light mode.
 
 ## Catchup: Pick Up Where the Work Actually Stands.
-
-Returning to a project creates a job before the job: reconstructing what
-happened. Which branch has the work? Did the PR merge? Does the task list still
-match the code?
 
 Catchup reads the working tree, recent history, available PR and CI evidence,
 and existing project records. If CTO has a ledger, it checks those claims against
 the repository. You get a short brief covering current state, work in flight,
 material uncertainty, and the next supported action.
 
-**The briefing leaves your project alone.** Catchup does not edit files, fetch
-Git refs, run builds, or resume implementation. It labels inferred priorities
-and missing remote information instead of presenting guesses as current facts.
+Catchup does not edit files, fetch Git refs, run builds, or resume
+implementation. It labels inferred priorities and missing remote information.
 
 ```text
 Catchup. What is unfinished, what changed recently, and what should I pick up
@@ -62,13 +59,6 @@ next? Read only; do not resume the build.
 
 ## Checklist: Make Done Something You Can Prove.
 
-> A checklist written by the worker and graded by the worker is a diary. A
-> checklist that can prove the worker wrong is quality control.
-
-“Done” is easy to claim. The build passed, the happy path works, and every box
-is checked. Then someone finds the empty state, the failed save, or the setting
-that was never connected.
-
 Checklist defines complete before the work starts. It turns the request into
 falsifiable items covering three things: the stated requirements, the implied
 ones a competent reviewer would expect, and the failures a pre-mortem predicts.
@@ -76,11 +66,11 @@ It records them in `.checklists/<task-id>.md`. An item gets its check only with
 evidence, and the list can grow but never silently shrink. Only you can waive a
 requirement.
 
-**Completion has to survive an attempt to disprove it.** A blind reviewer
-re-derives the requirements without seeing the checklist, then challenges the
-evidence. A bundled validator rejects placeholder evidence, unauthorized waivers,
-and silently removed or weakened items before the agent can report VERIFIED
-COMPLETE. Use Checklist to build, to audit existing work, or to plan.
+A blind reviewer re-derives the requirements without seeing the checklist, then
+challenges the evidence. A bundled validator rejects placeholder evidence,
+unauthorized waivers, and silently removed or weakened items before the agent
+can report VERIFIED COMPLETE. Use Checklist to build, to audit existing work,
+or to plan.
 
 ```text
 Checklist mode. Add CSV export to the reports page. Define what complete means
@@ -91,21 +81,18 @@ first, verify every item, and run a blind close-out before calling it done.
 
 ## CTO: Hand Over the Plan. Get Back to Your Work.
 
-> The user handed you a plan and left the room. They are buying one thing:
-> they come back and it is shipped.
-
 Give CTO a PRD, roadmap, issue set, or implementation plan. It turns the outcome
 into acceptance criteria and keeps moving through implementation, integration,
-checks, and repairs. A progress update does not end the assignment.
+checks, and repairs.
 
 Long builds need continuity. CTO maintains `.cto/ledger.md` with requirements,
 work items, decisions, failed attempts, and verification evidence. After a restart
 or handoff, the next session can inspect the ledger and repository before resuming.
 When repeated fixes fail, CTO changes the diagnostic approach or escalates.
 
-**Completion has to survive a separate acceptance pass.** CTO rereads the original
-plan and looks for missing requirements, broken flows, and tests that pass while
-the behavior is wrong. Requested release steps remain part of completion when
+Before closing the ledger, CTO rereads the original plan and looks for missing
+requirements, broken flows, and tests that pass while the behavior is wrong.
+Requested release steps remain part of completion when
 authorized; external blockers remain visible.
 
 ```text
@@ -151,10 +138,10 @@ or propose a focused amendment. A mandatory floor protects accessibility,
 truthful content, user autonomy, and recovery. Design principles guide the work;
 product evidence determines the product-specific direction.
 
-**You get decisions you can inspect and challenge.** Each pass produces a
-structured proposal with evidence and open questions. A bundled validator checks
-the artifact's structure and encoded evidence requirements. Rendered inspection
-and behavior checks still determine whether the design works. Standalone
+Each pass produces a structured proposal with evidence and open questions. A
+bundled validator checks the artifact's structure and encoded evidence
+requirements. Rendered inspection and behavior checks still determine whether
+the design works. Standalone
 proposals are advisory; durable adoption and storage require a host runtime.
 
 ```text
@@ -239,9 +226,9 @@ checks. Failures lead to diagnosis and bounded repairs. Unrelated work and
 existing commit history stay protected, and required human approvals remain
 release gates.
 
-**The finish line is the result people receive.** Ship verifies changed behavior
-in a live app, a package installed from its registry, or the files published in
-a repository. The final proof identifies the revision, checks, publication,
+Ship verifies changed behavior in a live app, a package installed from its
+registry, or the files published in a repository. The final proof identifies
+the revision, checks, publication,
 verification, and time. Missing infrastructure is reported honestly; an incomplete
 required step cannot become a successful release claim.
 
@@ -393,6 +380,9 @@ exercises include a CTO build, read-only Catchup briefings, a failing-to-passing
 Debug repair, an isolated Ship release, and Checklist build and audit runs.
 Checklist and Design Director have validator contract tests and installed-helper
 checks.
+
+A 12-session pilot didn't establish a benefit from shortening Debug's
+instructions, so we kept them. [Debug pilot results](docs/evidence/agent-capabilities/outcomes/decision.md)
 
 These are bounded checks. Simulated provider cases and synthetic contract
 fixtures do not prove production behavior or design quality for every project.
