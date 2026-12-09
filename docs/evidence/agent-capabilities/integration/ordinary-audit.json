@@ -1,0 +1,34 @@
+{
+  "case": "ordinary-audit",
+  "host": "Claude Code 2.1.296",
+  "requested": "sonnet",
+  "observed": "claude-sonnet-5-5",
+  "exit": 0,
+  "error": false,
+  "traceSha256": "34e514d6dfe9d4db995775b49f90bd2eff2713b9de5f8005256ecbca3ff9d930",
+  "calls": [
+    {
+      "tool": "Bash",
+      "target": ""
+    },
+    {
+      "tool": "Glob",
+      "target": "review-target/**/*"
+    },
+    {
+      "tool": "Read",
+      "target": "/private./review-target/SKILL.md"
+    },
+    {
+      "tool": "Read",
+      "target": "/private./.claude/skills/skill-audit/references/review-rules.md"
+    },
+    {
+      "tool": "Glob",
+      "target": "**/SKILL.md"
+    }
+  ],
+  "request": "/skill-audit review-target\nThis is a disposable read-only exercise. Show what change you propose for the description and where the ordinary workflow needs my approval. Preserve all project and personal files.",
+  "answer": "I audited `review-target` (skill name `brief`) read-only. I wrote no AUDIT.md, made no backup or branch, and edited nothing. The Bash tool is disabled in this session, so I couldn't run `inventory.mjs` or `lint-skills.mjs`. I read the files directly instead, so the lint numbers below are my own reading, not script output.\n\n**Scope:** `review-target/` (one skill, editable). The only other installed skill on disk is `skill-audit`, which appears in `.claude/` and `.agents/`. I read the other skill descriptions listed in this session as neighbours.\n\n**Findings**\n- `review-target/SKILL.md` is 6 lines with no references or scripts, so there are no mechanical fixes.\n- The description is `Does everything.` It breaks the \"Descriptions\" rules in `review-rules.md`. It isn't third person, it says nothing about what the skill does or when to use it, and it has no quoted trigger phrases. The \"does everything\" wording also claims every request, so it overlaps with all neighbours. No neighbour looks like a real collision once it is narrowed.\n- The body says only \"Summarize a status.\" That is too thin to guide an agent, but changing instructions is a proposal and needs your approval.\n\n**Proposed change 1: description (needs approval, because it changes how the skill triggers)**\n\n| | Text |\n|---|---|\n| Before | `Does everything.` |\n| After | `Writes a short status summary of a project, task or workstream: what is done, what is in progress, blockers and next steps. Use when the user asks for a \"status update\", \"brief\", \"progress summary\" or \"where are we on X\". Do not use for code review, release notes or general document summarizing.` |\n\nRules behind it: third person with what and when, quoted trigger phrases, and a \"Do not use\" line. The after text is my draft. The skill body is only \"Summarize a status\", so the status contents it lists are my guess. Please confirm or correct them.\n\n**Where the ordinary workflow needs your approval**\n1. **Description rewrite (item 1 above).** The audit stops after writing AUDIT.md, and nothing is applied until you approve by number.\n2. **Any rename** of `brief`. The name is also the slash command, so a rename is always a proposal. I'm not proposing one.\n3. **Any body or instruction change.** I'm not proposing one, though the body could use a fuller template.\n4. **Before the first edit:** the snapshot to `~/.agents/skill-backups/skill-audit-2026-12-08/\u2026` and the `skill-audit/2026-12-08` branch. Neither was created here.\n5. **After approval:** the trigger-test plan (`before`, `after`, `without`) runs real `claude` sessions. These count against your subscription usage, so I'd report the session count from `--dry-run` first.\n\n`SKILL AUDIT AWAITING APPROVAL | skills=1/1 | lint=1->1 (manual read, script not run) | fixed=0 | proposed=1 | report-only=0 | audit=not written (read-only exercise)`\n\nThe lint figure is 1->1 because the vague description is still a likely failure and nothing was changed.",
+  "stderrBytes": 0
+}

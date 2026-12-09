@@ -1,0 +1,20 @@
+{
+  "spec": {
+    "files": {
+      "SKILL.md": "1bcfdaa514ce753b52c6279a7a2dc43cb3259dac32db5930f03e8f9df808cf57"
+    },
+    "external_references": [],
+    "symlinks": [],
+    "copy_workflow": "copy skills/spec/ into PROJECT/.agents/skills/spec/ (Codex) or PROJECT/.claude/skills/spec/ (Claude Code)",
+    "independent_runtime_dependencies": "none"
+  },
+  "impact": {
+    "files": {
+      "SKILL.md": "36243bebe2a8cc8fcab368f942bdf31b9f6c8ffe962968fc67a6718bacc1cc95"
+    },
+    "external_references": [],
+    "symlinks": [],
+    "copy_workflow": "copy skills/impact/ into PROJECT/.agents/skills/impact/ (Codex) or PROJECT/.claude/skills/impact/ (Claude Code)",
+    "independent_runtime_dependencies": "none"
+  }
+}

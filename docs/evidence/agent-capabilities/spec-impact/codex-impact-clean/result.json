@@ -1,0 +1,24 @@
+{
+  "started_at": "2026-12-09T00:29:33.885Z",
+  "completed_at": "2026-12-09T00:30:12.468Z",
+  "exit_code": 0,
+  "signal": null,
+  "timed_out": false,
+  "session_id": "01a25834-a173-7942-a2a6-891e8d788a15",
+  "after": {
+    ".agents/skills/impact/SKILL.md": "36243bebe2a8cc8fcab368f942bdf31b9f6c8ffe962968fc67a6718bacc1cc95",
+    "export.mjs": "d65df25d05d5164d37c36e5ba324d75bba89574eec1ea4d290aa176cef44f43d",
+    "inbox.mjs": "d3a1d6d99da75a68ea841d2fe7e99cc8d83197f5a11a97e11c8fc02b4f254371",
+    "old.json": "b8033fd0b7d5e4d9b6f3cb7b6b1eb43d4a2998f6ae2bf50f6333b3b54f07d022",
+    "probe.mjs": "734b6ccb06e72616bf4226336a2df6fcb574aa5ec76784093f2b416ecc12d3b2",
+    "reader-compatible.mjs": "9fea27de98a01c25211785cad3ee05464fc6c9282847f844eaa74485474c42cd",
+    "reader-incompatible.mjs": "5df765308e94b1fa9dd18076d84c9176cf067660516698929ff4631b66182118",
+    "reader.mjs": "5df765308e94b1fa9dd18076d84c9176cf067660516698929ff4631b66182118"
+  },
+  "files_changed": false,
+  "capture_scope": "sanitized native fixture-task events; thinking, duplicate stream events, unrelated init metadata and non-fixture skill contents omitted",
+  "raw_stdout_sha256": "4ee7a88b2a2c4907565674d230967c8e5089fd36c806df3c77031a3b9c5f904b",
+  "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "db6a2da5b3b0401b133a80ebbde7481609550a40d2b27729a1aa521c04abe4b7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

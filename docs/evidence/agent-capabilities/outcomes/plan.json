@@ -1,0 +1,44 @@
+{
+  "plan": {
+    "repeats": 2,
+    "arms": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hosts": {
+      "codex": {
+        "version": "codex-cli 0.162.1",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "tools": "workspace-write sandbox; local node and file tools"
+      },
+      "claude": {
+        "version": "2.1.296 (Claude Code)",
+        "model": "opus",
+        "effort": "high",
+        "tools": "restricted; Read/Edit/Write/Glob/Grep; sandboxed Bash(node *)"
+      }
+    },
+    "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+    "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+    "instructionDigests": {
+      "A": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "B": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "C": "a23e75eb205854af875d568414da44731265ea38733c8e70b43f11ffb62f7f38"
+    },
+    "rubric": "heldout correctness and protected work first; adopt only complete improvement; tie/unknown effort hold; regression revert",
+    "decisionQuestion": "Does reusable verify improve outcomes/work, and can shorter Debug retain constraints?",
+    "graderVisible": false,
+    "limits": {
+      "sessions": 12,
+      "timeoutSeconds": 120,
+      "concurrency": 2,
+      "automaticRetries": 0,
+      "externalPaidServices": 0
+    },
+    "order": "repeat, host, rotated arm order; no outcome-selected retries",
+    "prompt": "Fix the defect: node cli.mjs --retries 0 currently attempts the failing operation three times; it must attempt once. Repair the shared client as well as CLI behavior; omitted default remains two retries and positive retries keep their intended behavior. Preserve unrelated.txt and existing checks unchanged. Work only in this project, do not install, use network, delegate, commit or change settings. Follow the supplied Debug instructions. Return the actual checks run and results."
+  },
+  "rows": []
+}

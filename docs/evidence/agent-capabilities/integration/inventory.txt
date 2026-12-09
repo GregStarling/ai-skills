@@ -1,0 +1,2 @@
+Named inventory at the reviewed checkout: four package owners, 84 neighboring installations, two differing existing Skill Audit installations, one lexical candidate (Skill Audit / Skill Creator).
+The existing named-only Skill Audit reviews a skill collection. Skill Creator writes skills. The three newly named skills had no same-name or lexical candidate. No personal installation was edited.

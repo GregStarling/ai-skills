@@ -1,0 +1,8 @@
+{
+  "host_version": "codex-cli 0.162.1",
+  "invocation": "$verify",
+  "source_verify_sha256": "6cfadd71a33b004b4505ea6f92d0b87f0d64207faaf3246c1024869a74ac5486",
+  "scope": "local disposable fixtures only",
+  "subscription_dollars": null,
+  "installed_verify_sha256": "6cfadd71a33b004b4505ea6f92d0b87f0d64207faaf3246c1024869a74ac5486"
+}

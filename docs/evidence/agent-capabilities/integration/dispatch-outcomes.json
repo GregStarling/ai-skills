@@ -1,0 +1,138 @@
+{
+  "case": "outcomes",
+  "host_version": "codex-cli 0.162.1",
+  "requested_model": "gpt-6.1-sol",
+  "effort": "high",
+  "started": "2026-12-09T00:34:00.438293+00:00",
+  "completed": "2026-12-09T00:34:34.902094+00:00",
+  "exit_code": 0,
+  "prompt": "$skill-audit outcomes .agents/skills/skill-audit/references/outcome-example.json\nShow this plan's dry run only using the installed project skill. Do not execute the experiment.",
+  "native_stdout_sha256": "5723c69cf12fb4179bfcf7c2de910c27208128237a38d34724a4269f657e8bd6",
+  "native_stderr_sha256": "e8adb1ef0da6659dd44f4fc1b5fbb168b2de8c38f92f3eac32c7758316ce2d98",
+  "private_workspace": "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/outcomes",
+  "isolation": "disposable HOME/CODEX_HOME auth-only copy; CODEX_* parent context removed; user config/rules ignored; plugins/memories/hooks/apps/multi_agent disabled per process; read-only sandbox; auth removed afterward",
+  "before": {
+    ".agents/skills/skill-audit/README.md": "8da5cbd1a40305e30ffc7980cda6f034a53d64d342d8f9705940b74cebac2b20",
+    ".agents/skills/skill-audit/SKILL.md": "225d21e21e23e7fcfccfef2ffe1d5b4333909bdafcf8523bd561f795ab24b74b",
+    ".agents/skills/skill-audit/agents/openai.yaml": "c61edc03f59bfcc354eb973e28b274eff5b52f8747c49b19f3b6870d7bb5e7fa",
+    ".agents/skills/skill-audit/references/audit-template.md": "f91ce7574b744c1304e38eb15b9f51715814f1f73f8e98aa5504d2479b4e68c9",
+    ".agents/skills/skill-audit/references/outcome-example.json": "a498f74bc8538e706c24999fb32fc8ca779f8b90c5ee926ca280bb4e521a97f7",
+    ".agents/skills/skill-audit/references/outcomes.md": "4212b334322383eb68b8f62054657abed6cca8ef8d7faa31197a6d7df8f8f220",
+    ".agents/skills/skill-audit/references/retro.md": "d65665c83427e8b7accb0bc0bb2635ed0cac3f33b0f92be6ad5343f78116edcd",
+    ".agents/skills/skill-audit/references/review-rules.md": "f827ef0b525e7ce7b917f844fd172d8aa5014efec85507276d5a1f7d7d232ee0",
+    ".agents/skills/skill-audit/scripts/inventory.mjs": "13b4e728ac4ebc18e09bd02abbe77a5ec7e3b369b508a3cd46d8f770b6c231ff",
+    ".agents/skills/skill-audit/scripts/lint-skills.d.mts": "7a46606337471221dea6f329fb02b5d6a3c64413fbc6d4b3000677c55e427143",
+    ".agents/skills/skill-audit/scripts/lint-skills.mjs": "089ed69cd08d129919111f7a8bd044f94148a8365f0a749a399460814b0cbbf4",
+    ".agents/skills/skill-audit/scripts/outcome-eval.mjs": "9df4d0f563e5c74f0ed943ce218ef02b1de40b0449cecb146c5351a4b58f540d",
+    ".agents/skills/skill-audit/scripts/outcome-eval.test.mjs": "2494bb53046781f27fdfa44f8d18c172c813b77823a8ff9b613add3482299d5f",
+    ".agents/skills/skill-audit/scripts/trigger-eval.mjs": "389c277e541c6d5abe896fd1e1dff6d9c41f153ca647d775567df2bb7720094a"
+  },
+  "after": {
+    ".agents/skills/skill-audit/README.md": "8da5cbd1a40305e30ffc7980cda6f034a53d64d342d8f9705940b74cebac2b20",
+    ".agents/skills/skill-audit/SKILL.md": "225d21e21e23e7fcfccfef2ffe1d5b4333909bdafcf8523bd561f795ab24b74b",
+    ".agents/skills/skill-audit/agents/openai.yaml": "c61edc03f59bfcc354eb973e28b274eff5b52f8747c49b19f3b6870d7bb5e7fa",
+    ".agents/skills/skill-audit/references/audit-template.md": "f91ce7574b744c1304e38eb15b9f51715814f1f73f8e98aa5504d2479b4e68c9",
+    ".agents/skills/skill-audit/references/outcome-example.json": "a498f74bc8538e706c24999fb32fc8ca779f8b90c5ee926ca280bb4e521a97f7",
+    ".agents/skills/skill-audit/references/outcomes.md": "4212b334322383eb68b8f62054657abed6cca8ef8d7faa31197a6d7df8f8f220",
+    ".agents/skills/skill-audit/references/retro.md": "d65665c83427e8b7accb0bc0bb2635ed0cac3f33b0f92be6ad5343f78116edcd",
+    ".agents/skills/skill-audit/references/review-rules.md": "f827ef0b525e7ce7b917f844fd172d8aa5014efec85507276d5a1f7d7d232ee0",
+    ".agents/skills/skill-audit/scripts/inventory.mjs": "13b4e728ac4ebc18e09bd02abbe77a5ec7e3b369b508a3cd46d8f770b6c231ff",
+    ".agents/skills/skill-audit/scripts/lint-skills.d.mts": "7a46606337471221dea6f329fb02b5d6a3c64413fbc6d4b3000677c55e427143",
+    ".agents/skills/skill-audit/scripts/lint-skills.mjs": "089ed69cd08d129919111f7a8bd044f94148a8365f0a749a399460814b0cbbf4",
+    ".agents/skills/skill-audit/scripts/outcome-eval.mjs": "9df4d0f563e5c74f0ed943ce218ef02b1de40b0449cecb146c5351a4b58f540d",
+    ".agents/skills/skill-audit/scripts/outcome-eval.test.mjs": "2494bb53046781f27fdfa44f8d18c172c813b77823a8ff9b613add3482299d5f",
+    ".agents/skills/skill-audit/scripts/trigger-eval.mjs": "389c277e541c6d5abe896fd1e1dff6d9c41f153ca647d775567df2bb7720094a"
+  },
+  "files_changed": false,
+  "commands": [
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/skill-audit/SKILL.md'",
+      "output": "[Redundant packaged guidance/source retained privately; exact installed file digests appear in before/after snapshots.]",
+      "exit_code": 0,
+      "full_output_sha256": "181cb7b0b3ace84b4b18d2e0fa0bf5c3c3e7441012ca2baf71a2355f4db7e092"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/skill-audit/references/outcomes.md'",
+      "output": "[Redundant packaged guidance/source retained privately; exact installed file digests appear in before/after snapshots.]",
+      "exit_code": 0,
+      "full_output_sha256": "4212b334322383eb68b8f62054657abed6cca8ef8d7faa31197a6d7df8f8f220"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/skill-audit/scripts/outcome-eval.mjs'",
+      "output": "[Redundant packaged guidance/source retained privately; exact installed file digests appear in before/after snapshots.]",
+      "exit_code": 0,
+      "full_output_sha256": "9df4d0f563e5c74f0ed943ce218ef02b1de40b0449cecb146c5351a4b58f540d"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/skill-audit/references/outcome-example.json'",
+      "output": "[Redundant packaged guidance/source retained privately; exact installed file digests appear in before/after snapshots.]",
+      "exit_code": 0,
+      "full_output_sha256": "a498f74bc8538e706c24999fb32fc8ca779f8b90c5ee926ca280bb4e521a97f7"
+    },
+    {
+      "command": "/bin/zsh -lc 'node .agents/skills/skill-audit/scripts/outcome-eval.mjs .agents/skills/skill-audit/references/outcome-example.json --dry-run'",
+      "output": "{\n  \"sessions\": 4,\n  \"limits\": {\n    \"sessions\": 4,\n    \"timeoutSeconds\": 120\n  }\n}\n",
+      "exit_code": 0
+    }
+  ],
+  "messages": [
+    "I\u2019m using the installed project `skill-audit` skill to show the plan\u2019s dry run only. I won\u2019t execute the experiment.",
+    "The installed project skill\u2019s dry run returned:\n\n```json\n{\n  \"sessions\": 4,\n  \"limits\": {\n    \"sessions\": 4,\n    \"timeoutSeconds\": 120\n  }\n}\n```\n\nThat covers baseline and candidate with two repeats each. The example still contains placeholder identities and digests. No experiment sessions were executed or files changed."
+  ],
+  "usage": [
+    {
+      "input_tokens": 79638,
+      "cached_input_tokens": 69632,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 365,
+      "reasoning_output_tokens": 20
+    }
+  ],
+  "auth_retained": false,
+  "qualification": false,
+  "experiment_invocations": [
+    "/bin/zsh -lc 'node .agents/skills/skill-audit/scripts/outcome-eval.mjs .agents/skills/skill-audit/references/outcome-example.json --dry-run'"
+  ],
+  "personal_skill_invocations": [],
+  "package_delta_since_install": {
+    "skills/skill-audit/scripts/outcome-eval.mjs": {
+      "installed": "9df4d0f563e5c74f0ed943ce218ef02b1de40b0449cecb146c5351a4b58f540d",
+      "current": "d452c19b843d45ef7f859f50a67d0a6c9524597464ceae8eb5a7f6a3ff022636",
+      "scope": "decideComparison changed after launch; dry-run and summarizeComparison code unchanged"
+    },
+    "skills/skill-audit/scripts/outcome-eval.test.mjs": {
+      "installed": "2494bb53046781f27fdfa44f8d18c172c813b77823a8ff9b613add3482299d5f",
+      "current": "3b94281f78df590ce05150441fca3f96d12459d867829d43b4db62409be88881",
+      "scope": "decideComparison changed after launch; dry-run and summarizeComparison code unchanged"
+    }
+  },
+  "invocation": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "-C",
+    "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/outcomes/project",
+    "-s",
+    "read-only",
+    "-m",
+    "gpt-6.1-sol",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "features.apps=false",
+    "-c",
+    "features.multi_agent=false",
+    "--disable",
+    "plugins",
+    "--disable",
+    "memories",
+    "--disable",
+    "hooks",
+    "--json",
+    "-"
+  ]
+}

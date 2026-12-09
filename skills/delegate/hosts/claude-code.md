@@ -29,6 +29,11 @@ for already authorized reads, edits and checks, and the authorized workspace. Do
 
 ## Helper inputs
 
+For an exact edit, pass `{"task_id":"<stable ID>","assignment":"specified_edit","risk":"low"}` to `check`.
+For ordinary research, use `summarize_sources` in that same shape with the actual risk.
+These two assignments infer their work type. Include applicable origin and independent-review flags.
+For a settled implementation plan, continue to specify `approved_execution` and its origin.
+
 The mandatory ordinary `check` needs no host/model fields or saved state; see [SKILL.md](../SKILL.md). For optional evaluation commands such as `dispatch` or `complete`, pass `host:"claude"`, not `"claude-code"`.
 
 ## Activation

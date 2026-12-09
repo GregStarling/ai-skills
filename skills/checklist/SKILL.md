@@ -464,6 +464,11 @@ their rules.
   review is required. Record its assignment identity and review requirement as
   an item. The blind close-out satisfies that item only if it meets the skill's
   reviewer rules.
+- **Verify**, when available, supplies a reusable project-owned flow command and
+  evidence tied to inputs, relevant source state and environment. Reuse valid
+  unchanged evidence; stale or differently targeted results stay insufficient.
+  Retain item acceptance, the ratchet and blind close-out; local fixture proof
+  does not satisfy a published-environment item.
 - **Debug** supplies before-and-after regression evidence for defect items.
 - **Ship** performs authorized publication, and its proof is the evidence for
   `[release]` items.

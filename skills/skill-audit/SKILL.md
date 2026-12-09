@@ -9,11 +9,31 @@ description: >-
   skill-creator output tends to carry. Use only when the user explicitly asks,
   e.g. "/skill-audit", "$skill-audit", "audit my skills", "check the skill
   skill-creator just made". Do not use to create a new skill from scratch or for
-  a routine edit to one skill.
+  a routine edit to one skill. Explicit `skill-audit outcomes` compares downstream
+  artifacts; `skill-audit retro` diagnoses one named run without editing.
 disable-model-invocation: true
 ---
 
 # Skill Audit
+
+## Select the requested mode first
+
+Dispatch before inventory, backups, branch creation, edits, AUDIT.md or approval
+stops. `/skill-audit retro <run>` (Claude Code) and `$skill-audit retro <run>`
+(Codex) select the [one-run retrospective](references/retro.md); read that file
+only for an explicit retro request. `/skill-audit outcomes <plan>` and
+`$skill-audit outcomes <plan>` select the [outcome comparison](references/outcomes.md);
+read it only when downstream comparison or instruction removal is explicitly
+requested. For a schema example when preparing an outcome plan, use the packaged
+[example record](references/outcome-example.json). These are owner modes, not separately installed alias skills.
+For an explicit trigger-only request with an existing trigger plan, run
+`node <skill-folder>/scripts/trigger-eval.mjs <plan.json> --dry-run` directly;
+show the count, and execute that same plan only under explicit live-test authority.
+Do not run inventory, backups, branch creation, edits, or AUDIT.md first. If the
+plan is missing, ask for the needed cases/scope or draft a trigger plan for the
+requested scope; do not substitute an outcome experiment. Ordinary full audits
+continue below unchanged. Outcome and retro never implicitly run the first-trigger
+checker or each other.
 
 One manual pass that audits either one skill, typically one skill-creator just
 made, or the whole collection. Either way the scope is checked against every

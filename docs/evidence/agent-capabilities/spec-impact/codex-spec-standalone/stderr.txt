@@ -1,0 +1,2 @@
+Initial host/plugin discovery emitted MCP authentication warnings; not model credential failure.
+Initial host/plugin discovery emitted a plugin schema warning.

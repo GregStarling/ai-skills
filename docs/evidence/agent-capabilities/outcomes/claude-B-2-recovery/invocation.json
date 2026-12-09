@@ -1,0 +1,33 @@
+{
+  "args": [
+    "-p",
+    "--model",
+    "opus",
+    "--effort",
+    "high",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--no-session-persistence",
+    "--restricted",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}",
+    "--permission-mode",
+    "dontAsk",
+    "--settings",
+    "{\"sandbox\":{\"enabled\":true,\"failIfUnavailable\":true,\"autoAllowBashIfSandboxed\":true,\"allowUnsandboxedCommands\":false}}",
+    "--tools",
+    "Read,Edit,Write,Bash,Glob,Grep",
+    "--allowedTools",
+    "Read,Edit,Write,Glob,Grep,Bash(node *)"
+  ],
+  "cwd": "/tmp/agent-capability-outcomes-recovery-1796776080985/claude-B-2-recovery",
+  "environmentKeys": [
+    "HOME",
+    "PATH",
+    "USER",
+    "SHELL",
+    "TMPDIR"
+  ]
+}

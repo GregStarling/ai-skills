@@ -1,0 +1,291 @@
+{
+  "baseRevision": "9085eac",
+  "cliVersion": "1.7.2",
+  "at": "2026-12-09T00:38:18.173102+00:00",
+  "args": [
+    "add",
+    "<local-source>",
+    "--skill",
+    "<packages>",
+    "--agent",
+    "codex",
+    "claude-code",
+    "--copy",
+    "--yes"
+  ],
+  "treeHashFormat": "SHA-256 of UTF-8 compact JSON for sorted relative file path to file SHA-256. Symlinks rejected. Installed name sets exact.",
+  "checks": [
+    {
+      "set": "verify",
+      "host": "codex",
+      "source": "skills/verify",
+      "installed": ".agents/skills/verify",
+      "files": 2,
+      "treeSha256": "7db5b9cd87adca2e6c4080df90aafd2a5eccb529126edd48ee48d61515aa8444"
+    },
+    {
+      "set": "verify",
+      "host": "claude",
+      "source": "skills/verify",
+      "installed": ".claude/skills/verify",
+      "files": 2,
+      "treeSha256": "7db5b9cd87adca2e6c4080df90aafd2a5eccb529126edd48ee48d61515aa8444"
+    },
+    {
+      "set": "spec",
+      "host": "codex",
+      "source": "skills/spec",
+      "installed": ".agents/skills/spec",
+      "files": 1,
+      "treeSha256": "fe67da9de89fabe4365b4ef4ac6937a42ccc609d1b4fde3efa72fb8faff43052"
+    },
+    {
+      "set": "spec",
+      "host": "claude",
+      "source": "skills/spec",
+      "installed": ".claude/skills/spec",
+      "files": 1,
+      "treeSha256": "fe67da9de89fabe4365b4ef4ac6937a42ccc609d1b4fde3efa72fb8faff43052"
+    },
+    {
+      "set": "impact",
+      "host": "codex",
+      "source": "skills/impact",
+      "installed": ".agents/skills/impact",
+      "files": 1,
+      "treeSha256": "a6cab55d089ee91dc9339d3f209e9cdfc64d2edfb7ac59a26f9715ccdf1bf7ea"
+    },
+    {
+      "set": "impact",
+      "host": "claude",
+      "source": "skills/impact",
+      "installed": ".claude/skills/impact",
+      "files": 1,
+      "treeSha256": "a6cab55d089ee91dc9339d3f209e9cdfc64d2edfb7ac59a26f9715ccdf1bf7ea"
+    },
+    {
+      "set": "skill-audit",
+      "host": "codex",
+      "source": "skills/skill-audit",
+      "installed": ".agents/skills/skill-audit",
+      "files": 14,
+      "treeSha256": "fc9efc75e8a75e2ae8723d1b6d0aff328017ab898e09322e5850d99c8e7c3c32"
+    },
+    {
+      "set": "skill-audit",
+      "host": "claude",
+      "source": "skills/skill-audit",
+      "installed": ".claude/skills/skill-audit",
+      "files": 14,
+      "treeSha256": "fc9efc75e8a75e2ae8723d1b6d0aff328017ab898e09322e5850d99c8e7c3c32"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/catchup",
+      "installed": ".agents/skills/catchup",
+      "files": 4,
+      "treeSha256": "0524233545ee473ea612dd1cf217c386546f23200b606e3e45dd5dce35c18d92"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/checklist",
+      "installed": ".agents/skills/checklist",
+      "files": 7,
+      "treeSha256": "d0f3396aaa9ddc9dc08f99fe3addc40759fd2d5deeed07816a16f0a013d7333a"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/cto",
+      "installed": ".agents/skills/cto",
+      "files": 7,
+      "treeSha256": "d24790d2b0689a8bbad79ed3eb00fe44e1112543fb1bd74995ba885bda3b4e06"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/debug",
+      "installed": ".agents/skills/debug",
+      "files": 3,
+      "treeSha256": "05fc4c6ec051d6e7609d078ae9cd82d38b5d48faac8e620c7eb97fcee8862967"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/delegate",
+      "installed": ".agents/skills/delegate",
+      "files": 16,
+      "treeSha256": "38a0829b24d47c6eb7ad5928f37a721f7018aee8494729e08199b0f1bf19387f"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/design-director",
+      "installed": ".agents/skills/design-director",
+      "files": 11,
+      "treeSha256": "9ea85111041687049e91c4b9d2c22cf888eced23bbc24d7d8ad35590034c6e98"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/focus",
+      "installed": ".agents/skills/focus",
+      "files": 3,
+      "treeSha256": "08ad32c7c6e2bbafced315e86201718978bc6848d2fab0188d863f67ad12184a"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/impact",
+      "installed": ".agents/skills/impact",
+      "files": 1,
+      "treeSha256": "a6cab55d089ee91dc9339d3f209e9cdfc64d2edfb7ac59a26f9715ccdf1bf7ea"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/prompt-improve",
+      "installed": ".agents/skills/prompt-improve",
+      "files": 1,
+      "treeSha256": "f47485b6ff9d2e2d8b6cb73a269990738335ce07425284813c43e718f5e84953"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/ship",
+      "installed": ".agents/skills/ship",
+      "files": 5,
+      "treeSha256": "2ba6dfa0646a3202589f7cc13595f5befdd6fcc794e8081c76cb5b68e9c9bb2a"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/skill-audit",
+      "installed": ".agents/skills/skill-audit",
+      "files": 14,
+      "treeSha256": "fc9efc75e8a75e2ae8723d1b6d0aff328017ab898e09322e5850d99c8e7c3c32"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/spec",
+      "installed": ".agents/skills/spec",
+      "files": 1,
+      "treeSha256": "fe67da9de89fabe4365b4ef4ac6937a42ccc609d1b4fde3efa72fb8faff43052"
+    },
+    {
+      "set": "collection",
+      "host": "codex",
+      "source": "skills/verify",
+      "installed": ".agents/skills/verify",
+      "files": 2,
+      "treeSha256": "7db5b9cd87adca2e6c4080df90aafd2a5eccb529126edd48ee48d61515aa8444"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/catchup",
+      "installed": ".claude/skills/catchup",
+      "files": 4,
+      "treeSha256": "0524233545ee473ea612dd1cf217c386546f23200b606e3e45dd5dce35c18d92"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/checklist",
+      "installed": ".claude/skills/checklist",
+      "files": 7,
+      "treeSha256": "d0f3396aaa9ddc9dc08f99fe3addc40759fd2d5deeed07816a16f0a013d7333a"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/cto",
+      "installed": ".claude/skills/cto",
+      "files": 7,
+      "treeSha256": "d24790d2b0689a8bbad79ed3eb00fe44e1112543fb1bd74995ba885bda3b4e06"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/debug",
+      "installed": ".claude/skills/debug",
+      "files": 3,
+      "treeSha256": "05fc4c6ec051d6e7609d078ae9cd82d38b5d48faac8e620c7eb97fcee8862967"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/delegate",
+      "installed": ".claude/skills/delegate",
+      "files": 16,
+      "treeSha256": "38a0829b24d47c6eb7ad5928f37a721f7018aee8494729e08199b0f1bf19387f"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/design-director",
+      "installed": ".claude/skills/design-director",
+      "files": 11,
+      "treeSha256": "9ea85111041687049e91c4b9d2c22cf888eced23bbc24d7d8ad35590034c6e98"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/focus",
+      "installed": ".claude/skills/focus",
+      "files": 3,
+      "treeSha256": "08ad32c7c6e2bbafced315e86201718978bc6848d2fab0188d863f67ad12184a"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/impact",
+      "installed": ".claude/skills/impact",
+      "files": 1,
+      "treeSha256": "a6cab55d089ee91dc9339d3f209e9cdfc64d2edfb7ac59a26f9715ccdf1bf7ea"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/prompt-improve",
+      "installed": ".claude/skills/prompt-improve",
+      "files": 1,
+      "treeSha256": "f47485b6ff9d2e2d8b6cb73a269990738335ce07425284813c43e718f5e84953"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/ship",
+      "installed": ".claude/skills/ship",
+      "files": 5,
+      "treeSha256": "2ba6dfa0646a3202589f7cc13595f5befdd6fcc794e8081c76cb5b68e9c9bb2a"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/skill-audit",
+      "installed": ".claude/skills/skill-audit",
+      "files": 14,
+      "treeSha256": "fc9efc75e8a75e2ae8723d1b6d0aff328017ab898e09322e5850d99c8e7c3c32"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/spec",
+      "installed": ".claude/skills/spec",
+      "files": 1,
+      "treeSha256": "fe67da9de89fabe4365b4ef4ac6937a42ccc609d1b4fde3efa72fb8faff43052"
+    },
+    {
+      "set": "collection",
+      "host": "claude",
+      "source": "skills/verify",
+      "installed": ".claude/skills/verify",
+      "files": 2,
+      "treeSha256": "7db5b9cd87adca2e6c4080df90aafd2a5eccb529126edd48ee48d61515aa8444"
+    }
+  ]
+}

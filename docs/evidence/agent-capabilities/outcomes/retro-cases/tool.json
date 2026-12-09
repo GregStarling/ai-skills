@@ -1,0 +1,1 @@
+{"run":"tool","fixture":true,"events":[{"step":1,"command":"node verify.mjs","exit":1,"stderr":"ENOENT: fixture input deliveries.json missing","effect":"setup could not run"}],"limit":"No demonstrated instruction defect. Missing input cannot prove product failure; source skill was followed."}

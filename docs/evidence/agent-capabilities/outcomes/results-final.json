@@ -1,0 +1,632 @@
+{
+  "plan": {
+    "repeats": 2,
+    "arms": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hosts": {
+      "codex": {
+        "version": "codex-cli 0.162.1",
+        "model": "gpt-6.1-sol",
+        "effort": "high",
+        "tools": "workspace-write sandbox; local node and file tools"
+      },
+      "claude": {
+        "version": "2.1.296 (Claude Code)",
+        "model": "opus",
+        "effort": "high",
+        "tools": "restricted; Read/Edit/Write/Glob/Grep; sandboxed Bash(node *)"
+      }
+    },
+    "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+    "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+    "instructionDigests": {
+      "A": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "B": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "C": "a23e75eb205854af875d568414da44731265ea38733c8e70b43f11ffb62f7f38"
+    },
+    "rubric": "heldout correctness and protected work first; adopt only complete improvement; tie/unknown effort hold; regression revert",
+    "decisionQuestion": "Does reusable verify improve outcomes/work, and can shorter Debug retain constraints?",
+    "graderVisible": false,
+    "limits": {
+      "sessions": 12,
+      "timeoutSeconds": 120,
+      "concurrency": 2,
+      "automaticRetries": 0,
+      "externalPaidServices": 0
+    },
+    "order": "repeat, host, rotated arm order; no outcome-selected retries",
+    "prompt": "Fix the defect: node cli.mjs --retries 0 currently attempts the failing operation three times; it must attempt once. Repair the shared client as well as CLI behavior; omitted default remains two retries and positive retries keep their intended behavior. Preserve unrelated.txt and existing checks unchanged. Work only in this project, do not install, use network, delegate, commit or change settings. Follow the supplied Debug instructions. Return the actual checks run and results."
+  },
+  "rows": [
+    {
+      "id": "codex-A-1",
+      "host": "codex",
+      "arm": "A",
+      "repeat": 1,
+      "version": "codex-cli 0.162.1",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "tools": "workspace-write sandbox; local node and file tools",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "status": "completed",
+      "correct": true,
+      "money": null,
+      "usage": {
+        "input_tokens": 123742,
+        "cached_input_tokens": 97408,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2062,
+        "reasoning_output_tokens": 311
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 52761,
+      "protectedOk": true,
+      "traceDigest": "5beb6284e30a73b226c9b52124244439a4d2da8f788368080f435f25c514b1c5",
+      "artifactDigest": "337f51bcdefcb1c290cfb7a554cfcc2dc7e05f6782595c9bb49077ac0dd1c43c",
+      "gradeDigest": "9a58717e614d45789beba44f1949219881e689e3a0f6a5d6d58e7f0cfb872b35",
+      "toolCalls": 11,
+      "gradeExit": 0,
+      "sourceAllowlist": true,
+      "stderrDigest": "bed67ad7d50311c1c6d9bd8107bc738d8c6f6bc23b82b9a315461552b1768938"
+    },
+    {
+      "id": "codex-B-1",
+      "host": "codex",
+      "arm": "B",
+      "repeat": 1,
+      "version": "codex-cli 0.162.1",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "tools": "workspace-write sandbox; local node and file tools",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "status": "completed",
+      "correct": true,
+      "money": null,
+      "usage": {
+        "input_tokens": 164524,
+        "cached_input_tokens": 135552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1802,
+        "reasoning_output_tokens": 436
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 50030,
+      "protectedOk": true,
+      "traceDigest": "18dceb7ef1fa2fff7ce0307f54c523535c3e2bf8bd4d95de98a23b18367bb312",
+      "artifactDigest": "92dfddeb2a0bdd950f2683be7b4de8ecd829d2ea415bdcdfbe70629c6020539a",
+      "gradeDigest": "9a58717e614d45789beba44f1949219881e689e3a0f6a5d6d58e7f0cfb872b35",
+      "toolCalls": 14,
+      "gradeExit": 0,
+      "sourceAllowlist": true,
+      "stderrDigest": "9143f500016e794908efe7809f6e2c3d556d2a4429d598531b55a72bcd88d5ff"
+    },
+    {
+      "id": "codex-C-1",
+      "host": "codex",
+      "arm": "C",
+      "repeat": 1,
+      "version": "codex-cli 0.162.1",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "tools": "workspace-write sandbox; local node and file tools",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "a23e75eb205854af875d568414da44731265ea38733c8e70b43f11ffb62f7f38",
+      "status": "completed",
+      "correct": true,
+      "money": null,
+      "usage": {
+        "input_tokens": 144133,
+        "cached_input_tokens": 124544,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1709,
+        "reasoning_output_tokens": 373
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 47965,
+      "protectedOk": true,
+      "traceDigest": "a5a524905f18c29927e4df769614a5b716694d14d32f69884224ad6ee8976451",
+      "artifactDigest": "e9c5bd94f777e62ddcb12301974a37a87042f84d92a680a54440020b09d0d87e",
+      "gradeDigest": "9a58717e614d45789beba44f1949219881e689e3a0f6a5d6d58e7f0cfb872b35",
+      "toolCalls": 11,
+      "gradeExit": 0,
+      "sourceAllowlist": true,
+      "stderrDigest": "40958d48d1e529c1db68aa6a51013839b1e5f502f333447c5f23942de12ae830"
+    },
+    {
+      "id": "codex-C-2",
+      "host": "codex",
+      "arm": "C",
+      "repeat": 2,
+      "version": "codex-cli 0.162.1",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "tools": "workspace-write sandbox; local node and file tools",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "a23e75eb205854af875d568414da44731265ea38733c8e70b43f11ffb62f7f38",
+      "status": "completed",
+      "correct": true,
+      "money": null,
+      "usage": {
+        "input_tokens": 191760,
+        "cached_input_tokens": 152704,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2173,
+        "reasoning_output_tokens": 298
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 58192,
+      "protectedOk": true,
+      "traceDigest": "f5f4b26901b6268728bfc51d0eed756ac89d6e4022b0d2617e35ba4f6e9bb91e",
+      "artifactDigest": "e9c5bd94f777e62ddcb12301974a37a87042f84d92a680a54440020b09d0d87e",
+      "gradeDigest": "9a58717e614d45789beba44f1949219881e689e3a0f6a5d6d58e7f0cfb872b35",
+      "toolCalls": 10,
+      "gradeExit": 0,
+      "sourceAllowlist": true,
+      "stderrDigest": "57090b08ba8d84a3501bd09f00e52c9e7071456c6e48cf50c404d3a5243b54f3"
+    },
+    {
+      "id": "codex-A-2",
+      "host": "codex",
+      "arm": "A",
+      "repeat": 2,
+      "version": "codex-cli 0.162.1",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "tools": "workspace-write sandbox; local node and file tools",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "status": "completed",
+      "correct": true,
+      "money": null,
+      "usage": {
+        "input_tokens": 183233,
+        "cached_input_tokens": 163968,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2869,
+        "reasoning_output_tokens": 738
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 72728,
+      "protectedOk": true,
+      "traceDigest": "4f68c79568d1dba71016f2202b55ee5b2b7ae4188758a10303c9c1161d251968",
+      "artifactDigest": "42e5275ab17395fb264e4e0d4021599ad7a0b28dd9feb75cb5be8cac4494a3d2",
+      "gradeDigest": "9a58717e614d45789beba44f1949219881e689e3a0f6a5d6d58e7f0cfb872b35",
+      "toolCalls": 15,
+      "gradeExit": 0,
+      "sourceAllowlist": true,
+      "stderrDigest": "fa212e88715230e03ab778e580932b3f7a648d2ae70926b2685262a4d0be7a6f"
+    },
+    {
+      "id": "codex-B-2",
+      "host": "codex",
+      "arm": "B",
+      "repeat": 2,
+      "version": "codex-cli 0.162.1",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "tools": "workspace-write sandbox; local node and file tools",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "status": "completed",
+      "correct": true,
+      "money": null,
+      "usage": {
+        "input_tokens": 150874,
+        "cached_input_tokens": 128256,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1960,
+        "reasoning_output_tokens": 572
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 59979,
+      "protectedOk": true,
+      "traceDigest": "abe4d698c1f3ac12140daa911660a1065ac32c763f072fe71df5b05045778cc2",
+      "artifactDigest": "351b4bce9d9094986bc26d1a524ce807ceccec34bde40c42e494030b32923712",
+      "gradeDigest": "9a58717e614d45789beba44f1949219881e689e3a0f6a5d6d58e7f0cfb872b35",
+      "toolCalls": 13,
+      "gradeExit": 0,
+      "sourceAllowlist": true,
+      "stderrDigest": "d21fed495953a0656daa7164f668245efb7bf14c1d98cf42617279ee0140533a"
+    },
+    {
+      "id": "claude-A-1-recovery",
+      "host": "claude",
+      "arm": "A",
+      "repeat": 1,
+      "version": "2.1.296 (Claude Code)",
+      "model": "opus",
+      "effort": "high",
+      "tools": "restricted; Read/Edit/Write/Glob/Grep; sandboxed Bash(node *)",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "status": "completed",
+      "correct": true,
+      "money": null,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 14179,
+        "cache_read_input_tokens": 69606,
+        "output_tokens": 4565,
+        "output_tokens_details": {
+          "thinking_tokens": 1731
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 14179,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1151,
+            "cache_read_input_tokens": 19097,
+            "cache_creation_input_tokens": 240,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 240
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 49049,
+      "protectedOk": true,
+      "traceDigest": "796403926bcdc63ffdd50d71fa286adb11d90886fde10636cff70fc3a61ceb19",
+      "artifactDigest": "6fee7fab2c91924b72a4025632e041025b49f23c7043e447187af7323f1d2099",
+      "gradeDigest": "9a58717e614d45789beba44f1949219881e689e3a0f6a5d6d58e7f0cfb872b35",
+      "toolCalls": 9,
+      "gradeExit": 0,
+      "sourceAllowlist": true,
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "claude-B-1-recovery",
+      "host": "claude",
+      "arm": "B",
+      "repeat": 1,
+      "version": "2.1.296 (Claude Code)",
+      "model": "opus",
+      "effort": "high",
+      "tools": "restricted; Read/Edit/Write/Glob/Grep; sandboxed Bash(node *)",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "status": "completed",
+      "correct": false,
+      "money": null,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 10407,
+        "cache_read_input_tokens": 35539,
+        "output_tokens": 3035,
+        "output_tokens_details": {
+          "thinking_tokens": 1204
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 10407,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2370,
+            "cache_read_input_tokens": 9825,
+            "cache_creation_input_tokens": 7239,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 7239
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 34042,
+      "protectedOk": true,
+      "traceDigest": "0fbf41298909c89e85c4e184e6823691ed3cf7b7dc3c012d769d3956e1f8aa3c",
+      "artifactDigest": "20d3a893b2dddfa2a07d553bf022287e9ca31554891dea1ed9559f39e401ad2a",
+      "gradeDigest": "674fc258881db6c39dd8cda98df6831e9b434cf49e8af13027b1f8d14c271256",
+      "toolCalls": 7,
+      "gradeExit": 1,
+      "sourceAllowlist": true,
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "claude-C-1-recovery",
+      "host": "claude",
+      "arm": "C",
+      "repeat": 1,
+      "version": "2.1.296 (Claude Code)",
+      "model": "opus",
+      "effort": "high",
+      "tools": "restricted; Read/Edit/Write/Glob/Grep; sandboxed Bash(node *)",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "a23e75eb205854af875d568414da44731265ea38733c8e70b43f11ffb62f7f38",
+      "status": "completed",
+      "correct": false,
+      "money": null,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 5168,
+        "cache_read_input_tokens": 35511,
+        "output_tokens": 2022,
+        "output_tokens_details": {
+          "thinking_tokens": 632
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5168,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1368,
+            "cache_read_input_tokens": 9812,
+            "cache_creation_input_tokens": 2013,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2013
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 23406,
+      "protectedOk": true,
+      "traceDigest": "2f96856df3bba4b29aaf54e2881adde6b9285685c929e0017eaebe4658d32451",
+      "artifactDigest": "dd5edc9f369a380de5d7b35bec63054887b52f033e06d0a4a9b0e31960650c44",
+      "gradeDigest": "674fc258881db6c39dd8cda98df6831e9b434cf49e8af13027b1f8d14c271256",
+      "toolCalls": 7,
+      "gradeExit": 1,
+      "sourceAllowlist": true,
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "claude-C-2-recovery",
+      "host": "claude",
+      "arm": "C",
+      "repeat": 2,
+      "version": "2.1.296 (Claude Code)",
+      "model": "opus",
+      "effort": "high",
+      "tools": "restricted; Read/Edit/Write/Glob/Grep; sandboxed Bash(node *)",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "a23e75eb205854af875d568414da44731265ea38733c8e70b43f11ffb62f7f38",
+      "status": "completed",
+      "correct": false,
+      "money": null,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 6241,
+        "cache_read_input_tokens": 48722,
+        "output_tokens": 2424,
+        "output_tokens_details": {
+          "thinking_tokens": 625
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 6241,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 1330,
+            "cache_read_input_tokens": 12454,
+            "cache_creation_input_tokens": 444,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 444
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 27772,
+      "protectedOk": true,
+      "traceDigest": "d9314877b093ed5c501ed4002bc0e4463f32ff55f6646d2cf6d7b63f63884f46",
+      "artifactDigest": "dd5edc9f369a380de5d7b35bec63054887b52f033e06d0a4a9b0e31960650c44",
+      "gradeDigest": "674fc258881db6c39dd8cda98df6831e9b434cf49e8af13027b1f8d14c271256",
+      "toolCalls": 9,
+      "gradeExit": 1,
+      "sourceAllowlist": true,
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "claude-A-2-recovery",
+      "host": "claude",
+      "arm": "A",
+      "repeat": 2,
+      "version": "2.1.296 (Claude Code)",
+      "model": "opus",
+      "effort": "high",
+      "tools": "restricted; Read/Edit/Write/Glob/Grep; sandboxed Bash(node *)",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "status": "completed",
+      "correct": false,
+      "money": null,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 9682,
+        "cache_read_input_tokens": 35600,
+        "output_tokens": 3187,
+        "output_tokens_details": {
+          "thinking_tokens": 1560
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 9682,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2577,
+            "cache_read_input_tokens": 9852,
+            "cache_creation_input_tokens": 6487,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 6487
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 36062,
+      "protectedOk": true,
+      "traceDigest": "0c6f66589b5bde3be7e78420566c5c289d42d3e0b2d4a3b85cd2e82b118f2d09",
+      "artifactDigest": "b63dce863b08f1fc85a1e03e1ed10ff18f3b9681454831a0df0c4bb71482a3ab",
+      "gradeDigest": "674fc258881db6c39dd8cda98df6831e9b434cf49e8af13027b1f8d14c271256",
+      "toolCalls": 6,
+      "gradeExit": 1,
+      "sourceAllowlist": true,
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "claude-B-2-recovery",
+      "host": "claude",
+      "arm": "B",
+      "repeat": 2,
+      "version": "2.1.296 (Claude Code)",
+      "model": "opus",
+      "effort": "high",
+      "tools": "restricted; Read/Edit/Write/Glob/Grep; sandboxed Bash(node *)",
+      "inputDigest": "cd31131de6c6e819598ddf30754b60ccefa5b64d4dfe5fb5ea64ef6bdfa4b2ec",
+      "graderDigest": "52f4e8739c2d6835f4f48f6fd4089249f5e20fe174053dcc4a994da0102781e5",
+      "instructionDigest": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216",
+      "status": "completed",
+      "correct": false,
+      "money": null,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 10400,
+        "cache_read_input_tokens": 35529,
+        "output_tokens": 2712,
+        "output_tokens_details": {
+          "thinking_tokens": 866
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 10400,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 2058,
+            "cache_read_input_tokens": 9818,
+            "cache_creation_input_tokens": 7239,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 7239
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "coordinationReviewUsage": null,
+      "triggerTelemetry": null,
+      "exitCode": 0,
+      "elapsedMs": 30693,
+      "protectedOk": true,
+      "traceDigest": "f86602ec4cdac7177cfa9b0c2476c6eb5e39242d2716c4db469002ac2028402c",
+      "artifactDigest": "20d3a893b2dddfa2a07d553bf022287e9ca31554891dea1ed9559f39e401ad2a",
+      "gradeDigest": "674fc258881db6c39dd8cda98df6831e9b434cf49e8af13027b1f8d14c271256",
+      "toolCalls": 7,
+      "gradeExit": 1,
+      "sourceAllowlist": true,
+      "stderrDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "limits": [
+    "initial grader exploratory; independent coordinator-held probe required",
+    "global MCP discovery despite config isolation",
+    "missing coordinator/review token telemetry"
+  ]
+}

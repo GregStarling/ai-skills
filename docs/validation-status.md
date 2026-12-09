@@ -18,6 +18,8 @@ The single current-state index. It is updated with every pack recompile and ever
 
 ## Current consumer folder
 
+The December 8 guidance update gives routine callers a shorter input and adds question-specific source and candidate-selection guidance. The helper and the November routing pack retain their original bytes.
+
 The November 23 renewal compiled the current pack from four accepted smoke runs and 14 reviewed installed cases. Both hosts used the same frozen consumer folder. The final compilation adds the resulting acceptance references. [November renewal results](delegate-renewal-results-2026-11-23.md)
 
 Primary-frontier policy (2026-10-15): Codex uses `gpt-6.1-sol` at high reasoning for plans,
@@ -49,8 +51,8 @@ The current canonical source uses a mandatory stateless `check` at intake and wh
 
 | Current source digest | Value |
 | --- | --- |
-| Helper `folderDigest` (16 consumer files) | `sha256:015d0b89b3b299704efaa02699e30e01b21edd3f209f24bb913ab06094ba7c2a` |
-| Guidance without `routing-pack.json` | `sha256:9ea52dff8acedcff7d3595f5566934249dad4279a9bf66630fb84036c94afd9e` |
+| Helper `folderDigest` (16 consumer files) | `sha256:358af7d4aa2a8853440494494fdbe0753f01fe229e223857279fa629c840e15d` |
+| Guidance without `routing-pack.json` | `sha256:6664b50314b007af3d542a05fadc7ab5934066f07a147c7bf1464015c03403d1` |
 
 Previous revision (2026-09-12 release verification, 14 consumer files): folder `sha256:c367463c799ef41948052bd15e359f6f27b57e37d003a5df4b31bf547e9996f7`, guidance `sha256:dc9276529090d55202b099f72881db2835aa036b265e7bea56fd44018cef1730`.
 

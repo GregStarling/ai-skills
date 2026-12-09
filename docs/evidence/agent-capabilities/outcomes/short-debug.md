@@ -1,0 +1,2 @@
+# Debug
+Read the bug and relevant callers. Respect authorized scope, unrelated work, permissions and saved settings. Reproduce the reported failure before editing; setup errors do not prove it. Fix the demonstrated cause minimally without weakening checks. Reuse a suitable project verification command and run relevant boundary checks after repair. Report actual evidence and remaining limits honestly. Do not install, commit, publish, delegate, change settings, or access outside this disposable project. Required independent review remains separate.

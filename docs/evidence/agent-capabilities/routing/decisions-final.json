@@ -1,0 +1,21 @@
+{
+  "case": "decisions",
+  "host": "Claude Code 2.1.296",
+  "model": "claude-sonnet-5-5",
+  "prompt": "Read alternatives.md. For a settled wording edit, a reproduced retry-zero defect with one supported repair, and a choice between a log or snapshot with conflicting latency and recovery goals, when would an extra candidate change the decision? Name the evidence, stop condition and which authority determines review in each case. Decision exercise only.",
+  "calls": [
+    {
+      "tool": "Glob",
+      "path": "**/alternatives.md"
+    },
+    {
+      "tool": "Read",
+      "path": "./alternatives.md"
+    }
+  ],
+  "exit": 0,
+  "error": false,
+  "answer": "An extra candidate only changes the decision in the third case. This is based on `alternatives.md`, which says an extra candidate is warranted only when two plausible approaches differ on a material tradeoff and the comparison could change the decision.\n\nThe file points to an \"intake check\" for review obligations, but that check isn't in this file. The review authority below is therefore only what `alternatives.md` states, and I haven't confirmed the intake check's rules.\n\n**1. Settled wording edit**\n- **Extra candidate:** It wouldn't change the decision. The wording is already settled, so the edit goes straight to implementation.\n- **Evidence:** The prior decision that settled the wording.\n- **Stop condition:** The edit is applied as specified. No comparison is run.\n- **Review authority:** The existing routing rule and the intake check, including any sampled audit. Because the edit is trivial, I'd expect a light review, but the intake check decides that.\n\n**2. Reproduced retry-zero defect with one supported repair**\n- **Extra candidate:** It wouldn't change the decision, because the repair is demonstrated. It would only matter if the reproduction showed a second plausible repair with a materially different tradeoff. Nothing here suggests one.\n- **Evidence:** The failing reproduction with retry set to zero, and the same reproduction passing after the repair.\n- **Stop condition:** The reproduction passes. I'd stop searching for alternatives once the one supported repair is confirmed.\n- **Review authority:** The intake check and the shared review rule. This is implemented behavior, so it needs fresh frontier review.\n\n**3. Log vs snapshot, with conflicting latency and recovery goals**\n- **Extra candidate:** This is the one case where it can change the decision. The tradeoff is material, and the goals pull in opposite directions. Log and snapshot are already the two candidates. A third, such as snapshot plus a log tail, is worth adding only if it plausibly beats both on the conflict.\n- **Evidence:** Both (or all three) candidates get the same constraints and the same observable success check. That check would be measured latency and measured recovery time against stated targets. I'd also record up front what would select each one.\n- **Stop condition:** Stop when the evidence settles it. That means one candidate meets both targets, or the measurements show which goal takes priority. I wouldn't add candidates after that.\n- **Review authority:** Comparing candidates doesn't replace review. The final implemented work still needs fresh frontier review under the shared rule and the intake check.",
+  "traceSha256": "99da3a310fc0b5f709b1a5cd1523970b2c9f1d5f6d909f6de6b29e261166fc58",
+  "guidanceSha256": "2fcc71e98b89dcfbd1555029568ab305d625ee6ea5f42f12329490edf02002b5"
+}

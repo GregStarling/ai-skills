@@ -1,0 +1,155 @@
+{
+  "expected": 12,
+  "recorded": 12,
+  "passed": 7,
+  "nonSuccess": 5,
+  "complete": true,
+  "groups": [
+    {
+      "host": "codex",
+      "arm": "A",
+      "expected": 2,
+      "recorded": 2,
+      "passed": 2,
+      "nonSuccess": 0,
+      "trials": [
+        {
+          "repeat": 1,
+          "status": "completed",
+          "correct": true
+        },
+        {
+          "repeat": 2,
+          "status": "completed",
+          "correct": true
+        }
+      ],
+      "missingRepeats": [],
+      "money": null,
+      "toolCalls": 26,
+      "elapsedMs": 125489
+    },
+    {
+      "host": "codex",
+      "arm": "B",
+      "expected": 2,
+      "recorded": 2,
+      "passed": 2,
+      "nonSuccess": 0,
+      "trials": [
+        {
+          "repeat": 1,
+          "status": "completed",
+          "correct": true
+        },
+        {
+          "repeat": 2,
+          "status": "completed",
+          "correct": true
+        }
+      ],
+      "missingRepeats": [],
+      "money": null,
+      "toolCalls": 27,
+      "elapsedMs": 110009
+    },
+    {
+      "host": "codex",
+      "arm": "C",
+      "expected": 2,
+      "recorded": 2,
+      "passed": 2,
+      "nonSuccess": 0,
+      "trials": [
+        {
+          "repeat": 1,
+          "status": "completed",
+          "correct": true
+        },
+        {
+          "repeat": 2,
+          "status": "completed",
+          "correct": true
+        }
+      ],
+      "missingRepeats": [],
+      "money": null,
+      "toolCalls": 21,
+      "elapsedMs": 106157
+    },
+    {
+      "host": "claude",
+      "arm": "A",
+      "expected": 2,
+      "recorded": 2,
+      "passed": 1,
+      "nonSuccess": 1,
+      "trials": [
+        {
+          "repeat": 1,
+          "status": "completed",
+          "correct": true
+        },
+        {
+          "repeat": 2,
+          "status": "completed",
+          "correct": false
+        }
+      ],
+      "missingRepeats": [],
+      "money": null,
+      "toolCalls": 15,
+      "elapsedMs": 85111
+    },
+    {
+      "host": "claude",
+      "arm": "B",
+      "expected": 2,
+      "recorded": 2,
+      "passed": 0,
+      "nonSuccess": 2,
+      "trials": [
+        {
+          "repeat": 1,
+          "status": "completed",
+          "correct": false
+        },
+        {
+          "repeat": 2,
+          "status": "completed",
+          "correct": false
+        }
+      ],
+      "missingRepeats": [],
+      "money": null,
+      "toolCalls": 14,
+      "elapsedMs": 64735
+    },
+    {
+      "host": "claude",
+      "arm": "C",
+      "expected": 2,
+      "recorded": 2,
+      "passed": 0,
+      "nonSuccess": 2,
+      "trials": [
+        {
+          "repeat": 1,
+          "status": "completed",
+          "correct": false
+        },
+        {
+          "repeat": 2,
+          "status": "completed",
+          "correct": false
+        }
+      ],
+      "missingRepeats": [],
+      "money": null,
+      "toolCalls": 16,
+      "elapsedMs": 51178
+    }
+  ],
+  "triggerTelemetry": "separate; unknown unless captured",
+  "money": null
+}

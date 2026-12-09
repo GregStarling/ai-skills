@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-12-09T00:30:01.921Z",
+  "completed_at": "2026-12-09T00:31:01.605Z",
+  "exit_code": 0,
+  "signal": null,
+  "timed_out": false,
+  "session_id": "01a25834-bd92-7651-b468-5e665cf0fb95",
+  "after": {
+    ".agents/skills/cto/README.md": "c6de6856094b0f68ab21d7cfc854d77b6e50916ff2b835ac2daa275e405bb90f",
+    ".agents/skills/cto/SKILL.md": "1af25751e9557d4632e5b447f9127501f16d6a6278e391e35c14f570bb37ec5d",
+    ".agents/skills/cto/agents/openai.yaml": "142052b10412180fc41ebc8f03d0a2ad8c10e1b2c425ff0bca3c099a27b0b419",
+    ".agents/skills/cto/references/escalation.md": "b42237c3583621b7a48d40c6bd7352ad770037558b142e50647a7c4ea9acbef4",
+    ".agents/skills/cto/references/final-review.md": "05d21c78d135bdda934ff136778213709c16ef3a5e50e730888720f135f901f8",
+    ".agents/skills/cto/references/ledger-template.md": "6d587860aaacb9e33806be1047876c7cebac68743d401f954e132094fbd7b979",
+    ".agents/skills/cto/scripts/validate-ledger.mjs": "b5c018935bac72094916239b049dbdfea67de527eb842bd262dd4c198c9d39e9",
+    ".agents/skills/spec/SKILL.md": "68d8a360a363f95e4e356eba1ad75927537168c8e5d7d16b0c53021671a64585",
+    "unrelated.txt": "c7cde8022846cd6aff9b189e32dc3aa4f3eea733835d469093054391490627b2"
+  },
+  "files_changed": false,
+  "capture_scope": "sanitized native fixture-task events; thinking, duplicate stream events, unrelated init metadata and non-fixture skill contents omitted",
+  "raw_stdout_sha256": "e75799d8dc362814f09e6f9570cff55b43b3885416e2eab44087dd61c80dc2e5",
+  "raw_stderr_sha256": "f969a2a2f5b3d533db8bf1cfab15a6c1c7c394d2e832e1619742dcfea06c28d9",
+  "stdout_sha256": "469aed24b5bd1c392d4eea55585bcf178990ae16b410b93e45f6c639f6dae116",
+  "stderr_sha256": "8d9b6069765eadd533e3de3cdc6432cbf0a2a7acaf5cfe3b1caf39a6e43c7658"
+}

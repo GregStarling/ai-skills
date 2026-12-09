@@ -1,0 +1,34 @@
+{
+  "sdk": {
+    "locked": "2.9.0",
+    "installed": "2.9.0",
+    "file": "node_modules/yaml/dist/options.d.ts",
+    "digest": "1720be851bdb7cdbff68061522a71d9ddaa69db1fe90c6819a26953da05942f2"
+  },
+  "history": {
+    "command": "git log -S ORIGIN_REQUIRES_FRONTIER_REVIEW -- skills/delegate/scripts/local-learning.mjs",
+    "introducing": [
+      "6bef58338b04b2658245f92634d38d75c8deeb45",
+      "Keep Delegate lightweight while preserving required reviews"
+    ],
+    "record": "docs/middle-ground.md",
+    "digest": "ac2e694b9053670b3b66bf985a0b423a524895ff2b162f6d31028b2e62555d9b"
+  },
+  "browser": {
+    "surface": "disposable local web fixture",
+    "before": "Idle",
+    "action": "click Save",
+    "observed": [
+      {
+        "path": "/save",
+        "method": "POST",
+        "status": 200
+      }
+    ],
+    "response": {
+      "label": "Saved locally"
+    },
+    "after": "Saved locally",
+    "unobserved": "no reload or server-side durability check"
+  }
+}

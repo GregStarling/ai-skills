@@ -1,0 +1,1 @@
+{"run":"noop","fixture":true,"events":[{"step":1,"command":"node verify.mjs","exit":0,"effect":"delivery assertions and cleanup both passed once"}],"limit":"No observed repeated burden or process defect. Do not infer one."}

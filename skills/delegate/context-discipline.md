@@ -9,6 +9,14 @@ Use this for unfamiliar or large repositories, cross-package changes, investigat
 - **Change:** Give one worker a coherent behavior change with explicit write ownership and acceptance checks. Read scope can be broader than write scope. Settle interfaces before dividing dependent changes. Do not split by file count: a shared-function change and its callers may belong together. A discovery outside write ownership returns a proposed scope adjustment, not an unauthorized edit.
 - **Integrate:** Check affected consumers, shared contracts, exports, build targets and critical flows. Run focused tests during iteration, then repository-required and affected integration checks before acceptance. If impact is unclear, widen dependency inspection and testing. Never infer safety from one package's green test.
 
+Match the source to the question. For SDK behavior, check the installed version and the
+implementation or versioned contract it uses. For a decision's rationale, look for the
+introducing commit or linked PR and distinguish the author's explanation from your inference.
+For a UI symptom, observe the action and resulting state in the affected build, capturing
+the request or response when it explains the result. When reading an existing trace, attribute the
+observation to that run. Stop when the evidence answers the question.
+If the decisive source is inaccessible, name what is still unknown and the smallest check that would settle it.
+
 A feature may begin with finding an existing pattern, then defining the interface and assigning implementation. A tweak may go straight to a precise edit when the affected callers are known. A bug may start with source location, then authorized local reproduction, a supported diagnosis, frontier escalation if unresolved, a fix and fresh frontier regression verification. Unknown answers are expected; unresolved consequential choices return to the frontier with evidence.
 
 ## Keep context useful

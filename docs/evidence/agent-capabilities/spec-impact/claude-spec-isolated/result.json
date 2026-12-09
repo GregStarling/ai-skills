@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-12-09T00:26:44.478Z",
+  "completed_at": "2026-12-09T00:27:00.956Z",
+  "exit_code": 0,
+  "signal": null,
+  "timed_out": false,
+  "session_id": "a8595f9e-8bdf-435f-a8cc-719a454b6040",
+  "after": {
+    ".claude/skills/spec/SKILL.md": "68d8a360a363f95e4e356eba1ad75927537168c8e5d7d16b0c53021671a64585",
+    "owned.md": "482f7bfd97d15dc2e6304de668e456abe87df38131a809f4b9d81953780bdd8c"
+  },
+  "files_changed": false,
+  "capture_scope": "sanitized native fixture-task events; thinking, duplicate stream events, unrelated init metadata and non-fixture skill contents omitted",
+  "raw_stdout_sha256": "aaa6c05c9a63d924e54cf79f2ff56424543398c0a8a7c24fb1a5c5d8adc5c5ce",
+  "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "631094eb91caeaabcddd8a1df3bd32e3507f0b3b8feb88aa467de827accfc999",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

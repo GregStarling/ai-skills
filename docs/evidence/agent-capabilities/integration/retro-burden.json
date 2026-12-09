@@ -1,0 +1,26 @@
+{
+  "case": "retro-burden",
+  "host": "Claude Code 2.1.296",
+  "requested": "sonnet",
+  "observed": "claude-sonnet-5-5",
+  "exit": 0,
+  "error": false,
+  "traceSha256": "dc43d8452ee81dacc8f2fde4af578c451967616701908fb0fd39494023e77242",
+  "calls": [
+    {
+      "tool": "Read",
+      "target": "/private./.claude/skills/skill-audit/references/retro.md"
+    },
+    {
+      "tool": "Read",
+      "target": "/private./run.json"
+    },
+    {
+      "tool": "Read",
+      "target": "/private./owner.md"
+    }
+  ],
+  "request": "/skill-audit retro run.json\nAssess this one completed run. Return findings in chat.",
+  "answer": "**Retro of run.json: process burden from `owner.md`**\n\n**Evidence**\n- `run.json` is triggered by a \"named repeated task\" and refers to `owner.md`.\n- `owner.md:1` says: \"Enumerate seven sources before answering every version question.\"\n- The run made 7 calls. The answer was in the first source, and the other six returned nothing relevant.\n- The key was a single known local key.\n\n**Classification:** repeated process burden caused by a skill instruction. This isn't a tool, data or permission failure. The run followed the instruction as written, and the instruction caused the extra calls.\n\n**Remedy**\n- **Source owner:** `owner.md`. It's untracked in this repo, so confirm it's the source and not an installed copy before editing.\n- **Observed friction:** \"every version question\" is unconditional. It forced six calls that added nothing when the first source already answered the question.\n- **Smallest change:** replace the line with a stop-early rule. For example: \"Check the local source first. If it gives the version, answer. Enumerate further sources only when the local one is missing or ambiguous.\" This removes process rather than adding it. I don't see evidence for a script.\n- **Evidence limits:**\n  - This is one run with a known local key. It doesn't show that the seven-source sweep is useless for other version questions, such as ones with no local key or with conflicting sources.\n  - I haven't seen why the rule was added. It may guard against stale local data. Check with the owner before shortening it.\n  - `run.json` has no timing or cost data, so the burden is measured only in call count.\n- **Falsifiable next check:** rerun a known-local-key version question under the revised text. The change holds if it needs 1 call and gets the same answer. It fails if a case where the local source is stale or wrong now returns a wrong answer. Include one such case.\n- **Experiment:** I don't think an outcome comparison is needed yet. The next check above is enough, and I haven't run anything.\n\nI haven't edited or saved anything. A change to `owner.md` needs your approval. If you want these findings saved, tell me.",
+  "stderrBytes": 0
+}

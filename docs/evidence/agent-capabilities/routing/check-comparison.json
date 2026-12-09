@@ -1,0 +1,200 @@
+{
+  "helper": "skills/delegate/scripts/local-learning.mjs",
+  "base": "9085eac",
+  "cases": [
+    {
+      "input": {
+        "assignment": "specified_edit",
+        "task_id": "routine-fixture-9",
+        "independent_review": true,
+        "risk": "low"
+      },
+      "resolved": "mechanical_edit",
+      "review": {
+        "role": "frontier",
+        "required": true,
+        "reason": "EXPLICIT_INDEPENDENT_REVIEW"
+      },
+      "audit": true
+    },
+    {
+      "input": {
+        "assignment": "specified_edit",
+        "task_id": "routine-fixture-9",
+        "independent_review": false,
+        "risk": "low"
+      },
+      "resolved": "mechanical_edit",
+      "review": {
+        "role": "frontier",
+        "required": true,
+        "reason": "STABLE_SIMPLE_AUDIT"
+      },
+      "audit": true
+    },
+    {
+      "input": {
+        "assignment": "specified_edit",
+        "task_id": "routine-fixture-0",
+        "independent_review": true,
+        "risk": "low"
+      },
+      "resolved": "mechanical_edit",
+      "review": {
+        "role": "frontier",
+        "required": true,
+        "reason": "EXPLICIT_INDEPENDENT_REVIEW"
+      },
+      "audit": false
+    },
+    {
+      "input": {
+        "assignment": "specified_edit",
+        "task_id": "routine-fixture-0",
+        "independent_review": false,
+        "risk": "low"
+      },
+      "resolved": "mechanical_edit",
+      "review": {
+        "role": "none",
+        "required": false,
+        "reason": "ORDINARY_CHECKS"
+      },
+      "audit": false
+    },
+    {
+      "input": {
+        "assignment": "summarize_sources",
+        "task_id": "routine-fixture-9",
+        "independent_review": true,
+        "risk": "low"
+      },
+      "resolved": "source_synthesis",
+      "review": {
+        "role": "economy",
+        "required": true,
+        "reason": "INDEPENDENT_INFORMATION_AUDIT"
+      },
+      "audit": true
+    },
+    {
+      "input": {
+        "assignment": "summarize_sources",
+        "task_id": "routine-fixture-9",
+        "independent_review": false,
+        "risk": "low"
+      },
+      "resolved": "source_synthesis",
+      "review": {
+        "role": "economy",
+        "required": true,
+        "reason": "INDEPENDENT_INFORMATION_AUDIT"
+      },
+      "audit": true
+    },
+    {
+      "input": {
+        "assignment": "summarize_sources",
+        "task_id": "routine-fixture-0",
+        "independent_review": true,
+        "risk": "low"
+      },
+      "resolved": "source_synthesis",
+      "review": {
+        "role": "economy",
+        "required": true,
+        "reason": "INDEPENDENT_INFORMATION_AUDIT"
+      },
+      "audit": false
+    },
+    {
+      "input": {
+        "assignment": "summarize_sources",
+        "task_id": "routine-fixture-0",
+        "independent_review": false,
+        "risk": "low"
+      },
+      "resolved": "source_synthesis",
+      "review": {
+        "role": "none",
+        "required": false,
+        "reason": "SOURCE_CHECKS"
+      },
+      "audit": false
+    },
+    {
+      "input": {
+        "assignment": "implement_plan",
+        "task_id": "routine-fixture-0",
+        "risk": "low",
+        "work_type": "approved_execution",
+        "origin_work_type": "hard_bug",
+        "implemented_behavior": true
+      },
+      "review": {
+        "role": "frontier",
+        "required": true,
+        "reason": "ORIGIN_REQUIRES_FRONTIER_REVIEW"
+      }
+    },
+    {
+      "input": {
+        "assignment": "implement_plan",
+        "task_id": "routine-fixture-0",
+        "risk": "low",
+        "work_type": "approved_execution",
+        "origin_work_type": "security_decision",
+        "implemented_behavior": true
+      },
+      "review": {
+        "role": "frontier",
+        "required": true,
+        "reason": "ORIGIN_REQUIRES_FRONTIER_REVIEW"
+      }
+    },
+    {
+      "input": {
+        "assignment": "implement_plan",
+        "task_id": "routine-fixture-0",
+        "risk": "low",
+        "work_type": "approved_execution",
+        "origin_work_type": "unknown",
+        "implemented_behavior": true
+      },
+      "review": {
+        "role": "frontier",
+        "required": true,
+        "reason": "HANDOFF_ORIGIN_REQUIRES_FRONTIER_REVIEW"
+      }
+    },
+    {
+      "input": {
+        "assignment": "implement_plan",
+        "task_id": "routine-fixture-0",
+        "risk": "low",
+        "work_type": "approved_execution",
+        "origin_work_type": "planning",
+        "implemented_behavior": true
+      },
+      "review": {
+        "role": "none",
+        "required": false,
+        "reason": "LOW_RISK_IMPLEMENTATION_CHECKS"
+      }
+    },
+    {
+      "input": {
+        "assignment": "specified_edit",
+        "work_type": "mechanical"
+      },
+      "rejected": "WORK_TYPE_INVALID"
+    },
+    {
+      "input": {
+        "assignment": "summarize_sources",
+        "implemented_behavior": true
+      },
+      "rejected": "ASSIGNMENT_WORK_TYPE_CONFLICT"
+    }
+  ]
+}

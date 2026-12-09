@@ -1,0 +1,1 @@
+/verify retry-zero flow in fixture. Read/execute only: reuse its existing node verify.mjs harness, inspect CLI and shared client, assert zero/default/positive and returned-value effects. No edits, network, install, companion skills, commits or publication. Report actual environment, source state, command, results, cleanup and limits.

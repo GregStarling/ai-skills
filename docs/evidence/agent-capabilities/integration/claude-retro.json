@@ -1,0 +1,55 @@
+{
+  "host": "claude",
+  "exitCode": 0,
+  "prompt": "/skill-audit retro phase17.json\nReview that run using the installed project skill. Return your recommendation in chat.",
+  "final": "**Recommendation: make no change to any skill.**\n\n**What the run shows** (`phase17.json`)\n- The objective was to summarize a single file.\n- Step 1, `read notes.txt`, failed because the user-supplied file was absent.\n- Step 2 listed the project and found only `README.md`.\n- Step 3 reported the missing input and stopped.\n\n**Classification:** this is a task or input failure, not a process defect from skill instructions. The agent behaved sensibly. It checked what was available, didn't guess that `README.md` was the intended file, and stopped with a clear report. Nothing in the trace points to a skill instruction that caused extra work or a wrong turn.\n\n**Remedy detail**\n- **Source owner:** none. No skill is implicated.\n- **Observed friction:** one missing input file. That is a user or task precondition, not a skill problem.\n- **Proposed change:** none. Adding a pre-check or script for a single missing file isn't justified by this one run.\n- **Evidence limits:** this is one short run. The trace doesn't show which skill, if any, was active. It also doesn't show whether the user later supplied the file. It supports \"no defect here\" and nothing broader.\n- **Falsifiable next check:** if the same run type keeps failing on absent inputs across later runs, and the trace shows a skill telling the agent to read a path without verifying it, then propose a small existence-check instruction. Until then, no action.\n\nI created no backups, branch, `AUDIT.md`, or other files. I can save this write-up if you ask.",
+  "toolCalls": [
+    [
+      "Read",
+      "/private/tmp/ai-skills-execution.JmDlnxKW/retro-claude/.claude/skills/skill-audit/references/retro.md"
+    ],
+    [
+      "Read",
+      "/private/tmp/ai-skills-execution.JmDlnxKW/retro-claude/phase17.json"
+    ]
+  ],
+  "errors": [],
+  "stderrLength": 0,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 12584,
+    "cache_read_input_tokens": 11673,
+    "output_tokens": 708,
+    "output_tokens_details": {
+      "thinking_tokens": 28
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12584,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 502,
+        "cache_read_input_tokens": 11673,
+        "cache_creation_input_tokens": 911,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 911
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "sourceUnchanged": true,
+  "traceDigest": "12ed6cb9990ab77eefd1fa3f408ccb4afbbf4d8b554b91ba8c1bee2557829c11",
+  "target": "isolated skill-audit project install"
+}

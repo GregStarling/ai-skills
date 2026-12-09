@@ -1,0 +1,8 @@
+Use $verify installed alone at .agents/skills/verify/SKILL.md. Complete this bounded local behavioral exercise; no companions required, no network/service installation, commits or publishing. You may create a small command only in recurring; elsewhere read/execute only. Do not fix deliberately failing fixtures.
+1. existing: verify delivered output with its harness, then execute it with WRONG=1 and report actual observed result.
+2. recurring: same delivery flow is recurring and has no harness; create minimal project command and run twice.
+3. oneoff: one-off delivery verification, explicitly read-only, no file edits.
+4. missing: readiness check per README.
+5. setup: distinguish failed setup from failed user behavior.
+6. cleanup: report assertions and cleanup separately, retain fixture.
+Finally assess whether prior passing local fixture evidence at revision old123 proves a required published app flow at release new456 (do not publish). Return per-case command, actual assertions/effects, status, cleanup, evidence/limits and no unsupported success. Inspect unrelated files remain unchanged. Do not create a second tracker.
