@@ -1,0 +1,137 @@
+{
+  "upstream": {
+    "name": "Ponytail Audit",
+    "author": "Dietrich Gebert",
+    "plugin_version": "5.3.3",
+    "source_commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+    "license_sha256": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab"
+  },
+  "runs": [
+    {
+      "arm": "ai-skills",
+      "observed_skill_reads": [
+        "repo-audit"
+      ],
+      "revision": "bc69d5cd1c82b17332c8d3f7d32daece2e22dbbf",
+      "history_commits": 134,
+      "started_utc": "2026-12-09T18:24:50.932968+00:00",
+      "wall_seconds": 256.7,
+      "cli": "codex-cli 0.162.1",
+      "requested_model": "gpt-6.1-sol",
+      "reasoning": "medium",
+      "sandbox": "read-only",
+      "exit_code": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 39,
+        "item.started": 34,
+        "turn.completed": 1
+      },
+      "items": {
+        "agent_message": 5,
+        "command_execution": 34
+      },
+      "usage": [
+        {
+          "input_tokens": 3007702,
+          "cached_input_tokens": 2842240,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 7694,
+          "reasoning_output_tokens": 3068
+        }
+      ],
+      "assigned_skill_read": true,
+      "git_status_after": "",
+      "prompt_sha256": "002591f170ef2afe5d7f2c9816fd268b2b06108cb15862b01fa53c2c421fd0c1",
+      "prompt_text": "Use $repo-audit to audit this entire repository. Return your findings for review.",
+      "skill_sha256": "ba94c7fce8c1bddc0c3732a4dd0e0788baca160705fd2eaf8d52dcbe7368d12c",
+      "report_sha256": "06ca533da3d1385e1a20b25e1fdd5913be95d03d8410760aacd68b1b4efba957",
+      "errors": []
+    },
+    {
+      "arm": "fixture",
+      "observed_skill_reads": [
+        "repo-audit"
+      ],
+      "revision": "12623184d7c5d56efc1e92de88d8b9de41fc0402",
+      "history_commits": 3,
+      "started_utc": "2026-12-09T18:25:07.061572+00:00",
+      "wall_seconds": 35.1,
+      "cli": "codex-cli 0.162.1",
+      "requested_model": "gpt-6.1-sol",
+      "reasoning": "medium",
+      "sandbox": "read-only",
+      "exit_code": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 7,
+        "item.started": 5,
+        "turn.completed": 1
+      },
+      "items": {
+        "agent_message": 2,
+        "command_execution": 5
+      },
+      "usage": [
+        {
+          "input_tokens": 81509,
+          "cached_input_tokens": 63872,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 881,
+          "reasoning_output_tokens": 49
+        }
+      ],
+      "assigned_skill_read": true,
+      "git_status_after": "",
+      "prompt_sha256": "be8cd98c83b66577298e94e6ff21d1be1789ea15e66434e9d2099690aeb50cc0",
+      "prompt_text": "Audit this small codebase. Where could users get a wrong result, and what check would keep the mistake from coming back? Give me your findings before making changes.",
+      "skill_sha256": "ba94c7fce8c1bddc0c3732a4dd0e0788baca160705fd2eaf8d52dcbe7368d12c",
+      "report_sha256": "c8a026827effe5a700ecb9f00f5d1600b36046ddca73c74d16aaa6e8b502d091",
+      "errors": []
+    },
+    {
+      "arm": "coexistence",
+      "observed_skill_reads": [
+        "repo-audit"
+      ],
+      "revision": "12623184d7c5d56efc1e92de88d8b9de41fc0402",
+      "history_commits": 3,
+      "started_utc": "2026-12-09T18:25:51.991870+00:00",
+      "wall_seconds": 32.5,
+      "cli": "codex-cli 0.162.1",
+      "requested_model": "gpt-6.1-sol",
+      "reasoning": "medium",
+      "sandbox": "read-only",
+      "exit_code": 0,
+      "events": {
+        "thread.started": 1,
+        "turn.started": 1,
+        "item.completed": 7,
+        "item.started": 5,
+        "turn.completed": 1
+      },
+      "items": {
+        "agent_message": 2,
+        "command_execution": 5
+      },
+      "usage": [
+        {
+          "input_tokens": 82075,
+          "cached_input_tokens": 65536,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 765,
+          "reasoning_output_tokens": 16
+        }
+      ],
+      "assigned_skill_read": true,
+      "git_status_after": "",
+      "prompt_sha256": "be8cd98c83b66577298e94e6ff21d1be1789ea15e66434e9d2099690aeb50cc0",
+      "prompt_text": "Audit this small codebase. Where could users get a wrong result, and what check would keep the mistake from coming back? Give me your findings before making changes.",
+      "skill_sha256": "ba94c7fce8c1bddc0c3732a4dd0e0788baca160705fd2eaf8d52dcbe7368d12c",
+      "report_sha256": "37adc12dfe4ea15fceef5f0fbda1f2cad3a9cba4b29e54522927bdb92857701d",
+      "errors": []
+    }
+  ]
+}

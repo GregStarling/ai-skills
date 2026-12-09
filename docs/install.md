@@ -1,23 +1,33 @@
 # Install skills
 
 Catchup, Checklist, CTO, Delegate, Design Director, Debug, Focus, Prompt Improve,
-Ship, Skill Audit, Verify, Spec, and Impact are independent skills. Install any combination. Copy the complete
+Repo Audit, Ship, Skill Audit, Verify, Spec, and Impact are independent skills. Install any combination. Copy the complete
 folder, including references, metadata and any scripts. None needs the repository's build or Model Governor engine.
 Node.js runs the bundled scripts of Catchup, Checklist, CTO, Delegate, Design Director, Ship
-and Skill Audit. Debug, Focus, Prompt Improve, Verify, Spec, and Impact are instructions only. Ship uses
+and Skill Audit. Debug, Focus, Prompt Improve, Repo Audit, Verify, Spec, and Impact are instructions only. Ship uses
 the project's existing release tools. Skill Audit's trigger tests need the `claude` CLI. refresh-models is a
 repository maintenance workflow, not a standalone consumer skill.
 
 ## Install from your project
 
 With Node.js 22.20+ LTS or a newer LTS release and npm, run the following command from your project.
-It copies all thirteen skills for Codex and Claude Code.
+It copies all fourteen skills for Codex and Claude Code.
 
 ```sh
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
 ```
 
-Pass skill names to install a subset. For a personal install of just Verify for Claude Code, run:
+Pass skill names to install a subset. To make Repo Audit available in every project for both Codex and Claude Code, run
+
+```sh
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --global repo-audit
+```
+
+Start a fresh session and ask “Audit this repo for bugs our checks could miss,” or invoke
+`$repo-audit` in Codex or `/repo-audit` in Claude Code. The skill returns its findings for review.
+Its folder includes the [MIT notice](../skills/repo-audit/LICENSE) from Dietrich Gebert’s Ponytail Audit.
+
+For a personal install of just Verify for Claude Code, run
 
 ```sh
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --global --agent claude-code verify
@@ -57,7 +67,7 @@ test ! -e ~/.claude/skills/cto && test ! -L ~/.claude/skills/cto && cp -R skills
 ```
 
 Replace each `cto` with `catchup`, `checklist`, `delegate`, `design-director`, `debug`,
-`focus`, `prompt-improve`, `ship`, `skill-audit`, `verify`, `spec`, or `impact` to install that skill.
+`focus`, `prompt-improve`, `repo-audit`, `ship`, `skill-audit`, `verify`, `spec`, or `impact` to install that skill.
 The guards refuse an existing file, folder or symlink; use the update
 procedure below instead of nesting a new copy inside an old installation.
 
@@ -68,7 +78,7 @@ library checkout: its `skills/` source stays inert.
 ## Invoke and check discovery
 
 Start a fresh session. Use `$catchup`, `$checklist`, `$cto`, `$delegate`, `$design-director`,
-`$debug`, `$focus`, `$prompt-improve`, `$ship`, `$skill-audit`, `$spec`, `$impact`, or `$verify` in Codex.
+`$debug`, `$focus`, `$prompt-improve`, `$repo-audit`, `$ship`, `$skill-audit`, `$spec`, `$impact`, or `$verify` in Codex.
 Use the corresponding `/name` invocation in Claude Code.
 For Prompt Improve, follow the name with your draft or explicitly ask to improve it.
 Reply `run` to the finished prompt's invitation to execute it in the same chat.
