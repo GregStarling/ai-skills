@@ -8,18 +8,30 @@ and Skill Audit. Debug, Focus, Prompt Improve, Verify, Spec, and Impact are inst
 the project's existing release tools. Skill Audit's trigger tests need the `claude` CLI. refresh-models is a
 repository maintenance workflow, not a standalone consumer skill.
 
-## Skills CLI
+## Install from your project
 
-From the project where you use your agent:
+With Node.js 22.20 or later and npm, run the following command from your project.
+It copies all thirteen skills for Codex and Claude Code.
 
 ```sh
-npx skills add GregStarling/ai-skills --skill catchup checklist cto delegate design-director debug focus prompt-improve ship skill-audit verify spec impact --agent codex claude-code --copy
+npx --yes --package=github:GregStarling/ai-skills install-ai-skills
 ```
 
-Choose skills and agents by omitting the names you do not need. Add `--global` for a
-personal install. The CLI's `--list` option lists skills without installing.
-`--copy` installs complete copies rather than links into the source checkout.
-See the [CLI documentation](https://github.com/vercel-labs/skills) for other agents.
+Pass skill names to install a subset. For a personal install of just Verify for Claude Code, run:
+
+```sh
+npx --yes --package=github:GregStarling/ai-skills install-ai-skills --global --agent claude-code verify
+```
+
+Whenever the installer installs Verify for Claude Code, it adds the following line to
+your personal `~/.claude/CLAUDE.md` if missing, even for a project install. It creates
+the file if needed and honors `CLAUDE_CONFIG_DIR` when set.
+
+> When I ask you to check how existing software behaves, invoke the installed `verify` skill with the Skill tool before running the check.
+
+Use `--agent codex` for Codex alone. The underlying Skills CLI is also available for
+file-only installs and listing skills with `npx skills add GregStarling/ai-skills --list`.
+See the [Skills CLI documentation](https://github.com/vercel-labs/skills).
 
 ## Manual install
 
@@ -65,7 +77,6 @@ Codex also exposes skills through its skill selector. Keep Claude
 project settings enabled for project-scope discovery. A personal Claude skill
 with the same name takes precedence over a project copy; update or remove the
 personal copy when switching versions ([host precedence rules](https://code.claude.com/docs/en/skills#resolve-skills-that-share-a-name)).
-> Add to `~/.claude/CLAUDE.md` for Claude Code — ``When I ask you to check how existing software behaves, invoke the installed `verify` skill with the Skill tool before running the check.``
 
 The shared SKILL.md is authoritative for either host; optional metadata does not
 create a separate behavioral implementation. See the [skill catalog](../README.md)
@@ -101,6 +112,7 @@ to a backup outside any skill-discovery directory, then copy the new complete
 folder. Do not merge old and new files. Local edits belong in your backup.
 
 To remove a manual install, remove only that installed skill folder or link.
-Removing CTO does not delete a project's execution ledger.
+Removing CTO does not delete a project's execution ledger. If you retire Verify from all
+Claude projects, you can remove its instruction from your personal `CLAUDE.md`.
 
 [Delegate maintainer activation and measurement notes](delegate-install.md)

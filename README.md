@@ -45,7 +45,7 @@ Each of the thirteen skills can be installed on its own.
 Install the full collection from the project where you use your agent:
 
 ```sh
-npx skills add GregStarling/ai-skills --skill catchup checklist cto delegate design-director debug focus prompt-improve ship skill-audit verify spec impact --agent codex claude-code --copy
+npx --yes --package=github:GregStarling/ai-skills install-ai-skills
 ```
 
 ## Changing how an app stores settings
@@ -329,18 +329,17 @@ optional companion.
 
 ## Install One Skill or the Whole Collection
 
-Use the [open skills CLI](https://github.com/vercel-labs/skills) from your project.
-Choose one name or list the skills you want:
+Run the installer from your project. Pass the names of the skills you want, or omit them for the full collection.
 
 ```sh
 # One skill
-npx skills add GregStarling/ai-skills --skill debug --agent codex claude-code --copy
+npx --yes --package=github:GregStarling/ai-skills install-ai-skills debug
 
 # A selection
-npx skills add GregStarling/ai-skills --skill catchup debug ship --agent codex claude-code --copy
+npx --yes --package=github:GregStarling/ai-skills install-ai-skills catchup debug ship
 
 # All thirteen
-npx skills add GregStarling/ai-skills --skill catchup checklist cto delegate design-director debug focus prompt-improve ship skill-audit verify spec impact --agent codex claude-code --copy
+npx --yes --package=github:GregStarling/ai-skills install-ai-skills
 ```
 
 | Skill | Install name | Codex | Claude Code |
@@ -359,8 +358,10 @@ npx skills add GregStarling/ai-skills --skill catchup checklist cto delegate des
 | Impact | `impact` | `$impact` | `/impact` |
 | Skill Audit | `skill-audit` | `$skill-audit` | `/skill-audit` |
 
-Add `--global` for availability across projects. Remove the agent name you do
-not use. `--copy` installs complete copies of the selected folders.
+The installer copies skills for Codex and Claude Code by default. Add `--agent codex` or
+`--agent claude-code` for a single host, and `--global` for availability across projects.
+Installing Verify for Claude Code also adds its invocation instruction to your personal
+`~/.claude/CLAUDE.md` if it is missing.
 
 Node.js runs the installer, Delegate's review helper, the Checklist, Design
 Director and CTO ledger validators, Catchup's read-only Git snapshot, Ship's
