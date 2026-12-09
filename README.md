@@ -20,6 +20,10 @@ CTO uses your answer to build the tool in the same chat. It can then call
 **Verify** to run it on sample orders and check that only fully paid orders
 waiting to ship appear in the list.
 
+In fresh repos without Ponytail, Codex (GPT-6.2 Astra) and Claude Code (Opus 5.5)
+both selected CTO, Delegate, Impact, and Verify from a request that named no
+skills. [See the prompt, skill calls, and test results](docs/evidence/cto-without-ponytail/RESULTS.md).
+
 [Install CTO](skills/cto/#install)
 
 ## The skill collection

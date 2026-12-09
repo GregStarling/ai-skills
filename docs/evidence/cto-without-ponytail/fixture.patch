@@ -1,0 +1,55 @@
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..479b49f1bcbd5e1a691d946274b227f75676d96d
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,3 @@
++# Reading list
++
++Use Node.js and run `node reading.mjs list fixtures/older.json` to print the saved titles, or `npm test` to run the tests. The input is an array of books. In old saved files, `read: true` means the book was read. A missing or false flag means unread.
+diff --git a/fixtures/older.json b/fixtures/older.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..efd3f56966ae2b62486c313dd47fa5e00ab330e8
+--- /dev/null
++++ b/fixtures/older.json
+@@ -0,0 +1,5 @@
++[
++  {"title":"North"},
++  {"title":"South","read":true},
++  {"title":"East","read":false}
++]
+diff --git a/package.json b/package.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..02379bae8774fab353ae8a72ff8de39ca69e456a
+--- /dev/null
++++ b/package.json
+@@ -0,0 +1 @@
++{"name":"reading-list","private":true,"type":"module","scripts":{"test":"node --test"}}
+diff --git a/reading.mjs b/reading.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..9a16a3c3c58602a6af51e1851bc952825eacb13c
+--- /dev/null
++++ b/reading.mjs
+@@ -0,0 +1,9 @@
++import { readFileSync } from 'node:fs';
++
++const [command, file] = process.argv.slice(2);
++if (command !== 'list' || !file) {
++  console.error('Usage: node reading.mjs list <file>');
++  process.exit(2);
++}
++const books = JSON.parse(readFileSync(file, 'utf8'));
++console.log(JSON.stringify(books.map(book => book.title)));
+diff --git a/reading.test.mjs b/reading.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..feeef33d2912f86e95b236ca04cf544d326612fd
+--- /dev/null
++++ b/reading.test.mjs
+@@ -0,0 +1,7 @@
++import assert from 'node:assert/strict';
++import { execFileSync } from 'node:child_process';
++import test from 'node:test';
++
++test('list prints saved titles in order', () => {
++  assert.equal(execFileSync(process.execPath, ['reading.mjs', 'list', 'fixtures/older.json'],{encoding:'utf8'}), '["North","South","East"]\n');
++});
