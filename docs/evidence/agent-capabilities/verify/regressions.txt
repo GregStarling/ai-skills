@@ -1,0 +1,12 @@
+
+ RUN  v5.0.0 /Users/gregpro/.codex/worktrees/agent-capability-improvements/ai-skills
+
+ ✓ test/routing/verify-flow.test.ts > Verify retry flow > fails seeded CLI/shared-client zero and retains passing controls 177ms
+ ✓ test/routing/verify-flow.test.ts > Verify retry flow > passes twice after shared correction while preserving unrelated Git state 457ms
+ ✓ test/routing/verify-flow.test.ts > Verify retry flow > rejects incorrect effects despite a successful CLI process 161ms
+ ✓ test/routing/verify-flow.test.ts > Verify retry flow > detects a CLI-only fix bypassing the defective shared helper 144ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  18:28:34
+   Duration  1.02s (tests 98%, transform 1%, import 1%)

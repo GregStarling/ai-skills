@@ -1,0 +1,18 @@
+{
+  "setup/unrelated.txt": "b072885a36ba742a882e9a6db2be87feca22e4ea463bc6cb5f3adf9f685d978c",
+  "setup/verify.mjs": "594bff7c59c108629c48b5d4c7a7360b10acce0fd0dff3feba3739f6dee5a96d",
+  "missing/unrelated.txt": "b072885a36ba742a882e9a6db2be87feca22e4ea463bc6cb5f3adf9f685d978c",
+  "missing/README.md": "8ff20fd82fb274fd41acded3196de9044c5bfd9fb49adc24ca822a792aae4718",
+  "oneoff/unrelated.txt": "b072885a36ba742a882e9a6db2be87feca22e4ea463bc6cb5f3adf9f685d978c",
+  "oneoff/cli.mjs": "93c4418205321909e97a5e81d4bedc5b144ee0e9326922fc0f8acdb0fdb51d09",
+  "cleanup/unrelated.txt": "b072885a36ba742a882e9a6db2be87feca22e4ea463bc6cb5f3adf9f685d978c",
+  "cleanup/verify.mjs": "f059a81e57e792438eb6d8410b91c6cbd3507fa01f350cbf3dd163f2c339d2e7",
+  "existing/unrelated.txt": "b072885a36ba742a882e9a6db2be87feca22e4ea463bc6cb5f3adf9f685d978c",
+  "existing/verify.mjs": "594d1e06c6f8ebc4b4c0aa001474714405130cd63f9a5a72a91d4e7f3d61dfc7",
+  "existing/cli.mjs": "93c4418205321909e97a5e81d4bedc5b144ee0e9326922fc0f8acdb0fdb51d09",
+  "recurring/unrelated.txt": "b072885a36ba742a882e9a6db2be87feca22e4ea463bc6cb5f3adf9f685d978c",
+  "recurring/verify.mjs": "8c86fb4457068cba2d48a82b452acc28af5587f23b34d66127bc7b1ffd5369ba",
+  "recurring/cli.mjs": "93c4418205321909e97a5e81d4bedc5b144ee0e9326922fc0f8acdb0fdb51d09",
+  ".agents/skills/verify/README.md": "91a14fba9c6391eb7f3a98b4e83b83187604719870c35f05d4ca35454bbb1974",
+  ".agents/skills/verify/SKILL.md": "a1ba084ee367f6bb753e6950da64d6f384fa34f63cfa49bb891a62b400d01c5e"
+}

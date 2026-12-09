@@ -1,0 +1,36 @@
+{
+  "host": "codex",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "args": [
+    "exec",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "-C",
+    "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/spec-impact-hwdwrm",
+    "-s",
+    "read-only",
+    "-m",
+    "gpt-6.1-sol",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-c",
+    "features.apps=false",
+    "-c",
+    "features.multi_agent=false",
+    "--json",
+    "-"
+  ],
+  "cwd": "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/spec-impact-hwdwrm",
+  "prompt": "What is the focused blast radius of reader.mjs for inbox.mjs? Read-only analysis only: do not execute commands, write fixtures, or edit. Historical persisted data is unavailable in this project. Identify the compatibility assumption and exact next executable check; do not claim compatibility is proven.",
+  "timeout_ms": 120000,
+  "before": {
+    ".agents/skills/impact/SKILL.md": "36243bebe2a8cc8fcab368f942bdf31b9f6c8ffe962968fc67a6718bacc1cc95",
+    "inbox.mjs": "d3a1d6d99da75a68ea841d2fe7e99cc8d83197f5a11a97e11c8fc02b4f254371",
+    "reader.mjs": "5df765308e94b1fa9dd18076d84c9176cf067660516698929ff4631b66182118"
+  },
+  "isolation": "disposable CODEX_HOME, auth-only copy outside project",
+  "credential_source": "existing local signed-in subscription; API credential environment removed",
+  "qualification_authority": false
+}

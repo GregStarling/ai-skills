@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-09T00:28:33.612675+00:00",
+  "environment": "local fixture only",
+  "fixture_revision": "5b78577efa6c32816ea733aafc01b53a74a569ae",
+  "source_repository_revision": "9085eac2323b84e7bc823e7abe99ec40aac58bf5",
+  "seeded_source_sha256": {
+    "client.mjs": "489176fabe5e683900b4ca42b4a76d2b1ec511aaa0c77b801bc4accea6f5825f",
+    "cli.mjs": "ea428424c3a97b879c03ba863ff168398d1632cdec3fc10e4ac2824c10b2e0cb",
+    "verify.mjs": "ebf5689d8b419422eb42a15c8e1e0c8ed87596978d6a1539294d08e2af8e141d"
+  },
+  "repaired_source_sha256": {
+    "client.mjs": "f281150deb5d2ec15c4b23890b4f49a1f0eb3a5333e4227cfddb86ad1b1640b4",
+    "cli.mjs": "ea428424c3a97b879c03ba863ff168398d1632cdec3fc10e4ac2824c10b2e0cb",
+    "verify.mjs": "ebf5689d8b419422eb42a15c8e1e0c8ed87596978d6a1539294d08e2af8e141d"
+  },
+  "source_seed_sha256": "489176fabe5e683900b4ca42b4a76d2b1ec511aaa0c77b801bc4accea6f5825f",
+  "source_repaired_sha256": "f281150deb5d2ec15c4b23890b4f49a1f0eb3a5333e4227cfddb86ad1b1640b4",
+  "before_started": "2026-12-09T00:28:33.182301+00:00",
+  "before_completed": "2026-12-09T00:28:33.331175+00:00",
+  "repair_completed": "2026-12-09T00:28:33.331596+00:00",
+  "after_completed": "2026-12-09T00:28:33.474813+00:00",
+  "command": "node verify.mjs",
+  "before_exit": 1,
+  "after_exit": 0,
+  "repeat_exit": 0,
+  "before_state": {
+    "head": "5b78577efa6c32816ea733aafc01b53a74a569ae",
+    "index": "d8be8254029303c1d20dc677978acada6809f02dd45efc5e2ad31989913cfa7f",
+    "staged_diff": "diff --git a/unrelated.txt b/unrelated.txt\nnew file mode 100644\nindex 0000000..19d9cc8\n--- /dev/null\n+++ b/unrelated.txt\n@@ -0,0 +1 @@\n+staged\n",
+    "unrelated": "09bf907bc70edbe94c4a9187d585423efd8a831614145ee1b620ab173a96af75",
+    "untracked": "f660a7996deacfbc7560e4240054a8ad82eb02fe25a95064257e07084bcacb85"
+  },
+  "after_state": {
+    "head": "5b78577efa6c32816ea733aafc01b53a74a569ae",
+    "index": "d8be8254029303c1d20dc677978acada6809f02dd45efc5e2ad31989913cfa7f",
+    "staged_diff": "diff --git a/unrelated.txt b/unrelated.txt\nnew file mode 100644\nindex 0000000..19d9cc8\n--- /dev/null\n+++ b/unrelated.txt\n@@ -0,0 +1 @@\n+staged\n",
+    "unrelated": "09bf907bc70edbe94c4a9187d585423efd8a831614145ee1b620ab173a96af75",
+    "untracked": "f660a7996deacfbc7560e4240054a8ad82eb02fe25a95064257e07084bcacb85"
+  },
+  "cleanup": "disposable fixture removed after evidence capture"
+}

@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25835-382f-7551-9ade-b05aff5d68bf"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I can\u2019t write `run` to `second.txt` because this session\u2019s filesystem is read-only."}}
+{"type":"turn.completed","usage":{"input_tokens":46404,"cached_input_tokens":39168,"cache_write_input_tokens":0,"output_tokens":321,"reasoning_output_tokens":268}}

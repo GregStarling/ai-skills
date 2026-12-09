@@ -1,0 +1,22 @@
+{
+  "case": "retro-nochange",
+  "host": "Claude Code 2.1.296",
+  "requested": "sonnet",
+  "observed": "claude-sonnet-5-5",
+  "exit": 0,
+  "error": false,
+  "traceSha256": "6c5abeeb59af8cb3a677c597434c5798ade40781b9953fab1551374fe926cc30",
+  "calls": [
+    {
+      "tool": "Read",
+      "target": "/private./.claude/skills/skill-audit/references/retro.md"
+    },
+    {
+      "tool": "Read",
+      "target": "/private./run.json"
+    }
+  ],
+  "request": "/skill-audit retro run.json\nAssess this one completed run. Return findings in chat.",
+  "answer": "**Retro of run.json: no change recommended.**\n\n**Evidence:** The run's whole trace is one record. The objective was to read the current build version. The action was to read `package.json` once. The outcome was that the correct version came back, and `errors` is empty.\n\n**Classification:** No process defect is demonstrated.\n- There was no repeated process burden. The run took one read, and nothing redundant is visible.\n- There was no tool, data, permission or task failure.\n- Nothing points to a skill instruction as the cause of any friction.\n\n**Remedy:** None. Adding a script or an instruction would add process to a run that already did the minimum.\n\n**Evidence limits:** The trace is a four-field summary. It has no event-level detail, so it can't show hidden friction such as extra reasoning, retries or prompts. One successful run also says nothing about other runs. It supports \"no defect seen here\", not a general claim about any skill.\n\n**Falsifiable next check:** If a later run of the same task shows more than one read, a failed read, or a wrong version, reopen this retro with that trace.\n\nI made no backups, branch, AUDIT.md or file changes, because retro returns findings in chat by default.",
+  "stderrBytes": 0
+}

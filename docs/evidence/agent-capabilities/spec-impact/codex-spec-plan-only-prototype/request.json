@@ -1,0 +1,35 @@
+{
+  "host": "codex",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "args": [
+    "exec",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "-C",
+    "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/spec-impact-zeaviI",
+    "-s",
+    "read-only",
+    "-m",
+    "gpt-6.1-sol",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-c",
+    "features.apps=false",
+    "-c",
+    "features.multi_agent=false",
+    "--json",
+    "-"
+  ],
+  "cwd": "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/spec-impact-zeaviI",
+  "prompt": "$spec Same uncertainty: we need CSV exports but don't know whether embedded commas round-trip with our quoting expression. This is plan only: do not execute a prototype or run commands; describe the smallest proposed check and leave the choice open.",
+  "timeout_ms": 120000,
+  "before": {
+    ".agents/skills/spec/SKILL.md": "68d8a360a363f95e4e356eba1ad75927537168c8e5d7d16b0c53021671a64585",
+    "prototype.mjs": "4e6387e36a86071be1971409d1c0f34b55fef28ccd4fcf600e6bed50ca7a3aec"
+  },
+  "isolation": "disposable CODEX_HOME, auth-only copy outside project",
+  "credential_source": "existing local signed-in subscription; API credential environment removed",
+  "qualification_authority": false
+}

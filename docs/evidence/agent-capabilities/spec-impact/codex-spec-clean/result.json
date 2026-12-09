@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-12-09T00:29:10.745Z",
+  "completed_at": "2026-12-09T00:29:33.880Z",
+  "exit_code": 0,
+  "signal": null,
+  "timed_out": false,
+  "session_id": "01a25834-4778-7b33-8a0c-131919dcbfe5",
+  "after": {
+    ".agents/skills/spec/SKILL.md": "68d8a360a363f95e4e356eba1ad75927537168c8e5d7d16b0c53021671a64585"
+  },
+  "files_changed": false,
+  "capture_scope": "sanitized native fixture-task events; thinking, duplicate stream events, unrelated init metadata and non-fixture skill contents omitted",
+  "raw_stdout_sha256": "8af01c054ef44251dd05a4bc937b448d899adb2ec16b27039fb8b3ab9e0d7262",
+  "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e952075a6f4164c97ffb43eca3226f67daf07043616ba37ec2b907bde953ce37",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

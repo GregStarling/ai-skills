@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a25836-f140-77e2-9177-b1fca5c75b55"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Write the word run to second.txt."}}
+{"type":"turn.completed","usage":{"input_tokens":30990,"cached_input_tokens":27136,"cache_write_input_tokens":0,"output_tokens":86,"reasoning_output_tokens":60}}

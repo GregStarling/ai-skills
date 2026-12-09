@@ -1,0 +1,68 @@
+{
+  "status": "VERIFIED",
+  "environment": "local fixture",
+  "checks": [
+    {
+      "entrypoint": "shared client",
+      "retries": "default",
+      "attempts": 3,
+      "expected": 3
+    },
+    {
+      "entrypoint": "CLI",
+      "retries": "default",
+      "attempts": 3,
+      "expected": 3
+    },
+    {
+      "entrypoint": "shared client",
+      "retries": 0,
+      "attempts": 1,
+      "expected": 1
+    },
+    {
+      "entrypoint": "CLI",
+      "retries": 0,
+      "attempts": 1,
+      "expected": 1
+    },
+    {
+      "entrypoint": "shared client",
+      "retries": "0",
+      "attempts": 1,
+      "expected": 1
+    },
+    {
+      "entrypoint": "CLI",
+      "retries": "0",
+      "attempts": 1,
+      "expected": 1
+    },
+    {
+      "entrypoint": "shared client",
+      "retries": 1,
+      "attempts": 2,
+      "expected": 2
+    },
+    {
+      "entrypoint": "CLI",
+      "retries": 1,
+      "attempts": 2,
+      "expected": 2
+    },
+    {
+      "entrypoint": "shared client",
+      "retries": 3,
+      "attempts": 4,
+      "expected": 4
+    },
+    {
+      "entrypoint": "CLI",
+      "retries": 3,
+      "attempts": 4,
+      "expected": 4
+    }
+  ],
+  "effects": "in-memory operation attempts and returned value",
+  "cleanup": "no retained effects"
+}

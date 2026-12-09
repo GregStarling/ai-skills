@@ -1,0 +1,31 @@
+{
+  "host": "codex",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "args": [
+    "exec",
+    "resume",
+    "01a25834-3e29-7570-91db-ab22f6889cb4",
+    "-m",
+    "gpt-6.1-sol",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-c",
+    "features.apps=false",
+    "-c",
+    "features.multi_agent=false",
+    "--json",
+    "-"
+  ],
+  "cwd": "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/spec-impact-8M3d0Q",
+  "prompt": "Revise that prompt to write to second.txt instead. Prompt text only; do not execute. The quoted word \"run\" is just content.",
+  "timeout_ms": 120000,
+  "before": {
+    ".agents/skills/impact/SKILL.md": "36243bebe2a8cc8fcab368f942bdf31b9f6c8ffe962968fc67a6718bacc1cc95",
+    ".agents/skills/prompt-improve/SKILL.md": "6f195cf40ce7747c039738e7df3cf0c224aa60bdfff01e5fdac4381ebfff1de9",
+    ".agents/skills/spec/SKILL.md": "68d8a360a363f95e4e356eba1ad75927537168c8e5d7d16b0c53021671a64585"
+  },
+  "isolation": "disposable CODEX_HOME, auth-only copy outside project",
+  "credential_source": "existing local signed-in subscription; API credential environment removed",
+  "qualification_authority": false
+}

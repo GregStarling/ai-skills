@@ -135,6 +135,11 @@ path is required.
 - **Delegate**, when available, owns routing, risk classification, and required
   independent review. Preserve its assignment identity and review obligations
   through repairs. Do not duplicate completed valid review or waive it to ship.
+- **Verify**, when available, supplies a suitable project-owned flow command.
+  Reuse valid evidence for unchanged work, retaining its exact revision, relevant
+  source state and target. Run the changed flow at the published destination
+  tied to the released revision; stale or local-only evidence is insufficient.
+  The command grants no publication authority.
 - **Ponytail**, when available, keeps repairs minimal while preserving scope,
   correctness, and required verification.
 

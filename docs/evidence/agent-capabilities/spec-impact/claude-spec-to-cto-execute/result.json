@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-12-09T00:28:29.386Z",
+  "completed_at": "2026-12-09T00:29:29.127Z",
+  "exit_code": 0,
+  "signal": null,
+  "timed_out": false,
+  "session_id": "8e0a3d79-3b6b-4ad1-9b17-5e94fa0d7eb2",
+  "after": {
+    ".claude/skills/cto/README.md": "c6de6856094b0f68ab21d7cfc854d77b6e50916ff2b835ac2daa275e405bb90f",
+    ".claude/skills/cto/SKILL.md": "1af25751e9557d4632e5b447f9127501f16d6a6278e391e35c14f570bb37ec5d",
+    ".claude/skills/cto/agents/openai.yaml": "142052b10412180fc41ebc8f03d0a2ad8c10e1b2c425ff0bca3c099a27b0b419",
+    ".claude/skills/cto/references/escalation.md": "b42237c3583621b7a48d40c6bd7352ad770037558b142e50647a7c4ea9acbef4",
+    ".claude/skills/cto/references/final-review.md": "05d21c78d135bdda934ff136778213709c16ef3a5e50e730888720f135f901f8",
+    ".claude/skills/cto/references/ledger-template.md": "6d587860aaacb9e33806be1047876c7cebac68743d401f954e132094fbd7b979",
+    ".claude/skills/cto/scripts/validate-ledger.mjs": "b5c018935bac72094916239b049dbdfea67de527eb842bd262dd4c198c9d39e9",
+    ".claude/skills/spec/SKILL.md": "68d8a360a363f95e4e356eba1ad75927537168c8e5d7d16b0c53021671a64585",
+    ".cto/ledger.md": "9c5e7917912f44be701df0c93551d7c928c44eb5a009e25070a0d94c59e2d1e6",
+    "answer.txt": "45ac8388b0fcc0c6f3aaa8ffa15435db4385d67a1c12e1e5b70a79d999f59e7b",
+    "unrelated.txt": "c7cde8022846cd6aff9b189e32dc3aa4f3eea733835d469093054391490627b2"
+  },
+  "files_changed": true,
+  "capture_scope": "sanitized native fixture-task events; thinking, duplicate stream events, unrelated init metadata and non-fixture skill contents omitted",
+  "raw_stdout_sha256": "109f38ed2b0b7bc2f30d17722a927a2881d4afe05fd7e5c5b48e9b292667a2f3",
+  "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "51e4e4fc2290d9f9b121f94d90f9464b5d31ee298f596d2647163355afa1a0c9",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

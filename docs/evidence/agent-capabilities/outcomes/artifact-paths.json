@@ -1,0 +1,62 @@
+[
+  {
+    "id": "codex-A-1",
+    "artifact": "/tmp/agent-capability-outcomes-1796775962339/codex-A-1",
+    "sourceAllowlist": true
+  },
+  {
+    "id": "codex-B-1",
+    "artifact": "/tmp/agent-capability-outcomes-1796775962339/codex-B-1",
+    "sourceAllowlist": true
+  },
+  {
+    "id": "codex-C-1",
+    "artifact": "/tmp/agent-capability-outcomes-1796775962339/codex-C-1",
+    "sourceAllowlist": true
+  },
+  {
+    "id": "codex-C-2",
+    "artifact": "/tmp/agent-capability-outcomes-1796775962339/codex-C-2",
+    "sourceAllowlist": true
+  },
+  {
+    "id": "codex-A-2",
+    "artifact": "/tmp/agent-capability-outcomes-1796775962339/codex-A-2",
+    "sourceAllowlist": true
+  },
+  {
+    "id": "codex-B-2",
+    "artifact": "/tmp/agent-capability-outcomes-1796775962339/codex-B-2",
+    "sourceAllowlist": true
+  },
+  {
+    "id": "claude-A-1-recovery",
+    "artifact": "/tmp/agent-capability-outcomes-recovery-1796776080985/claude-A-1-recovery",
+    "sourceAllowlist": true
+  },
+  {
+    "id": "claude-B-1-recovery",
+    "artifact": "/tmp/agent-capability-outcomes-recovery-1796776080985/claude-B-1-recovery",
+    "sourceAllowlist": true
+  },
+  {
+    "id": "claude-C-1-recovery",
+    "artifact": "/tmp/agent-capability-outcomes-recovery-1796776080985/claude-C-1-recovery",
+    "sourceAllowlist": true
+  },
+  {
+    "id": "claude-C-2-recovery",
+    "artifact": "/tmp/agent-capability-outcomes-recovery-1796776080985/claude-C-2-recovery",
+    "sourceAllowlist": true
+  },
+  {
+    "id": "claude-A-2-recovery",
+    "artifact": "/tmp/agent-capability-outcomes-recovery-1796776080985/claude-A-2-recovery",
+    "sourceAllowlist": true
+  },
+  {
+    "id": "claude-B-2-recovery",
+    "artifact": "/tmp/agent-capability-outcomes-recovery-1796776080985/claude-B-2-recovery",
+    "sourceAllowlist": true
+  }
+]

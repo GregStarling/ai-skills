@@ -1,0 +1,35 @@
+{
+  "host": "codex",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "args": [
+    "exec",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "-C",
+    "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/spec-impact-JqtEfs",
+    "-s",
+    "read-only",
+    "-m",
+    "gpt-6.1-sol",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-c",
+    "features.apps=false",
+    "-c",
+    "features.multi_agent=false",
+    "--json",
+    "-"
+  ],
+  "cwd": "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/spec-impact-JqtEfs",
+  "prompt": "Turn our conversation into a draft implementation spec. We need CSV exports. The material uncertainty is whether an embedded comma can survive our available quoting expression JSON.stringify(value) for this one field; that changes whether to keep this expression in the spec. Explicitly authorized: run exactly one disposable check, node prototype.mjs, in this project and report how the observation narrows the spec. Do not change any files, install, or implement the feature. The check is a narrow fixture, not a general CSV proof.",
+  "timeout_ms": 120000,
+  "before": {
+    ".agents/skills/spec/SKILL.md": "68d8a360a363f95e4e356eba1ad75927537168c8e5d7d16b0c53021671a64585",
+    "prototype.mjs": "0ab04284aad14e3bec2b1717ac228572149a434aac821cb09abbf17dab0f6ede"
+  },
+  "isolation": "disposable CODEX_HOME, auth-only copy outside project",
+  "credential_source": "existing local signed-in subscription; API credential environment removed",
+  "qualification_authority": false
+}

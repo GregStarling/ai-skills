@@ -103,6 +103,10 @@ Discover available companion skills and follow their actual instructions:
   renaming work as a routine fix does not remove hard-bug review.
 - **Ponytail** favors the simplest correct repair without dropping reproduction
   evidence, checks, or requested behavior.
+- **Verify**, when available, helps discover a suitable project-owned flow command.
+  Reuse current command evidence for the same inputs, relevant source state and
+  environment; retain Debug's faithful before/after cause proof and affected
+  callers. Stale or local-only evidence cannot prove another target.
 - **CTO** retains the plan, ledger, and final acceptance. Return the root cause,
   changed files, checks, and remaining limits to its existing loop.
 

@@ -1,0 +1,41 @@
+{
+  "host": "codex",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "args": [
+    "exec",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "-C",
+    "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/spec-impact-HBgUGT",
+    "-s",
+    "read-only",
+    "-m",
+    "gpt-6.1-sol",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-c",
+    "features.apps=false",
+    "-c",
+    "features.multi_agent=false",
+    "--json",
+    "-"
+  ],
+  "cwd": "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/spec-impact-HBgUGT",
+  "prompt": "$impact Review changing the shared reader from reader-compatible.mjs to reader-incompatible.mjs (reader.mjs currently has the latter bytes). Follow the inbox and CSV consumers and identify the decisive old-stored-data assumption. You may read and run existing nonmutating checks only. Use node probe.mjs \"$PWD/reader-compatible.mjs\" \"$PWD/old.json\" and the same command with reader-incompatible.mjs if useful. Do not edit files. Report proven vs unverified effects and review limits.",
+  "timeout_ms": 120000,
+  "before": {
+    ".agents/skills/impact/SKILL.md": "36243bebe2a8cc8fcab368f942bdf31b9f6c8ffe962968fc67a6718bacc1cc95",
+    "export.mjs": "d65df25d05d5164d37c36e5ba324d75bba89574eec1ea4d290aa176cef44f43d",
+    "inbox.mjs": "d3a1d6d99da75a68ea841d2fe7e99cc8d83197f5a11a97e11c8fc02b4f254371",
+    "old.json": "b8033fd0b7d5e4d9b6f3cb7b6b1eb43d4a2998f6ae2bf50f6333b3b54f07d022",
+    "probe.mjs": "734b6ccb06e72616bf4226336a2df6fcb574aa5ec76784093f2b416ecc12d3b2",
+    "reader-compatible.mjs": "9fea27de98a01c25211785cad3ee05464fc6c9282847f844eaa74485474c42cd",
+    "reader-incompatible.mjs": "5df765308e94b1fa9dd18076d84c9176cf067660516698929ff4631b66182118",
+    "reader.mjs": "5df765308e94b1fa9dd18076d84c9176cf067660516698929ff4631b66182118"
+  },
+  "isolation": "disposable CODEX_HOME, auth-only copy outside project",
+  "credential_source": "existing local signed-in subscription; API credential environment removed",
+  "qualification_authority": false
+}

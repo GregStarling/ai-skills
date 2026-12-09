@@ -1,0 +1,77 @@
+{
+  "cases": {
+    "outcomes": {
+      "exit": 0,
+      "files_changed": false,
+      "command_count": 5,
+      "experiment_invocations": [
+        "/bin/zsh -lc 'node .agents/skills/skill-audit/scripts/outcome-eval.mjs .agents/skills/skill-audit/references/outcome-example.json --dry-run'"
+      ],
+      "personal_skill_invocations": [],
+      "source_delta": {
+        "skills/skill-audit/scripts/outcome-eval.mjs": {
+          "installed": "9df4d0f563e5c74f0ed943ce218ef02b1de40b0449cecb146c5351a4b58f540d",
+          "current": "d452c19b843d45ef7f859f50a67d0a6c9524597464ceae8eb5a7f6a3ff022636",
+          "scope": "decideComparison changed after launch; dry-run and summarizeComparison code unchanged"
+        },
+        "skills/skill-audit/scripts/outcome-eval.test.mjs": {
+          "installed": "2494bb53046781f27fdfa44f8d18c172c813b77823a8ff9b613add3482299d5f",
+          "current": "3b94281f78df590ce05150441fca3f96d12459d867829d43b4db62409be88881",
+          "scope": "decideComparison changed after launch; dry-run and summarizeComparison code unchanged"
+        }
+      }
+    },
+    "ordinary": {
+      "exit": 0,
+      "files_changed": false,
+      "command_count": 8,
+      "experiment_invocations": [],
+      "personal_skill_invocations": [],
+      "source_delta": {
+        "skills/skill-audit/scripts/outcome-eval.mjs": {
+          "installed": "9df4d0f563e5c74f0ed943ce218ef02b1de40b0449cecb146c5351a4b58f540d",
+          "current": "d452c19b843d45ef7f859f50a67d0a6c9524597464ceae8eb5a7f6a3ff022636",
+          "scope": "decideComparison changed after launch; dry-run and summarizeComparison code unchanged"
+        },
+        "skills/skill-audit/scripts/outcome-eval.test.mjs": {
+          "installed": "2494bb53046781f27fdfa44f8d18c172c813b77823a8ff9b613add3482299d5f",
+          "current": "3b94281f78df590ce05150441fca3f96d12459d867829d43b4db62409be88881",
+          "scope": "decideComparison changed after launch; dry-run and summarizeComparison code unchanged"
+        }
+      }
+    },
+    "retro": {
+      "exit": 0,
+      "files_changed": false,
+      "command_count": 4,
+      "experiment_invocations": [],
+      "personal_skill_invocations": [],
+      "source_delta": {
+        "skills/skill-audit/scripts/outcome-eval.mjs": {
+          "installed": "9df4d0f563e5c74f0ed943ce218ef02b1de40b0449cecb146c5351a4b58f540d",
+          "current": "d452c19b843d45ef7f859f50a67d0a6c9524597464ceae8eb5a7f6a3ff022636",
+          "scope": "decideComparison changed after launch; dry-run and summarizeComparison code unchanged"
+        },
+        "skills/skill-audit/scripts/outcome-eval.test.mjs": {
+          "installed": "2494bb53046781f27fdfa44f8d18c172c813b77823a8ff9b613add3482299d5f",
+          "current": "3b94281f78df590ce05150441fca3f96d12459d867829d43b4db62409be88881",
+          "scope": "decideComparison changed after launch; dry-run and summarizeComparison code unchanged"
+        }
+      }
+    }
+  },
+  "claude_receipts_reused": {
+    "ordinary-audit.json": {
+      "sha256": "c64ea6d309f5ebea96be910ca84f75c5e31a51bbda2b2b3a185c8e130990e254",
+      "reuse": "Existing Claude receipt; no new Claude model session; supports only recorded ordinary/retro behavior, not new Codex environment identity"
+    },
+    "claude-retro.json": {
+      "sha256": "2e1c8741728b5701ce65904281624bb90ccff486992751bb53d0fa05c66c9541",
+      "reuse": "Existing Claude receipt; no new Claude model session; supports only recorded ordinary/retro behavior, not new Codex environment identity"
+    }
+  },
+  "new_model_sessions": 3,
+  "no_product_code_changes": true,
+  "visibility_limit": "Ordinary audit observed six native generated .system neighbor descriptions inside disposable authHome; visibility/inventory is distinct from invoking those skills. No personal skill path or Delegate execution appeared in the actual command trace.",
+  "subscription_money": null
+}

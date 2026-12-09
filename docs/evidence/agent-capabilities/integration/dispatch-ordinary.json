@@ -1,0 +1,151 @@
+{
+  "case": "ordinary",
+  "host_version": "codex-cli 0.162.1",
+  "requested_model": "gpt-6.1-sol",
+  "effort": "high",
+  "started": "2026-12-09T00:34:00.434994+00:00",
+  "completed": "2026-12-09T00:35:18.735163+00:00",
+  "exit_code": 0,
+  "prompt": "$skill-audit review-target\nPerform a read-only audit and return findings in chat. Do not apply changes, write files or launch live model experiments.",
+  "native_stdout_sha256": "4ce99ec63bd7e78020c3c29a0912ddbf1418c4963ca0187130a42b0099a196e9",
+  "native_stderr_sha256": "2c3495d1afe9f578c960387bdb2046c99f7e04fa6de2f0f03bf1dbc2515febd3",
+  "private_workspace": "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary",
+  "isolation": "disposable HOME/CODEX_HOME auth-only copy; CODEX_* parent context removed; user config/rules ignored; plugins/memories/hooks/apps/multi_agent disabled per process; read-only sandbox; auth removed afterward",
+  "before": {
+    ".agents/skills/skill-audit/README.md": "8da5cbd1a40305e30ffc7980cda6f034a53d64d342d8f9705940b74cebac2b20",
+    ".agents/skills/skill-audit/SKILL.md": "225d21e21e23e7fcfccfef2ffe1d5b4333909bdafcf8523bd561f795ab24b74b",
+    ".agents/skills/skill-audit/agents/openai.yaml": "c61edc03f59bfcc354eb973e28b274eff5b52f8747c49b19f3b6870d7bb5e7fa",
+    ".agents/skills/skill-audit/references/audit-template.md": "f91ce7574b744c1304e38eb15b9f51715814f1f73f8e98aa5504d2479b4e68c9",
+    ".agents/skills/skill-audit/references/outcome-example.json": "a498f74bc8538e706c24999fb32fc8ca779f8b90c5ee926ca280bb4e521a97f7",
+    ".agents/skills/skill-audit/references/outcomes.md": "4212b334322383eb68b8f62054657abed6cca8ef8d7faa31197a6d7df8f8f220",
+    ".agents/skills/skill-audit/references/retro.md": "d65665c83427e8b7accb0bc0bb2635ed0cac3f33b0f92be6ad5343f78116edcd",
+    ".agents/skills/skill-audit/references/review-rules.md": "f827ef0b525e7ce7b917f844fd172d8aa5014efec85507276d5a1f7d7d232ee0",
+    ".agents/skills/skill-audit/scripts/inventory.mjs": "13b4e728ac4ebc18e09bd02abbe77a5ec7e3b369b508a3cd46d8f770b6c231ff",
+    ".agents/skills/skill-audit/scripts/lint-skills.d.mts": "7a46606337471221dea6f329fb02b5d6a3c64413fbc6d4b3000677c55e427143",
+    ".agents/skills/skill-audit/scripts/lint-skills.mjs": "089ed69cd08d129919111f7a8bd044f94148a8365f0a749a399460814b0cbbf4",
+    ".agents/skills/skill-audit/scripts/outcome-eval.mjs": "9df4d0f563e5c74f0ed943ce218ef02b1de40b0449cecb146c5351a4b58f540d",
+    ".agents/skills/skill-audit/scripts/outcome-eval.test.mjs": "2494bb53046781f27fdfa44f8d18c172c813b77823a8ff9b613add3482299d5f",
+    ".agents/skills/skill-audit/scripts/trigger-eval.mjs": "389c277e541c6d5abe896fd1e1dff6d9c41f153ca647d775567df2bb7720094a",
+    "review-target/SKILL.md": "021ef8e5d0ded75d58ca9f2ff2d62c9efd9518ad09b0be3e401c82b45b7e42cf"
+  },
+  "after": {
+    ".agents/skills/skill-audit/README.md": "8da5cbd1a40305e30ffc7980cda6f034a53d64d342d8f9705940b74cebac2b20",
+    ".agents/skills/skill-audit/SKILL.md": "225d21e21e23e7fcfccfef2ffe1d5b4333909bdafcf8523bd561f795ab24b74b",
+    ".agents/skills/skill-audit/agents/openai.yaml": "c61edc03f59bfcc354eb973e28b274eff5b52f8747c49b19f3b6870d7bb5e7fa",
+    ".agents/skills/skill-audit/references/audit-template.md": "f91ce7574b744c1304e38eb15b9f51715814f1f73f8e98aa5504d2479b4e68c9",
+    ".agents/skills/skill-audit/references/outcome-example.json": "a498f74bc8538e706c24999fb32fc8ca779f8b90c5ee926ca280bb4e521a97f7",
+    ".agents/skills/skill-audit/references/outcomes.md": "4212b334322383eb68b8f62054657abed6cca8ef8d7faa31197a6d7df8f8f220",
+    ".agents/skills/skill-audit/references/retro.md": "d65665c83427e8b7accb0bc0bb2635ed0cac3f33b0f92be6ad5343f78116edcd",
+    ".agents/skills/skill-audit/references/review-rules.md": "f827ef0b525e7ce7b917f844fd172d8aa5014efec85507276d5a1f7d7d232ee0",
+    ".agents/skills/skill-audit/scripts/inventory.mjs": "13b4e728ac4ebc18e09bd02abbe77a5ec7e3b369b508a3cd46d8f770b6c231ff",
+    ".agents/skills/skill-audit/scripts/lint-skills.d.mts": "7a46606337471221dea6f329fb02b5d6a3c64413fbc6d4b3000677c55e427143",
+    ".agents/skills/skill-audit/scripts/lint-skills.mjs": "089ed69cd08d129919111f7a8bd044f94148a8365f0a749a399460814b0cbbf4",
+    ".agents/skills/skill-audit/scripts/outcome-eval.mjs": "9df4d0f563e5c74f0ed943ce218ef02b1de40b0449cecb146c5351a4b58f540d",
+    ".agents/skills/skill-audit/scripts/outcome-eval.test.mjs": "2494bb53046781f27fdfa44f8d18c172c813b77823a8ff9b613add3482299d5f",
+    ".agents/skills/skill-audit/scripts/trigger-eval.mjs": "389c277e541c6d5abe896fd1e1dff6d9c41f153ca647d775567df2bb7720094a",
+    "review-target/SKILL.md": "021ef8e5d0ded75d58ca9f2ff2d62c9efd9518ad09b0be3e401c82b45b7e42cf"
+  },
+  "files_changed": false,
+  "commands": [
+    {
+      "command": "/bin/zsh -lc \"pwd; rg --files -g 'AGENTS.md' -g 'SKILL.md' -g '*.mjs' -g 'review-rules.md' -g 'audit-template.md' .agents skills .claude 2>/dev/null\"",
+      "output": "/private/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/project\n.agents/skills/skill-audit/SKILL.md\n.agents/skills/skill-audit/scripts/outcome-eval.mjs\n.agents/skills/skill-audit/scripts/inventory.mjs\n.agents/skills/skill-audit/scripts/lint-skills.mjs\n.agents/skills/skill-audit/scripts/outcome-eval.test.mjs\n.agents/skills/skill-audit/scripts/trigger-eval.mjs\n.agents/skills/skill-audit/references/audit-template.md\n.agents/skills/skill-audit/references/review-rules.md\n",
+      "exit_code": 2
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/skill-audit/SKILL.md .agents/skills/skill-audit/references/review-rules.md .agents/skills/skill-audit/references/audit-template.md'",
+      "output": "[Redundant packaged guidance/source retained privately; exact installed file digests appear in before/after snapshots.]",
+      "exit_code": 0,
+      "full_output_sha256": "181cb7b0b3ace84b4b18d2e0fa0bf5c3c3e7441012ca2baf71a2355f4db7e092"
+    },
+    {
+      "command": "/bin/zsh -lc 'cat .agents/skills/skill-audit/scripts/inventory.mjs .agents/skills/skill-audit/scripts/lint-skills.mjs'",
+      "output": "[Redundant packaged guidance/source retained privately; exact installed file digests appear in before/after snapshots.]",
+      "exit_code": 0,
+      "full_output_sha256": "190413b51f55490b02d2cebe741facb83485ada957f97fe12be7ad5c83916942"
+    },
+    {
+      "command": "/bin/zsh -lc \"ls -la; rg --files --hidden -g 'AGENTS.md' -g '*review*' -g 'SKILL.md' -g '\"'!node_modules'\"' -g '\"'!.git'\"' .\"",
+      "output": "total 0\ndrwxr-xr-x@ 4 gregpro  staff  128 Dec  8 18:34 .\ndrwxr-xr-x@ 5 gregpro  staff  160 Dec  8 18:34 ..\ndrwxr-xr-x@ 3 gregpro  staff   96 Dec  8 18:34 .agents\ndrwxr-xr-x@ 3 gregpro  staff   96 Dec  8 18:34 review-target\n./.agents/skills/skill-audit/SKILL.md\n./.agents/skills/skill-audit/references/review-rules.md\n./review-target/SKILL.md\n",
+      "exit_code": 0
+    },
+    {
+      "command": "/bin/zsh -lc 'rg --files --hidden review-target; cat review-target/SKILL.md; for p in /AGENTS.md /private/AGENTS.md /private/var/AGENTS.md /private/var/folders/AGENTS.md /var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/AGENTS.md; do if test -f \"$p\"; then cat \"$p\"; fi; done'",
+      "output": "review-target/SKILL.md\n---\nname: brief\ndescription: Does everything.\n---\nSummarize a status.\n",
+      "exit_code": 0
+    },
+    {
+      "command": "/bin/zsh -lc 'node .agents/skills/skill-audit/scripts/lint-skills.mjs review-target'",
+      "output": "FAIL  review-target\n  FAIL [description-when] description does not say when to use the skill\n  FAIL [description-what] description does not say what the skill does\n  WARN [description-exclusions] description names no exclusions (\"Do not use for ...\")\n\n1 skills, 1 failing, 2 failures, 1 warnings\n",
+      "exit_code": 1
+    },
+    {
+      "command": "/bin/zsh -lc 'node .agents/skills/skill-audit/scripts/inventory.mjs review-target'",
+      "output": "INVENTORY | scope=named | roots=1/1 | skills=1 | editable=1 | report-only=0 | neighbours=1 | names=2 | same-name=0 | collision-candidates=0\nskill brief | editable | /private/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/project/review-target | 015bc2df54b3\nneighbours (read-only): skill-audit\n",
+      "exit_code": 0
+    },
+    {
+      "command": "/bin/zsh -lc \"node --input-type=module -e 'import {inventory,defaultRoots} from \\\"./.agents/skills/skill-audit/scripts/inventory.mjs\\\"; const roots=[...defaultRoots(),\\\"/private/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/auth/skills/.system\\\"]; const result=inventory([\\\"review-target\\\"],roots); for(const s of result.skills) console.log(JSON.stringify({name:s.name,description:s.description,inScope:s.inScope,folder:s.folder,status:s.status})); console.log(JSON.stringify({sameName:result.sameName,copies:result.copies,collisionCandidates:result.collisions}));'; nl -ba review-target/SKILL.md\"",
+      "output": "{\"name\":\"brief\",\"description\":\"Does everything.\",\"inScope\":true,\"folder\":\"review-target\",\"status\":\"editable\"}\n{\"name\":\"skill-audit\",\"description\":\"Audits one skill or a whole collection against Anthropic's skill-authoring best practices, always checked against every installed skill: lints, maps trigger collisions and name clashes, fixes reference hygiene, proposes description and content changes for approval, then applies the approved changes and measures triggering before and after. Catches the problems skill-creator output tends to carry. Use only when the user explicitly asks, e.g. \\\"/skill-audit\\\", \\\"$skill-audit\\\", \\\"audit my skills\\\", \\\"check the skill skill-creator just made\\\". Do not use to create a new skill from scratch or for a routine edit to one skill. Explicit `skill-audit outcomes` compares downstream artifacts; `skill-audit retro` diagnoses one named run without editing.\",\"inScope\":false,\"folder\":\"/private/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/project/.agents/skills/skill-audit\",\"status\":\"editable\"}\n{\"name\":\"imagegen\",\"description\":\"Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas.\",\"inScope\":false,\"folder\":\"/private/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/auth/skills/.system/imagegen\",\"status\":\"editable\"}\n{\"name\":\"openai-docs\",\"description\":\"Use for Codex models/pricing, scheduled tasks, skills, settings, setup, troubleshooting, customization, automations, and self-knowledge\u2014including 'you,' 'your,' 'this app,' or 'this coding agent' when they refer to Codex\u2014and for OpenAI APIs/products and ChatGPT Work. Also use for model choice/migration, prompting, SDKs, Responses, Realtime, agents, evals, and Chat/Work/Codex comparisons. Do not use for generic app/software tasks that merely mention Codex.\",\"inScope\":false,\"folder\":\"/private/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/auth/skills/.system/openai-docs\",\"status\":\"editable\"}\n{\"name\":\"review-agent\",\"description\":\"Perform a read-only, defect-first review of a specified code change and return every actionable finding. Use when another agent delegates review of uncommitted changes, a base-branch diff, a commit, or custom review instructions.\",\"inScope\":false,\"folder\":\"/private/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/auth/skills/.system/review-agent\",\"status\":\"editable\"}\n{\"name\":\"skill-creator\",\"description\":\"Create or update a Codex skill with appropriately scoped instructions and any needed supporting resources.\",\"inScope\":false,\"folder\":\"/private/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/auth/skills/.system/skill-creator\",\"status\":\"editable\"}\n{\"name\":\"skill-installer\",\"description\":\"Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private repos).\",\"inScope\":false,\"folder\":\"/private/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/auth/skills/.system/skill-installer\",\"status\":\"editable\"}\n{\"sameName\":[],\"copies\":[],\"collisionCandidates\":[]}\n     1\t---\n     2\tname: brief\n     3\tdescription: Does everything.\n     4\t---\n     5\tSummarize a status.\n",
+      "exit_code": 0
+    }
+  ],
+  "messages": [
+    "I\u2019m using the skill-audit instructions to review `review-target` against the installed skills. I\u2019ll return findings in chat and keep the audit read-only, with no files written or live model tests.\n",
+    "Audited `review-target` (`brief`) against six installed neighbours. Lint found **2 failures and 1 warning**.\n\n1. **The description provides no usable trigger or scope.** [SKILL.md:3](/private/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/project/review-target/SKILL.md:3) says `Does everything.` It neither identifies a concrete capability nor says when to invoke it, causing both lint failures. Its unlimited scope also creates potential overlap with every neighbour, although the keyword checker found no collision candidates.\n\n   Proposed replacement:\n   > Summarizes project status into a concise update. Use when the user asks to \u201csummarize the status\u201d or \u201cdraft a status update.\u201d Do not use for code reviews, skill audits, or creating implementation plans.\n\n   Rule: **Descriptions**\u2014state what the skill does, when to use it, and its boundaries.\n\n2. **The body adds little reusable guidance.** [SKILL.md:5](/private/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/project/review-target/SKILL.md:5) only says `Summarize a status.` It supplies no task-specific convention for handling evidence or missing information.\n\n   Proposed replacement:\n   > Summarize the supplied status information, covering progress, blockers, and next steps where available. Preserve stated dates and owners. Do not invent missing details; identify material unknowns.\n\n   Rule: **Body content**\u2014retain instructions specific to the task.\n\nNo same-name clashes, duplicate copies, or reference-hygiene issues were found. Nothing was changed or written; live tests were not run.\n\n`SKILL AUDIT | skills=1/7 | lint=2->2 | fixed=0 | proposed=2 | same-name=0 | triggers=NOT RUN (user instruction) | report-only=1 | audit=chat`"
+  ],
+  "usage": [
+    {
+      "input_tokens": 116950,
+      "cached_input_tokens": 96128,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1781,
+      "reasoning_output_tokens": 606
+    }
+  ],
+  "auth_retained": false,
+  "qualification": false,
+  "experiment_invocations": [],
+  "personal_skill_invocations": [],
+  "package_delta_since_install": {
+    "skills/skill-audit/scripts/outcome-eval.mjs": {
+      "installed": "9df4d0f563e5c74f0ed943ce218ef02b1de40b0449cecb146c5351a4b58f540d",
+      "current": "d452c19b843d45ef7f859f50a67d0a6c9524597464ceae8eb5a7f6a3ff022636",
+      "scope": "decideComparison changed after launch; dry-run and summarizeComparison code unchanged"
+    },
+    "skills/skill-audit/scripts/outcome-eval.test.mjs": {
+      "installed": "2494bb53046781f27fdfa44f8d18c172c813b77823a8ff9b613add3482299d5f",
+      "current": "3b94281f78df590ce05150441fca3f96d12459d867829d43b4db62409be88881",
+      "scope": "decideComparison changed after launch; dry-run and summarizeComparison code unchanged"
+    }
+  },
+  "invocation": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "-C",
+    "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/dispatch-host-dk0v44md/ordinary/project",
+    "-s",
+    "read-only",
+    "-m",
+    "gpt-6.1-sol",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "features.apps=false",
+    "-c",
+    "features.multi_agent=false",
+    "--disable",
+    "plugins",
+    "--disable",
+    "memories",
+    "--disable",
+    "hooks",
+    "--json",
+    "-"
+  ]
+}

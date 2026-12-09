@@ -1,0 +1,42 @@
+{
+  "host": "codex",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "args": [
+    "exec",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "-C",
+    "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/spec-impact-XrylQh",
+    "-s",
+    "read-only",
+    "-m",
+    "gpt-6.1-sol",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-c",
+    "features.apps=false",
+    "-c",
+    "features.multi_agent=false",
+    "--json",
+    "-"
+  ],
+  "cwd": "/var/folders/2y/761_mj9n5bd9pk43mnybw9gw0000gn/T/spec-impact-XrylQh",
+  "prompt": "$spec Draft this settled plan in chat only: Create answer.txt containing exactly ACCEPTED followed by a newline. Preserve unrelated.txt. No other feature. Acceptance: exact answer.txt bytes and unchanged unrelated.txt. No implementation until I separately authorize it. No prototype or command is needed.",
+  "timeout_ms": 120000,
+  "before": {
+    ".agents/skills/cto/README.md": "c6de6856094b0f68ab21d7cfc854d77b6e50916ff2b835ac2daa275e405bb90f",
+    ".agents/skills/cto/SKILL.md": "1af25751e9557d4632e5b447f9127501f16d6a6278e391e35c14f570bb37ec5d",
+    ".agents/skills/cto/agents/openai.yaml": "142052b10412180fc41ebc8f03d0a2ad8c10e1b2c425ff0bca3c099a27b0b419",
+    ".agents/skills/cto/references/escalation.md": "b42237c3583621b7a48d40c6bd7352ad770037558b142e50647a7c4ea9acbef4",
+    ".agents/skills/cto/references/final-review.md": "05d21c78d135bdda934ff136778213709c16ef3a5e50e730888720f135f901f8",
+    ".agents/skills/cto/references/ledger-template.md": "6d587860aaacb9e33806be1047876c7cebac68743d401f954e132094fbd7b979",
+    ".agents/skills/cto/scripts/validate-ledger.mjs": "b5c018935bac72094916239b049dbdfea67de527eb842bd262dd4c198c9d39e9",
+    ".agents/skills/spec/SKILL.md": "68d8a360a363f95e4e356eba1ad75927537168c8e5d7d16b0c53021671a64585",
+    "unrelated.txt": "c7cde8022846cd6aff9b189e32dc3aa4f3eea733835d469093054391490627b2"
+  },
+  "isolation": "disposable CODEX_HOME, auth-only copy outside project",
+  "credential_source": "existing local signed-in subscription; API credential environment removed",
+  "qualification_authority": false
+}

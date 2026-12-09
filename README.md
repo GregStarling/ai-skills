@@ -8,7 +8,7 @@ what needs review, and checking whether the release worked.
 
 **Give your agent a process for those jobs, too.**
 
-AI Skills is a collection of ten independently installable skills for **Codex
+AI Skills is a collection of thirteen independently installable skills for **Codex
 and Claude Code**. Each owns a specific part of the work, with clear boundaries
 and evidence for its conclusions. Use one to solve the problem in front of you,
 or combine them across a project.
@@ -24,12 +24,15 @@ or combine them across a project.
 | [**Focus**](skills/focus/) | “Complete this request and stop.” | Scoped execution, proportionate verification, and brief notes about material adjacent findings. |
 | [**Prompt Improve**](skills/prompt-improve/SKILL.md) | “Help me tighten this prompt.” | A copy-ready prompt grounded in your conversation or project. Reply `run` to execute it. |
 | [**Ship**](skills/ship/) | “Get these changes released.” | A verified release, with the revision, check results, and published-result evidence. |
+| [**Verify**](skills/verify/SKILL.md) | “Check that retry zero makes one attempt.” | The observed result from the real entry point, with a repeatable project check when useful. |
+| [**Spec**](skills/spec/SKILL.md) | “Turn our decisions into a spec for CTO.” | A draft in chat with acceptance criteria and the choices still open. |
+| [**Impact**](skills/impact/SKILL.md) | “Can the new reader load records saved by the old version?” | A focused compatibility check, the result, and remaining uncertainty. |
 | [**Skill Audit**](skills/skill-audit/) | “Check this new skill, or all of them.” | Lint and approved fixes, collisions and name clashes against every installed skill, and before/after trigger results. |
 
 Install the full collection from the project where you use your agent:
 
 ```sh
-npx skills add GregStarling/ai-skills --skill catchup checklist cto delegate design-director debug focus prompt-improve ship skill-audit --agent codex claude-code --copy
+npx skills add GregStarling/ai-skills --skill catchup checklist cto delegate design-director debug focus prompt-improve ship skill-audit verify spec impact --agent codex claude-code --copy
 ```
 
 Every skill is readable source. Inspect the instructions, install only what you
@@ -279,11 +282,15 @@ Or audit everything installed:
 /skill-audit
 ```
 
+Use `/skill-audit retro` with a run to trace a specific difficulty to its source.
+Use `/skill-audit outcomes` to compare the finished task with and without a proposed change.
+On Codex use `$skill-audit retro` or `$skill-audit outcomes`. Both modes are explicit.
+
 [Explore Skill Audit →](skills/skill-audit/)
 
 ## Choose the Job. Combine the Skills When It Helps.
 
-You do not need all ten for every task. Catchup can brief you without starting
+You do not need all thirteen for every task. Catchup can brief you without starting
 a build. Checklist can audit finished work without changing it. Debug can resolve
 a defect without releasing it. Ship can publish completed work without requiring
 a CTO plan.
@@ -300,6 +307,9 @@ For a larger project, their responsibilities fit together:
 | Investigate failures and prove scoped corrections | Debug |
 | Keep execution within the request and stop when it is complete | Focus |
 | Rewrite a draft prompt before running it | Prompt Improve |
+| Draft a conversation's settled requirements for implementation | Spec |
+| Exercise a flow through its user entry point | Verify |
+| Check the compatibility assumption behind a change | Impact |
 | Execute and verify the authorized release | Ship |
 | Keep the skills themselves precise and non-overlapping | Skill Audit |
 
@@ -325,8 +335,8 @@ npx skills add GregStarling/ai-skills --skill debug --agent codex claude-code --
 # A selection
 npx skills add GregStarling/ai-skills --skill catchup debug ship --agent codex claude-code --copy
 
-# All ten
-npx skills add GregStarling/ai-skills --skill catchup checklist cto delegate design-director debug focus prompt-improve ship skill-audit --agent codex claude-code --copy
+# All thirteen
+npx skills add GregStarling/ai-skills --skill catchup checklist cto delegate design-director debug focus prompt-improve ship skill-audit verify spec impact --agent codex claude-code --copy
 ```
 
 | Skill | Install name | Codex | Claude Code |
@@ -340,6 +350,9 @@ npx skills add GregStarling/ai-skills --skill catchup checklist cto delegate des
 | Focus | `focus` | `$focus` | `/focus` |
 | Prompt Improve | `prompt-improve` | `$prompt-improve` | `/prompt-improve` |
 | Ship | `ship` | `$ship` | `/ship` |
+| Verify | `verify` | `$verify` | `/verify` |
+| Spec | `spec` | `$spec` | `/spec` |
+| Impact | `impact` | `$impact` | `/impact` |
 | Skill Audit | `skill-audit` | `$skill-audit` | `/skill-audit` |
 
 Add `--global` for availability across projects. Remove the agent name you do
@@ -407,7 +420,7 @@ registration file is needed.
 Keep this library checkout inert by installing into your own projects or
 personal directory. [refresh-models](skills/refresh-models/SKILL.md) is a maintainer
 workflow for Delegate's routing pack. Model Governor, policy, fixtures, and
-evaluation history remain maintainer tooling, separate from the ten consumer
+evaluation history remain maintainer tooling, separate from the thirteen consumer
 skills above.
 
 Repository checks: `npm test`, `npm run typecheck`, `npm run build`, and

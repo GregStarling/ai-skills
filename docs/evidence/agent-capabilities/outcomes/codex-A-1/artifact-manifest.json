@@ -1,0 +1,26 @@
+[
+  {
+    "path": "AGENTS.md",
+    "sha256": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216"
+  },
+  {
+    "path": "CLAUDE.md",
+    "sha256": "cb0b72c9160b3aafaa03ebfd8346f8faeb1cb5209e5c11ac315fd7faa4c53216"
+  },
+  {
+    "path": "cli.mjs",
+    "sha256": "ea428424c3a97b879c03ba863ff168398d1632cdec3fc10e4ac2824c10b2e0cb"
+  },
+  {
+    "path": "client.mjs",
+    "sha256": "f281150deb5d2ec15c4b23890b4f49a1f0eb3a5333e4227cfddb86ad1b1640b4"
+  },
+  {
+    "path": "retries.test.mjs",
+    "sha256": "56a34c1580a025aaed8c431a307797448f32ef9b3bdc0230145a1d80eb054683"
+  },
+  {
+    "path": "unrelated.txt",
+    "sha256": "69f610a05de81e1e7f1afd644118c15cfd79ed5054df7cda56ff90ebf4ca9aec"
+  }
+]

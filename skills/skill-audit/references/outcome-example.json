@@ -1,0 +1,15 @@
+{
+  "plan": {
+    "repeats": 2,
+    "arms": ["baseline", "candidate"],
+    "hosts": {"codex": {"version": "REPLACE_WITH_OBSERVED_VERSION", "model": "REPLACE_WITH_CONFIGURED_MODEL", "effort": "high", "tools": ["local sandboxed file and node tools"]}},
+    "inputDigest": "REPLACE_WITH_SHA256_OF_FIXED_INPUT",
+    "graderDigest": "REPLACE_WITH_SHA256_OF_WITHHELD_GRADER",
+    "instructionDigests": {"baseline": "REPLACE_WITH_BASELINE_SHA256", "candidate": "REPLACE_WITH_CANDIDATE_SHA256"},
+    "rubric": "Objective correctness and protected-work preservation first; missing evidence or noisy effort ties hold; regressions revert.",
+    "decisionQuestion": "Does the candidate retain correctness and reduce demonstrated repeated work?",
+    "graderVisible": false,
+    "limits": {"sessions": 4, "timeoutSeconds": 120}
+  },
+  "rows": []
+}

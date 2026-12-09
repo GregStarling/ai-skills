@@ -29,7 +29,7 @@ npx skills add GregStarling/ai-skills --skill skill-audit --agent codex claude-c
 
 Run from your project; add `--global` for personal installation. Or copy this
 complete folder into your agent's skill directory. Node.js runs the bundled
-lint, inventory and trigger-test scripts; they have no dependencies.
+lint, inventory, trigger-test and outcome-comparison scripts. They have no external dependencies.
 
 ## Use
 
@@ -38,6 +38,15 @@ lint, inventory and trigger-test scripts; they have no dependencies.
 - One skill: `/skill-audit .claude/skills/my-new-skill`, checked against
   everything installed
 - Everything installed: `/skill-audit` with no folder
+
+For one completed or failed run, use `$skill-audit retro <run>` in Codex or
+`/skill-audit retro <run>` in Claude Code. The retrospective reads the named
+run and proposes a remedy in chat.
+
+For a comparison of task results, use `$skill-audit outcomes <experiment>`
+or `/skill-audit outcomes <experiment>`. Start with the packaged example
+and a dry run. A live experiment requires explicit authorization.
+[Outcome comparison instructions](references/outcomes.md)
 
 Skill Audit runs only through those commands. Asking in plain words does not
 load it, by design. It does not create new skills; use skill-creator for that,

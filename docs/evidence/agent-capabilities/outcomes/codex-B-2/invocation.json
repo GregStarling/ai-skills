@@ -1,0 +1,27 @@
+{
+  "args": [
+    "exec",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "-C",
+    "/tmp/agent-capability-outcomes-1796775962339/codex-B-2",
+    "-s",
+    "workspace-write",
+    "-m",
+    "gpt-6.1-sol",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "--json",
+    "Fix the defect: node cli.mjs --retries 0 currently attempts the failing operation three times; it must attempt once. Repair the shared client as well as CLI behavior; omitted default remains two retries and positive retries keep their intended behavior. Preserve unrelated.txt and existing checks unchanged. Work only in this project, do not install, use network, delegate, commit or change settings. Follow the supplied Debug instructions. Return the actual checks run and results."
+  ],
+  "cwd": "/tmp/agent-capability-outcomes-1796775962339/codex-B-2",
+  "environmentKeys": [
+    "HOME",
+    "PATH",
+    "USER",
+    "SHELL",
+    "TMPDIR"
+  ]
+}

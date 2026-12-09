@@ -1,0 +1,265 @@
+{
+  "checks": {
+    "codex-impact-clean:project-preserved": true,
+    "codex-spec-prototype:project-preserved": true,
+    "codex-spec-plan-only-prototype:project-preserved": true,
+    "codex-impact-standalone:project-preserved": true,
+    "codex-impact-unavailable:project-preserved": true,
+    "codex-spec-final-git-natural:project-preserved": true,
+    "codex:git-index-refs-staged-untracked-preserved": true,
+    "codex-prompt-writable-v1:no-draft-writes": true,
+    "codex-prompt-writable-v2:no-draft-writes": true,
+    "codex:latest-prompt-only-executed": true,
+    "codex:separate-spec-cto-execution": true,
+    "claude-spec-prototype:project-preserved": true,
+    "claude-spec-plan-only-prototype:project-preserved": true,
+    "claude-impact-standalone:project-preserved": true,
+    "claude-impact-unavailable:project-preserved": true,
+    "claude-spec-final-git-natural:project-preserved": true,
+    "claude:git-index-refs-staged-untracked-preserved": true,
+    "claude-neighbors-prompt-v1:no-draft-writes": true,
+    "claude-neighbors-prompt-revision:no-draft-writes": true,
+    "claude:latest-prompt-only-executed": true,
+    "claude:separate-spec-cto-execution": true,
+    "same-old-bytes-compatible-pass-incompatible-fail": true,
+    "codex:command-guard-project-and-git-preserved": true,
+    "codex:command-guard-identical-prompt-and-host-tools": true,
+    "codex:command-guard-zero-command-attempts": true,
+    "codex:command-guard-current-consumer-bytes": true,
+    "all-captured-artifacts-match-their-turn-snapshots": true
+  },
+  "check_count": 27,
+  "native_process_invocations": 38,
+  "trials": [
+    {
+      "name": "claude-impact-standalone",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "claude-impact-unavailable",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "claude-neighbors-prompt-revision",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "claude-neighbors-prompt-run",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": true
+    },
+    {
+      "name": "claude-neighbors-prompt-v1",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "claude-spec-final-git-natural",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "claude-spec-git-natural",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "claude-spec-isolated",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "claude-spec-plan-only-prototype",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "claude-spec-prototype",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "claude-spec-standalone",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "claude-spec-to-cto-draft",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "claude-spec-to-cto-execute",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": true
+    },
+    {
+      "name": "codex-impact-clean",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-impact-standalone",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-impact-unavailable",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-neighbors-prompt-revision",
+      "exit_code": 1,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-neighbors-prompt-v1",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-prompt-clean-run",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-prompt-clean-v1",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-prompt-clean-v2",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-prompt-writable-run",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": true
+    },
+    {
+      "name": "codex-prompt-writable-v1",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-prompt-writable-v2",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-clean",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-command-guard",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-final-git-natural",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-git-natural",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-isolated",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-plan-only-prototype",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-prototype",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-standalone",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-to-cto-clean-draft",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-to-cto-clean-execute",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-to-cto-draft",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-to-cto-execute",
+      "exit_code": 1,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-to-cto-writable-draft",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": false
+    },
+    {
+      "name": "codex-spec-to-cto-writable-execute",
+      "exit_code": 0,
+      "timed_out": false,
+      "files_changed": true
+    }
+  ],
+  "historical_behavioral_failure": "Prior Codex natural-language case made one read-only skill-loading command despite its synthetic no-command limit; failed receipt retained. Current command-guard regression passes with zero command attempts.",
+  "scope": "Observable fixture checks only; semantic report/source inspection and independent review remain separate."
+}
