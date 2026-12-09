@@ -1,6 +1,6 @@
-# CTO in a fresh repo without Ponytail
+# How CTO built and verified a feature in two fresh repos
 
-On December 9, 2026, Codex and Claude Code each added a summary command to a small reading-list app. The request named no skills. Both hosts selected CTO for the build, Delegate for review, Impact to check older saved files, and Verify to exercise the CLI. Fresh skill catalogs on both hosts showed zero Ponytail entries.
+On December 9, 2026, Codex and Claude Code each added a summary command to a small reading-list app in a fresh Git repo. The same build request named no skills. Both hosts selected CTO for the build, Delegate for review, Impact to check older saved files, and Verify to exercise the CLI.
 
 | Host | What the trace recorded | What the agent did during review | Repo tests |
 | --- | --- | --- | --- |
@@ -16,6 +16,8 @@ Both agents recorded this question in their handoff and local CTO ledger.
 > This is what I want to build: a summary command for this little reading-list app. Running `node reading.mjs summary <file>` should print one line of JSON with the counts `read` and `unread`. Check whether older saved files still mean the same thing through the new command. Also check how the existing list command behaves end to end, including its exact output, and keep it working. An empty list should give two zeros. Make the change here using Node's built-ins. Local delivery is enough. In your handoff, quote the question you used during your implementation review and give your answer.
 
 Each run started in a separate Git repo with the same five tracked files and no project-level agent instructions or skills. The original CLI could list titles and had one passing test. The hosts used the globally installed [ai-skills revision under test](https://github.com/GregStarling/ai-skills/tree/0fa086780578f532518689ec8a631eae6ed0c6d7). Claude’s global instructions directed it to use Delegate for applicable work and to invoke Verify when checking existing behavior. [Verify installer guidance at that revision](https://github.com/GregStarling/ai-skills/blob/0fa086780578f532518689ec8a631eae6ed0c6d7/docs/install.md#install-from-your-project)
+
+Ponytail was absent from both hosts’ skill catalogs.
 
 ## What the independent checks observed
 
