@@ -22,7 +22,7 @@ waiting to ship appear in the list.
 
 In a fresh-repo test, Codex (GPT-6.2 Astra) and Claude Code (Opus 5.5) each used
 CTO, Delegate, Impact, and Verify to complete a build request that named no
-skills. [See the prompt, skill calls, and test results](docs/evidence/cto-without-ponytail/RESULTS.md).
+skills. [See the prompt, skill calls, and test results](docs/evidence/cto-fresh-repo-tests/RESULTS.md).
 
 [Install CTO](skills/cto/#install)
 
