@@ -8,7 +8,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest';
 
 const exec = promisify(execFile);
 const root = resolve(import.meta.dirname, '../..');
-const entry = pathToFileURL(join(root, 'bin/install-ai-skills.mjs')).href;
+const entry = pathToFileURL(join(root, 'bin/install.mjs')).href;
 const runLocal = `import { install } from ${JSON.stringify(entry)}; await install(process.argv.slice(1), ${JSON.stringify(root)})`;
 const instruction = 'When I ask you to check how existing software behaves, invoke the installed `verify` skill with the Skill tool before running the check.';
 let sandbox: string;
@@ -32,6 +32,11 @@ function install(args: string[], cwd = project, claudeDir = '') {
       CODEX_HOME: join(home, '.codex'), XDG_CONFIG_HOME: join(home, '.config'), DISABLE_TELEMETRY: '1' },
   });
 }
+
+it('starts the packaged command and prints usage', async () => {
+  const { stdout } = await exec(process.execPath, [join(root, 'bin/install-ai-skills.mjs'), '--help'], { cwd: project });
+  expect(stdout).toContain('Usage: install-ai-skills');
+});
 
 it('creates the personal instruction on project install and leaves the file untouched on reinstall', async () => {
   await install(['verify']);

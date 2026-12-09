@@ -42,7 +42,8 @@ Each of the thirteen skills can be installed on its own.
 | [**Impact**](skills/impact/SKILL.md) | “Can the new reader load records saved by the old version?” | A focused compatibility check, the result, and remaining uncertainty. |
 | [**Skill Audit**](skills/skill-audit/) | “Check this new skill, or all of them.” | Lint and approved fixes, collisions and name clashes against every installed skill, and before/after trigger results. |
 
-Install the full collection from the project where you use your agent:
+Run this from your project to install the full collection. For Claude Code, it also adds
+Verify’s instruction to your personal `~/.claude/CLAUDE.md` if missing.
 
 ```sh
 npx --yes --package=github:GregStarling/ai-skills install-ai-skills

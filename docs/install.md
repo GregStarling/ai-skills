@@ -10,7 +10,7 @@ repository maintenance workflow, not a standalone consumer skill.
 
 ## Install from your project
 
-With Node.js 22.20 or later and npm, run the following command from your project.
+With Node.js 22.20+ LTS or a newer LTS release and npm, run the following command from your project.
 It copies all thirteen skills for Codex and Claude Code.
 
 ```sh
