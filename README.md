@@ -315,8 +315,10 @@ For a larger project, their responsibilities fit together:
 
 Installing the collection makes these workflows available; it does not start
 all of them or authorize every action. CTO retains overall acceptance when it
-owns the plan; with Checklist installed, its checklist becomes the ledger's item
-record. The other skills contribute their work and evidence.
+owns the plan. As needs emerge, it uses the descriptions of installed skills
+to choose help. A failing import can bring in Debug, and a question about old
+file formats can bring in Impact. When CTO uses Checklist, the ledger links
+to its acceptance items. A straightforward build can use the ledger alone.
 
 If you also use [Ponytail](https://github.com/DietrichGebert/ponytail), it pushes
 implementation toward the simplest correct solution. Requested behavior and

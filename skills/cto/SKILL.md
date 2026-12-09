@@ -16,6 +16,14 @@ A progress update is not a stopping point. Do not ask whether to continue to the
 next phase. Continue until the agreed outcome is verified or an external
 limitation leaves no useful work possible.
 
+Before doing a piece of work, match its intended result against the installed
+skill descriptions and activation conditions. If a skill owns that result
+and its conditions are met, **invoke it before producing the result yourself**.
+In Claude Code use the Skill tool when available. In
+Codex load the selected skill's instructions. Apply them in the current
+session unless separate delegation is warranted. Use the result and continue
+the authorized build. When no skill fits, work directly.
+
 ## Intake and authority
 
 1. Identify the repository root; if `.cto/ledger.md` exists, read it before other
@@ -56,11 +64,32 @@ Honor user stop/pause requests and host limits; checkpoint unfinished work and
 report the interruption honestly, never as SHIPPED. This is an execution workflow,
 not a background scheduler or a way around host execution limits.
 
-## Work with ponytail and delegate
+## Choose help for the work at hand
 
-Discover installed skills through the current environment and read their actual
-instructions. Do not assume installation paths, plugin namespaces, commands,
-model IDs, agent APIs, or identical versions across environments.
+Reconsider the match when the work changes. Pass the question, evidence and
+limits to the selected skill. Choose the helper yourself and ask the user
+about decisions that would change the product or require new authority.
+Honor each skill's activation conditions, including explicit-request-only
+skills. A read-only briefing, a prompt rewrite or a draft for discussion ends
+with that deliverable. Publication needs release authority.
+
+- Use **Spec** when turning settled decisions into a handoff would help someone
+  build the right thing. Reuse a sufficient existing spec. Draft in chat unless
+  saving was requested. After a spec-only request, stop at the draft. During
+  an authorized build, carry its decisions into the work and continue.
+- Use **Checklist** when independently verifiable requirements could otherwise
+  get lost, or when the user asks for a checklist. Link its item IDs from the
+  ledger and keep the detailed criteria and evidence in one place. Check both
+  skills' completion conditions. For a straightforward build, the ledger's
+  own acceptance criteria can be enough.
+
+The same selection applies across the catalog. **Debug** can investigate a
+reported failure, **Impact** can check compatibility with existing consumers,
+and **Verify** can exercise a user flow that still needs proof. Reuse existing
+evidence. If a helper is absent, do the relevant work directly within scope and
+preserve any required checks. Respect opt-outs.
+
+## Execution and review roles
 
 | Owner | Responsibility |
 | --- | --- |
