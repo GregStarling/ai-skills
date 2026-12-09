@@ -20,8 +20,8 @@ CTO uses your answer to build the tool in the same chat. It can then call
 **Verify** to run it on sample orders and check that only fully paid orders
 waiting to ship appear in the list.
 
-In fresh repos without Ponytail, Codex (GPT-6.2 Astra) and Claude Code (Opus 5.5)
-both selected CTO, Delegate, Impact, and Verify from a request that named no
+In a fresh-repo test, Codex (GPT-6.2 Astra) and Claude Code (Opus 5.5) each used
+CTO, Delegate, Impact, and Verify to complete a build request that named no
 skills. [See the prompt, skill calls, and test results](docs/evidence/cto-without-ponytail/RESULTS.md).
 
 [Install CTO](skills/cto/#install)
@@ -389,9 +389,8 @@ and invoked as `debug`; this collection does not register a `repro` alias.
 Design Director includes its original validator, references, source lineage,
 and MIT license, with installation adapted to this collection.
 
-Repo Audit combines the Guardrails pilot with Dietrich Gebert’s
-[Ponytail Audit](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail-audit/SKILL.md).
-It runs independently and includes the [upstream MIT notice](skills/repo-audit/LICENSE).
+Repo Audit includes [source credits](skills/repo-audit/SKILL.md) and the
+[upstream MIT notice](skills/repo-audit/LICENSE).
 
 If you already use a copy from `claude-commands` or `design-director`, follow the
 [migration instructions](docs/install.md#migrating-from-claude-commands). Preserve
