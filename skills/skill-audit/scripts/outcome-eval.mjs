@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-import {readFileSync} from 'node:fs';
-import {resolve} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {existsSync, readFileSync, realpathSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 
 const nonempty = value => typeof value === 'string' && value.length > 0;
 const requireField = (condition, message) => {
@@ -68,7 +67,8 @@ export function decideComparison({complete, baselinePassed, candidatePassed, bre
   return 'adopt';
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+const entryPath = process.argv[1];
+if (entryPath && existsSync(entryPath) && realpathSync(entryPath) === realpathSync(fileURLToPath(import.meta.url))) {
   try {
     const data = JSON.parse(readFileSync(process.argv[2], 'utf8'));
     const result = process.argv.includes('--dry-run') ? {sessions: validateComparison(data.plan), limits: data.plan.limits} : summarizeComparison(data.plan, data.rows);
