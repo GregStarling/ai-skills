@@ -8,7 +8,7 @@ and retain failed or unavailable results.
 Install the complete folder independently:
 
 ```sh
-npx --yes --package=github:GregStarling/ai-skills install-ai-skills verify
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills verify
 ```
 
 For Claude Code, the installer adds the Verify instruction to your personal `~/.claude/CLAUDE.md` once.

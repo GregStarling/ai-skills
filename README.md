@@ -46,7 +46,7 @@ Run this from your project to install the full collection. For Claude Code, it a
 Verify’s instruction to your personal `~/.claude/CLAUDE.md` if missing.
 
 ```sh
-npx --yes --package=github:GregStarling/ai-skills install-ai-skills
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
 ```
 
 ## Changing how an app stores settings
@@ -334,13 +334,13 @@ Run the installer from your project. Pass the names of the skills you want, or o
 
 ```sh
 # One skill
-npx --yes --package=github:GregStarling/ai-skills install-ai-skills debug
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills debug
 
 # A selection
-npx --yes --package=github:GregStarling/ai-skills install-ai-skills catchup debug ship
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills catchup debug ship
 
 # All thirteen
-npx --yes --package=github:GregStarling/ai-skills install-ai-skills
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
 ```
 
 | Skill | Install name | Codex | Claude Code |

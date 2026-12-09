@@ -14,13 +14,13 @@ With Node.js 22.20+ LTS or a newer LTS release and npm, run the following comman
 It copies all thirteen skills for Codex and Claude Code.
 
 ```sh
-npx --yes --package=github:GregStarling/ai-skills install-ai-skills
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
 ```
 
 Pass skill names to install a subset. For a personal install of just Verify for Claude Code, run:
 
 ```sh
-npx --yes --package=github:GregStarling/ai-skills install-ai-skills --global --agent claude-code verify
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --global --agent claude-code verify
 ```
 
 Whenever the installer installs Verify for Claude Code, it adds the following line to
