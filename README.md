@@ -1,7 +1,28 @@
 # AI Skills
 
-AI Skills is a collection of thirteen independently installable skills for
-**Codex and Claude Code**.
+## Build from a conversation
+
+With CTO installed, describe what you want to build in **Codex or Claude Code**.
+The agent reads the project and starts when the goal is clear. If a decision
+would change how the product works and the project leaves it open, CTO asks.
+
+> **You:** This is what I want to build: a local tool that reads `orders.csv`
+> and lists the orders I still need to ship.
+>
+> **CTO:** Your CSV has both paid and partially paid orders waiting to ship.
+> Should the list include partially paid orders?
+>
+> **You:** Only include fully paid orders.
+
+That answer is enough for CTO to keep going in the same chat. It builds the
+tool and checks that a paid order waiting to ship appears in the list, while a
+partially paid order and an already shipped order stay out.
+
+[Install CTO](skills/cto/#install)
+
+## The skill collection
+
+Each of the thirteen skills can be installed on its own.
 
 | Skill | What you hand off | What you get back |
 | --- | --- | --- |
@@ -79,26 +100,18 @@ first, verify every item, and run a blind close-out before calling it done.
 
 [Explore Checklist →](skills/checklist/)
 
-## Building with CTO
+## How CTO handles longer builds
 
-Describe what you want to build in your own words, or give CTO an existing plan.
-It uses the conversation and project to fill in what it can, asks about decisions
-that would change the product, and builds as soon as it has enough to proceed.
-You can answer a question in the same chat and let it continue from there.
-
-Long builds need continuity. CTO maintains `.cto/ledger.md` with requirements,
-work items, decisions, failed attempts, and verification evidence. After a restart
+CTO can also take an existing plan, PRD, or issue set. It records requirements,
+work items, decisions, failed attempts, and verification evidence in
+`.cto/ledger.md`. After a restart
 or handoff, the next session can inspect the ledger and repository before resuming.
 When repeated fixes fail, CTO changes the diagnostic approach or escalates.
 
-Before closing the ledger, CTO rereads the original plan and looks for missing
+Before closing the ledger, CTO rereads the original request and looks for missing
 requirements, broken flows, and tests that pass while the behavior is wrong.
 Requested release steps remain part of completion when
 authorized; external blockers remain visible.
-
-```text
-This is what I want to build: a local tool that lists open orders from my CSV.
-```
 
 [Explore CTO →](skills/cto/)
 
