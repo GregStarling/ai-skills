@@ -8,8 +8,10 @@ and retain failed or unavailable results.
 Install the complete folder independently:
 
 ```sh
-npx skills add GregStarling/ai-skills --skill verify --agent codex claude-code --copy
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills verify
 ```
+
+For Claude Code, the installer adds the Verify instruction to your personal `~/.claude/CLAUDE.md` once.
 
 Codex: `$verify <flow>`. Claude Code: `/verify <flow>`.
 No companion skill, script runtime or test framework is required by the skill;
