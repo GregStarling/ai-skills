@@ -1,6 +1,6 @@
 # CTO
 
-Give your agent a plan and ask it to finish. CTO owns implementation,
+Describe what you want to build or hand your agent a plan. CTO owns implementation,
 verification, and the authorized shipping outcome. It records acceptance criteria,
 work items, decisions, failures, and evidence in a persistent project ledger so
 another session can resume.
@@ -19,7 +19,11 @@ is needed for CTO itself.
 
 - Codex: `$cto Implement the plan in PLAN.md`
 - Claude Code: `/cto Implement the plan in PLAN.md`
-- Natural language: “CTO mode: ship this plan.”
+- Natural language: “This is what I want to build: a tool that lists open orders from my CSV.”
+
+If the CSV already defines an open order, CTO can start building. If two
+definitions fit the data and give different results, it asks which one you want.
+Your answer lets it continue the build in the same conversation.
 
 CTO defines what shipped means, verifies each item, escalates technical blockers,
 and performs an adversarial final review. It continues useful work around external

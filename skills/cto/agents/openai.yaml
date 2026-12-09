@@ -1,4 +1,4 @@
 interface:
   display_name: "CTO"
-  short_description: "Own an implementation plan through verified shipping"
-  default_prompt: "Use $cto to implement this plan through verified shipping, keeping a persistent ledger."
+  short_description: "Build and verify a product from an idea or plan"
+  default_prompt: "Use $cto to build what I describe. Ask about any essential missing product decision, then implement and verify it."

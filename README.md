@@ -7,7 +7,7 @@ AI Skills is a collection of thirteen independently installable skills for
 | --- | --- | --- |
 | [**Catchup**](skills/catchup/) | “Bring me up to speed.” | A concise briefing on current work, unfinished changes, and the next supported step. |
 | [**Checklist**](skills/checklist/) | “Prove this is actually done.” | A falsifiable checklist, evidence for every item, and a blind review that tries to prove the work incomplete. |
-| [**CTO**](skills/cto/) | “Take this plan through completion.” | Implementation, a persistent work ledger, and evidence against the agreed outcome. |
+| [**CTO**](skills/cto/) | “This is what I want to build…” or “Take this plan through completion.” | Implementation, a persistent work ledger, and evidence against the agreed outcome. |
 | [**Delegate**](skills/delegate/) | “Give this work the reasoning it needs.” | Economical coordination, stronger reasoning where warranted, and required independent review. |
 | [**Design Director**](skills/design-director/) | “Give this interface a direction.” | Design decisions grounded in product evidence, with explicit unknowns and verification criteria. |
 | [**Debug**](skills/debug/) | “Find the cause and prove the fix.” | A faithful reproduction, a scoped correction, and regression evidence. |
@@ -79,11 +79,12 @@ first, verify every item, and run a blind close-out before calling it done.
 
 [Explore Checklist →](skills/checklist/)
 
-## CTO: Hand Over the Plan. Get Back to Your Work.
+## Building with CTO
 
-Give CTO a PRD, roadmap, issue set, or implementation plan. It turns the outcome
-into acceptance criteria and keeps moving through implementation, integration,
-checks, and repairs.
+Describe what you want to build in your own words, or give CTO an existing plan.
+It uses the conversation and project to fill in what it can, asks about decisions
+that would change the product, and builds as soon as it has enough to proceed.
+You can answer a question in the same chat and let it continue from there.
 
 Long builds need continuity. CTO maintains `.cto/ledger.md` with requirements,
 work items, decisions, failed attempts, and verification evidence. After a restart
@@ -96,8 +97,7 @@ Requested release steps remain part of completion when
 authorized; external blockers remain visible.
 
 ```text
-CTO mode. Implement the plan in PLAN.md. Preserve the existing public API,
-verify the main user flows, and continue until every requirement is complete.
+This is what I want to build: a local tool that lists open orders from my CSV.
 ```
 
 [Explore CTO →](skills/cto/)
