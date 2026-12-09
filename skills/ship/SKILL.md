@@ -140,8 +140,6 @@ path is required.
   source state and target. Run the changed flow at the published destination
   tied to the released revision; stale or local-only evidence is insufficient.
   The command grants no publication authority.
-- **Ponytail**, when available, keeps repairs minimal while preserving scope,
-  correctness, and required verification.
 
 ## Report with proof
 

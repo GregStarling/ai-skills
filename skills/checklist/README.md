@@ -82,8 +82,6 @@ Checklist needs no other skill. When they are installed:
 - **Delegate** routes the work and sets the required review.
 - **Debug** supplies the regression evidence for defect items.
 - **Ship** supplies the release proof for `[release]` items.
-- **Ponytail** keeps implementations simple without shrinking the accepted
-  outcome.
 
 [Canonical instructions](SKILL.md) · [Discovery passes](references/discovery.md) ·
 [Checklist format](references/checklist-format.md) · [Close-out](references/close-out.md)

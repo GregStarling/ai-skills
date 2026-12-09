@@ -27,6 +27,5 @@ and does not change saved defaults. See the [canonical instructions](SKILL.md)
 and [Codex](hosts/codex.md) or [Claude Code](hosts/claude-code.md) host guidance.
 
 CTO can own the overall plan while Delegate handles bounded work and review.
-Ponytail can keep each implementation simple. Install those skills separately.
 
 [Architecture and validation history](https://github.com/GregStarling/ai-skills/blob/main/docs/delegate.md)

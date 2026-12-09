@@ -32,9 +32,8 @@ limits. A Debug request alone does not authorize committing or publishing.
 ## Composition and migration
 
 Delegate can route difficult diagnosis and require independent review. CTO owns
-the larger plan and acceptance; Debug returns its evidence to that loop. Ponytail
-keeps the correction small. Ship handles a separately authorized release. None
-is required to install Debug.
+the larger plan and acceptance. Debug returns its evidence to CTO. Ship handles
+a separately authorized release. Debug can also run on its own.
 
 Debug is the renamed successor to [Repro](https://github.com/GregStarling/claude-commands/blob/d5babaa934f80fe00a5dad7ccc88f708c67f5ca9/plugins/starling-commands/commands/repro.md).
 Use `debug` for installation and invocation; this collection has no `repro`

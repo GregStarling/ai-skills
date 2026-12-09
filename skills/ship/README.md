@@ -38,12 +38,11 @@ includes the released revision, check results, publication evidence, and time.
 An absent CI or deployment service is reported as not configured or not
 applicable, never as a passing check.
 
-## Works with CTO, Delegate, and Ponytail
+## Works with CTO and Delegate
 
 CTO owns the full plan and final acceptance. Ship handles its authorized release
-step. Delegate supplies routing and required review when installed. Ponytail
-keeps repairs small while preserving required checks. All are optional; Ship
-works independently and does not install companions or change saved settings.
+step. Delegate supplies routing and required review when installed. Ship can
+also run independently.
 
 ## Moving from claude-commands
 
