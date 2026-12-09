@@ -24,7 +24,7 @@ waiting to ship appear in the list.
 
 ## The skill collection
 
-Each of the thirteen skills can be installed on its own.
+Each of the fourteen skills can be installed on its own.
 
 | Skill | What you hand off | What you get back |
 | --- | --- | --- |
@@ -40,6 +40,7 @@ Each of the thirteen skills can be installed on its own.
 | [**Verify**](skills/verify/SKILL.md) | “Check that retry zero makes one attempt.” | The observed result from the real entry point, with a repeatable project check when useful. |
 | [**Spec**](skills/spec/SKILL.md) | “Turn our decisions into a spec for CTO.” | A draft in chat with acceptance criteria and the choices still open. |
 | [**Impact**](skills/impact/SKILL.md) | “Can the new reader load records saved by the old version?” | A focused compatibility check, the result, and remaining uncertainty. |
+| [**Repo Audit**](skills/repo-audit/SKILL.md) | “Audit this repo. What could go wrong and still pass CI?” | A read-only report showing the failure, which checks miss it, and the smallest useful fix or regression test. |
 | [**Skill Audit**](skills/skill-audit/) | “Check this new skill, or all of them.” | Lint and approved fixes, collisions and name clashes against every installed skill, and before/after trigger results. |
 
 Run this from your project to install the full collection. For Claude Code, it also adds
@@ -293,7 +294,7 @@ On Codex use `$skill-audit retro` or `$skill-audit outcomes`. Both modes are exp
 
 ## Choose the Job. Combine the Skills When It Helps.
 
-You do not need all thirteen for every task. Catchup can brief you without starting
+You do not need all fourteen for every task. Catchup can brief you without starting
 a build. Checklist can audit finished work without changing it. Debug can resolve
 a defect without releasing it. Ship can publish completed work without requiring
 a CTO plan.
@@ -314,6 +315,7 @@ For a larger project, their responsibilities fit together:
 | Exercise a flow through its user entry point | Verify |
 | Check the compatibility assumption behind a change | Impact |
 | Execute and verify the authorized release | Ship |
+| Find consequential bugs and regressions the codebase’s checks could miss | Repo Audit |
 | Keep the skills themselves precise and non-overlapping | Skill Audit |
 
 Installing the collection makes these workflows available; it does not start
@@ -339,7 +341,7 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 # A selection
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills catchup debug ship
 
-# All thirteen
+# All fourteen
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
 ```
 
@@ -357,6 +359,7 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 | Verify | `verify` | `$verify` | `/verify` |
 | Spec | `spec` | `$spec` | `/spec` |
 | Impact | `impact` | `$impact` | `/impact` |
+| Repo Audit | `repo-audit` | `$repo-audit` | `/repo-audit` |
 | Skill Audit | `skill-audit` | `$skill-audit` | `/skill-audit` |
 
 The installer copies skills for Codex and Claude Code by default. Add `--agent codex` or
@@ -367,7 +370,7 @@ Installing Verify for Claude Code also adds its invocation instruction to your p
 Node.js runs the installer, Delegate's review helper, the Checklist, Design
 Director and CTO ledger validators, Catchup's read-only Git snapshot, Ship's
 release scan and proof check, and Skill Audit's lint, inventory and trigger tests.
-Debug, Focus, and Prompt Improve are instructions only. Consumer skills
+Debug, Focus, Prompt Improve, Repo Audit, Verify, Spec, and Impact are instructions only. Consumer skills
 need no repository build or separate service. They use the tools and authorized
 access available in your existing agent session.
 
@@ -384,6 +387,10 @@ Catchup and Ship have portable successors here. **Repro is now Debug**, installe
 and invoked as `debug`; this collection does not register a `repro` alias.
 Design Director includes its original validator, references, source lineage,
 and MIT license, with installation adapted to this collection.
+
+Repo Audit combines the Guardrails pilot with Dietrich Gebert’s
+[Ponytail Audit](https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail-audit/SKILL.md).
+It runs independently and includes the [upstream MIT notice](skills/repo-audit/LICENSE).
 
 If you already use a copy from `claude-commands` or `design-director`, follow the
 [migration instructions](docs/install.md#migrating-from-claude-commands). Preserve
@@ -413,6 +420,7 @@ The records keep those limits explicit:
 - [Ship release exercise](docs/ship-skill.md)
 - [Design Director import and contract checks](docs/design-director-import.md)
 - [Checklist validator and behavior exercises](docs/checklist-skill.md)
+- [Repo Audit pilot findings](docs/evidence/repo-audit-pilot/RESULTS.md)
 - [Skill Audit design and exercises](docs/skill-audit-skill.md)
 
 <details>
@@ -429,7 +437,7 @@ registration file is needed.
 Keep this library checkout inert by installing into your own projects or
 personal directory. [refresh-models](skills/refresh-models/SKILL.md) is a maintainer
 workflow for Delegate's routing pack. Model Governor, policy, fixtures, and
-evaluation history remain maintainer tooling, separate from the thirteen consumer
+evaluation history remain maintainer tooling, separate from the fourteen consumer
 skills above.
 
 Repository checks: `npm test`, `npm run typecheck`, `npm run build`, and
