@@ -41,8 +41,8 @@ clear build, the ledger and a direct check can be enough.
 When CTO uses Checklist, the ledger links to its acceptance items. CTO asks
 you about decisions that change the product and handles the choice of helper.
 
-Install Delegate separately for routing, risk classification, and required
-independent review. If ponytail is available, CTO uses it to simplify the
-implementation while preserving approved scope. Neither is required to use CTO.
+CTO reviews its own changes for simplifications and checks the behavior callers
+rely on. Install Delegate separately for routing, risk classification, and
+required independent review.
 
 [Canonical instructions](SKILL.md) · [Ledger template](references/ledger-template.md)

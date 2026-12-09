@@ -325,10 +325,7 @@ to choose help. A failing import can bring in Debug, and a question about old
 file formats can bring in Impact. When CTO uses Checklist, the ledger links
 to its acceptance items. A straightforward build can use the ledger alone.
 
-If you also use [Ponytail](https://github.com/DietrichGebert/ponytail), it pushes
-implementation toward the simplest correct solution. Requested behavior and
-required verification still matter. Ponytail is a separate project and an
-optional companion.
+During review, CTO asks, “What could we remove, and which caller-visible behavior must still pass if we do?”
 
 ## Install One Skill or the Whole Collection
 

@@ -94,22 +94,14 @@ preserve any required checks. Respect opt-outs.
 | Owner | Responsibility |
 | --- | --- |
 | CTO | Plan, scope, Definition of Shipped, ledger, dependency order, integration, final acceptance, completion |
-| ponytail, when available | Simplest correct implementation: existing code, standard libraries, native features, then installed dependencies before new machinery |
 | delegate, when available | Execution routing, capability binding, stable task IDs, risk/origin classification, required audits, worker contracts, escalation and independent review |
 
-Use both companion skills when available, respecting user opt-outs. They are
-optional integrations, not installation prerequisites. Never copy their routing
-tables or pin their model names here. Follow delegate's intake/review check and
-carry its assignment ID, origin, risk, and review requirement through repairs and
-handoffs; record the result/reference in the ledger. Defining acceptance criteria
+When Delegate is available, use it unless the user opts out. Keep routing
+tables and model selections in Delegate. Follow its intake/review check and
+carry its assignment ID, origin, risk, and review requirement through repairs
+and handoffs. Record the result or reference in the ledger. Defining acceptance criteria
 does not bypass delegate's routing for new plans or consequential decisions. An
 accepted plan can proceed under its approved-execution rules.
-
-Ponytail simplifies the means, not the approved outcome. Do not omit requested
-features, acceptance checks, security, accessibility, recovery behavior, or
-required review to make implementation smaller. Its brevity preference does not
-remove CTO's evidence or final report. A simpler route preserving the outcome is
-welcome; changing scope requires actual user authorization.
 
 CTO keeps the outer loop. Delegate only bounded work with acceptance criteria,
 context paths, explicit write ownership, constraints, and a return contract.
@@ -123,7 +115,6 @@ for material behavior changes when supported. If a required review capability is
 unavailable, record the external limitation and complete independent work; do not
 pretend self-review fulfilled it. If only optional independent review is
 unavailable, perform a separate adversarial self-review and disclose the limit.
-Without ponytail, use the simplicity ladder above.
 
 ## Durable execution state
 
@@ -167,12 +158,17 @@ Never overwrite, discard, stage, or commit unrelated user work.
 1. Read the ledger. Select the next unblocked item in dependency order; mark it
    `doing` and inspect the actual affected flow and callers.
 2. Implement the smallest complete correction or feature that meets the plan.
+   Prefer existing code, standard libraries, native features, and installed
+   dependencies when they meet the caller’s requirements. Preserve the approved
+   scope, including security, accessibility, and recovery behavior.
 3. Run targeted verification and appropriate wider regression checks. Record
    failures with signatures, hypotheses, attempts, and outcomes.
 4. If red, diagnose, fix, and verify again. Escalate at the threshold below;
    do not repeat failed approaches.
-5. If green, inspect the result, satisfy required review, record evidence, create
-   a durable checkpoint, mark `done`, and continue immediately.
+5. If green, review the change. Ask yourself,
+   “What could we remove, and which caller-visible behavior must still pass if we do?”
+   If you simplify it, recheck that behavior. Satisfy required review, record
+   evidence, create a durable checkpoint, mark `done`, and continue immediately.
 6. Before ending an execution turn, inspect the ledger. If actionable unfinished
    work remains and execution is available, keep working. Do not substitute a
    proposed next step for implementation.

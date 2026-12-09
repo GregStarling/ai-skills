@@ -472,4 +472,3 @@ their rules.
 - **Debug** supplies before-and-after regression evidence for defect items.
 - **Ship** performs authorized publication, and its proof is the evidence for
   `[release]` items.
-- **Ponytail** simplifies the means, never the accepted outcome.
