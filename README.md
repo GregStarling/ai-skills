@@ -1,13 +1,34 @@
 # AI Skills
 
-AI Skills is a collection of thirteen independently installable skills for
-**Codex and Claude Code**.
+## Build from a conversation
+
+With CTO installed, describe what you want to build in **Codex or Claude Code**.
+The agent reads the project and starts when the goal is clear. If a decision
+would change how the product works and the project leaves it open, CTO asks.
+
+> **You:** This is what I want to build: a local tool that reads `orders.csv`
+> and lists the orders I still need to ship.
+>
+> **CTO:** Your CSV has both paid and partially paid orders waiting to ship.
+> Should the list include partially paid orders?
+>
+> **You:** Only include fully paid orders.
+
+That answer is enough for CTO to keep going in the same chat. It builds the
+tool and checks that a paid order waiting to ship appears in the list, while a
+partially paid order and an already shipped order stay out.
+
+[Install CTO](skills/cto/#install)
+
+## The skill collection
+
+Each of the thirteen skills can be installed on its own.
 
 | Skill | What you hand off | What you get back |
 | --- | --- | --- |
 | [**Catchup**](skills/catchup/) | “Bring me up to speed.” | A concise briefing on current work, unfinished changes, and the next supported step. |
 | [**Checklist**](skills/checklist/) | “Prove this is actually done.” | A falsifiable checklist, evidence for every item, and a blind review that tries to prove the work incomplete. |
-| [**CTO**](skills/cto/) | “Take this plan through completion.” | Implementation, a persistent work ledger, and evidence against the agreed outcome. |
+| [**CTO**](skills/cto/) | “This is what I want to build…” or “Take this plan through completion.” | Implementation, a persistent work ledger, and evidence against the agreed outcome. |
 | [**Delegate**](skills/delegate/) | “Give this work the reasoning it needs.” | Economical coordination, stronger reasoning where warranted, and required independent review. |
 | [**Design Director**](skills/design-director/) | “Give this interface a direction.” | Design decisions grounded in product evidence, with explicit unknowns and verification criteria. |
 | [**Debug**](skills/debug/) | “Find the cause and prove the fix.” | A faithful reproduction, a scoped correction, and regression evidence. |
@@ -79,26 +100,18 @@ first, verify every item, and run a blind close-out before calling it done.
 
 [Explore Checklist →](skills/checklist/)
 
-## CTO: Hand Over the Plan. Get Back to Your Work.
+## How CTO handles longer builds
 
-Give CTO a PRD, roadmap, issue set, or implementation plan. It turns the outcome
-into acceptance criteria and keeps moving through implementation, integration,
-checks, and repairs.
-
-Long builds need continuity. CTO maintains `.cto/ledger.md` with requirements,
-work items, decisions, failed attempts, and verification evidence. After a restart
+CTO can also take an existing plan, PRD, or issue set. It records requirements,
+work items, decisions, failed attempts, and verification evidence in
+`.cto/ledger.md`. After a restart
 or handoff, the next session can inspect the ledger and repository before resuming.
 When repeated fixes fail, CTO changes the diagnostic approach or escalates.
 
-Before closing the ledger, CTO rereads the original plan and looks for missing
+Before closing the ledger, CTO rereads the original request and looks for missing
 requirements, broken flows, and tests that pass while the behavior is wrong.
 Requested release steps remain part of completion when
 authorized; external blockers remain visible.
-
-```text
-CTO mode. Implement the plan in PLAN.md. Preserve the existing public API,
-verify the main user flows, and continue until every requirement is complete.
-```
 
 [Explore CTO →](skills/cto/)
 
