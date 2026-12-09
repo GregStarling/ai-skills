@@ -65,6 +65,7 @@ Codex also exposes skills through its skill selector. Keep Claude
 project settings enabled for project-scope discovery. A personal Claude skill
 with the same name takes precedence over a project copy; update or remove the
 personal copy when switching versions ([host precedence rules](https://code.claude.com/docs/en/skills#resolve-skills-that-share-a-name)).
+> Add to `~/.claude/CLAUDE.md` for Claude Code — ``When I ask you to check how existing software behaves, invoke the installed `verify` skill with the Skill tool before running the check.``
 
 The shared SKILL.md is authoritative for either host; optional metadata does not
 create a separate behavioral implementation. See the [skill catalog](../README.md)
