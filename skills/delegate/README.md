@@ -5,6 +5,9 @@ for plans, consequential decisions, and hard bugs, with independent review where
 required. Execution and review are separate decisions; original risk and task
 identity survive handoffs.
 
+Frontier work uses GPT-6.1 Sol in Codex and Opus 5.5 in Claude Code. Delegate never selects Fable
+or Astra, including as fallbacks or from historical routing-pack recommendations.
+
 ## Install
 
 ```sh

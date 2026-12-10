@@ -3,8 +3,8 @@
 `lookup` reads `routing-pack.json` (`routing_pack.v3`, production mode, content digest recomputed, validity window checked) and returns: `pack` (`content_digest`, `refresh_due`, `refresh_after`, `expires_at`); `route` (`shape`, `scope`, `review_rule`, `tools`, `stratum_digest`); ordered `workers` and `reviewers` (`candidate_id`, `model`, `effort`, `serving`, `evidence_tier`, `basis`, `expires_at`); `limitations`; `host_checks`; `gap`.
 
 Apply the current [model policy](SKILL.md#roles) before using this optional evidence path. Supply
-`host_treatments` containing only selectable, permitted treatments: exclude Fable for every role,
-and exclude Astra unless the stuck-build rescue conditions are met. Do not launch candidates from
+`host_treatments` containing only selectable, permitted treatments: exclude Astra and Fable for
+every role, including rescue and fallback. Do not launch candidates from
 the unfiltered default roster. Use permitted entries in order, preserving all evidence and review
 constraints. If the pack has no permitted reviewer, report the evidence route unavailable; use
 ordinary primary-frontier routing only when evidence-qualified routing was not required. Do not

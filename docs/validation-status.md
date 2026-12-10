@@ -26,16 +26,16 @@ The December 8 guidance update gives routine callers a shorter input and adds qu
 
 The November 23 renewal compiled the current pack from four accepted smoke runs and 14 reviewed installed cases. Both hosts used the same frozen consumer folder. The final compilation adds the resulting acceptance references. [November renewal results](delegate-renewal-results-2026-11-23.md)
 
-Primary-frontier policy (2026-10-15): Codex uses `gpt-6.1-sol` at high reasoning for plans,
-decisions, hard bugs and fresh reviews. Astra is reserved for bounded rescue of a stuck build
-after at least two distinct approaches by Sol at high reasoning fail with no supported next
-correction. Claude Code uses Opus 5.5; Fable is prohibited for every role and fallback. Prior
+Primary-frontier policy (2026-10-16, rebased onto GitHub main): Codex uses `gpt-6.1-sol` at high
+reasoning for plans, decisions, hard bugs and fresh reviews. Claude Code uses Opus 5.5. Astra
+and Fable are prohibited for every role, fallback and rescue of a stuck build, preserving the
+user's explicit restriction over upstream's rescue exception. Prior
 model bindings and historical pack entries do not override this policy. Evidence-required
 lookups must supply a permitted host roster; no permitted reviewer means an unavailable route,
 not permission to substitute models or relabel evidence. The helper and routing pack are
 byte-for-byte unchanged. This is an instruction-policy update; historical acceptance results
 do not establish live validation of this revision. Personal installations and saved settings
-were not changed.
+were not changed. Applying this restriction on top of GitHub main (2026-12-10) also removed the rescue carve-outs from `hosts/codex.md` and `verification-policy.md`. Previous 17-file source: folder `sha256:7d3a3462300017f9686002112a11f15a09a532f90c2e46c154ebd5d7be59155e`, guidance `sha256:793e7145e6695d5126601c83e90f4e61c5e02bac984b85f63e3bb13350dee635`.
 
 Skill audit (2026-10-29): `SKILL.md` gets a third-person description that drops model names (the Roles table keeps them) and says when to read each reference; `local-learning.md` gains a table of contents; `context-discipline.md`, `verification-policy.md` and `hosts/claude-code.md` stop linking to other references. Routing rules, the helper script and the routing pack are byte-for-byte unchanged. See [AUDIT.md](../AUDIT.md). Installed copies were not updated. Previous 16-file source: folder `sha256:866059aeffb85f2c52a3d6a90431cd6ec1c4b4fe2607502a9a8b5f1d1fd5606b`, guidance `sha256:964dc7de338451ff2df368fc9b88145cc2228393e47aba425d35b08f6a6cbba5`.
 
@@ -55,8 +55,8 @@ The previous consumer used a mandatory stateless `check` at intake and whenever 
 
 | Current source digest | Value |
 | --- | --- |
-| Helper `folderDigest` (17 consumer files) | `sha256:7d3a3462300017f9686002112a11f15a09a532f90c2e46c154ebd5d7be59155e` |
-| Guidance without `routing-pack.json` | `sha256:793e7145e6695d5126601c83e90f4e61c5e02bac984b85f63e3bb13350dee635` |
+| Helper `folderDigest` (17 consumer files) | `sha256:f5cd1bedbc0625c2a4e5dff0b7e85fcdb56b179632877ebee05173c74f3cd507` |
+| Guidance without `routing-pack.json` | `sha256:910d85df6bda8e73acaccc828c573fcc4ee56128f0975585465a87cfb33a026a` |
 
 The full-intake consumer used by both baseline arms had folder digest `sha256:79dbb0725739c6e34151769b32723fe33330e287730a76e7b572857b08136c9b` and guidance digest `sha256:0d7381509c5546e470a72b99ee34f9634be081fe5a7cefdf8918d647ba78e99d`. Its frozen comparison candidate is identified byte-for-byte in the [trial manifest](evidence/delegate-light-intake/frozen.json).
 

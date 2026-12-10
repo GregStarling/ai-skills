@@ -2,7 +2,7 @@
 
 This repository maintains portable skills under `skills/` and the Model Governor used to evaluate routing. Keep skill source inert in this checkout. Use disposable installs to test what a consumer receives. Follow the user’s applicable authorization for personal installs, saved model settings, publication, and live evaluation spending.
 
-Use Delegate’s current host bindings, model restrictions, rescue conditions and independent-review policy when routing work. During live evaluations, use the authenticated host CLIs within the authorized budget and record the model and effort actually observed. [Delegate policy](skills/delegate/SKILL.md)
+Use Delegate’s current host bindings, model restrictions and independent-review policy when routing work. Never select Astra or Fable for any role, fallback or rescue, even when a build is stuck; this explicit user restriction overrides upstream's former stuck-build rescue exception. During live evaluations, use the authenticated host CLIs within the authorized budget and record the model and effort actually observed. [Delegate policy](skills/delegate/SKILL.md)
 
 Keep model IDs out of the constitution. Qualification requires evidence for the exact host, treatment, scope and validity period. Preserve historical evidence and pack bytes. Synthetic fixtures can test mechanics. Report measurement limits and leave unsupported qualification on hold. [Routing pack maintenance](docs/routing-pack-maintenance.md)
 
