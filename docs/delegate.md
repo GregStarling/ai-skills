@@ -30,7 +30,7 @@ The diagram's model labels are historical; the table above is current.
 
 [Open the interactive map](delegate-system.html) · [Editable Archify source](delegate-system.architecture.json)
 
-The main path stays with the economical coordinator. Frontier assignments and independent reviews branch from that path only when their rules apply. Ordinary work uses one lightweight mandatory `check` at intake to select the risk tier and audit; it runs again only when inputs change. Task IDs and original work classifications carry through handoffs, so consequential decisions and hard bugs keep their review requirements. Detailed `dispatch`/`complete` evaluation records remain optional. [scripts/measure-usage.mjs](../scripts/measure-usage.mjs) measures Claude Code transcript consumption as a cost proxy. The map above predates this simplification.
+The main path stays with the economical coordinator. Frontier assignments and independent reviews branch from that path only when their rules apply. Codex can use a trusted assignment sample for ordinary source research and specified low-risk edits. Other work, and Claude Code on every covered assignment, uses the intake helper. The same ID selects the audit in both paths. Task IDs and original work classifications carry through handoffs, so consequential decisions and hard bugs keep their review requirements. Detailed `dispatch`/`complete` evaluation records remain optional. [scripts/measure-usage.mjs](../scripts/measure-usage.mjs) measures Claude Code transcript consumption as a cost proxy. The map above predates this simplification.
 
 ## What Goes Where
 

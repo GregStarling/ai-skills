@@ -10,8 +10,8 @@ while the collection misfires.
 
 Point Skill Audit at one skill, typically the one skill-creator just made, or
 let it check everything you have installed. Either way it checks the scope
-against every installed skill. It lints against Anthropic's authoring
-guidance, finds descriptions that compete for the same request and names that
+against every installed skill. It lints the collection against Anthropic's authoring
+guidance, follows references implicated in a finding, finds descriptions that compete for the same request and names that
 would shadow each other, and fixes reference hygiene on the spot. Then it
 writes AUDIT.md with numbered proposals for everything that changes how a skill
 triggers or what it says, and stops for your approval.
@@ -60,7 +60,7 @@ tests are reported as not run.
 
 ## What it checks
 
-- Names, description length and voice, what-and-when, exclusions.
+- Names, description length and voice, what-and-when, exclusions. The inventory’s `--lint` option checks the same discovered folders and reports neighbour findings separately.
 - SKILL.md under 500 lines; references one level deep, named with a reason to
   read them, and with a contents list past 100 lines.
 - Collisions between the audited skills and every installed skill, and

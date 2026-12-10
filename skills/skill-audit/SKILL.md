@@ -47,39 +47,8 @@ a skill triggers or what it tells the agent waits for the user's approval.
 
 ## 1. Set the scope and protect the originals
 
-1. Scope is what the user names: usually one new skill folder, sometimes a few.
-   With nothing named, scope is everything installed: `~/.claude/skills`,
-   `~/.agents/skills`, the current project's `skills/`, `.claude/skills` and
-   `.agents/skills`, and installed Claude Code plugin skills (report-only).
-   Either way the audit checks the scope against every installed skill. State
-   the scope in one line; do not ask about defaults.
-2. Run `node <skill-folder>/scripts/inventory.mjs [folders...]`. It lists each
-   skill in scope as editable or report-only. It then lists:
-   - **Neighbours:** with a named scope, every other installed skill, read-only.
-   - **Copies:** identical installed copies of a skill in scope. They go stale
-     once the audit edits it; list them for reinstalling.
-   - **Same-name:** another skill elsewhere shares a name with one in scope but
-     differs from it. Two skills count as copies of one skill when their content
-     is identical, or their description or SKILL.md body mostly matches. The
-     line names the effect:
-     - stale installed copy of this repository skill: reinstall after the audit;
-     - installed copy of a repository skill: the scoped copy is report-only, so
-       fix it in the repository and reinstall;
-     - drifted copies of one skill: ask the user which is the source;
-     - shares only the name with a repository skill: ask the user whether it is
-       a stale copy to reinstall or a different skill to rename. Reinstall only
-       on a yes;
-     - a different skill with the same name: a host loads only one, so propose
-       a rename. Never reinstall over it, because it is someone's own skill;
-     - namespaced plugin or synced skills: both load.
-   - **Collision candidates:** pairs that involve at least one skill in scope.
-   - Never edit a report-only skill. Fix generated skills in their generator and
-     synced or plugin skills upstream. Fix installed copies of a repository skill
-     in that repository, then reinstall. A skill installed in several places
-     outside Git is reported until the user adds its source to the scope or
-     confirms the copies are the source.
-   - Treat a skill as report-only also when its text or the user says not to
-     edit it, even if the inventory missed it.
+1. Use the named skill folders, or the installed collection when none are named.
+2. Run `node <skill-folder>/scripts/inventory.mjs --lint [folders...]`. It checks scope, neighbours, duplicates, name clashes, trigger overlap and lint across the discovered collection. Keep fixes within the requested editable sources. For a generated file, report to its generator; for a synced or plugin-managed file, report upstream. Fix installed repository copies in their source. When names match but ownership is ambiguous, establish the source before changing it. Namespaced skills can coexist. Protect any user-designated read-only file.
 3. Before the first edit, copy every editable skill into a fresh snapshot
    folder, `~/.agents/skill-backups/skill-audit-<YYYY-MM-DD>/<root>/<skill>`,
    where `<root>` is a short label for the folder it came from (add a suffix to
@@ -87,13 +56,10 @@ a skill triggers or what it tells the agent waits for the user's approval.
    "before" copies for trigger tests. In a Git repository, also work on a new
    branch (`skill-audit/<YYYY-MM-DD>`) and leave unrelated changes alone.
 
-## 2. Inspect everything
+## 2. Inspect the relevant guidance
 
-1. Run `node <skill-folder>/scripts/lint-skills.mjs <folders...>` on the
-   scope. FAIL is a rule violation; WARN is a prompt for judgment.
-2. Read every in-scope SKILL.md and each reference it names, in full. Read
-   [review rules](references/review-rules.md) before judging any skill; it
-   holds the guidance, the trigger lessons and the skill-creator divergences.
+1. Use the inventory’s lint findings. FAIL identifies a rule violation and WARN calls for judgment. The standalone `lint-skills.mjs` command can recheck a changed folder.
+2. Read each in-scope SKILL.md. Open a linked reference when a proposed instruction change, a lint finding, or a potential collision depends on its contents. Consult [review rules](references/review-rules.md) for the authoring guidance behind a finding.
 3. Check the scope against the collection. Read both descriptions of each
    collision candidate. Then scan the neighbours' descriptions for overlaps the
    word-based candidates miss. A collision is real when one plausible request

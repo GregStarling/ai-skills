@@ -34,7 +34,7 @@ Each of the fourteen skills can be installed on its own.
 | --- | --- | --- |
 | [**Catchup**](skills/catchup/) | “Bring me up to speed.” | A concise briefing on current work, unfinished changes, and the next supported step. |
 | [**Checklist**](skills/checklist/) | “Prove this is actually done.” | A falsifiable checklist, evidence for every item, and a blind review that tries to prove the work incomplete. |
-| [**CTO**](skills/cto/) | “This is what I want to build…” or “Take this plan through completion.” | Implementation, a persistent work ledger, and evidence against the agreed outcome. |
+| [**CTO**](skills/cto/) | “This is what I want to build…” or “Take this plan through completion.” | Implementation and evidence against the agreed outcome, with a durable record for longer work. |
 | [**Delegate**](skills/delegate/) | “Give this work the reasoning it needs.” | Economical coordination, stronger reasoning where warranted, and required independent review. |
 | [**Design Director**](skills/design-director/) | “Give this interface a direction.” | Design decisions grounded in product evidence, with explicit unknowns and verification criteria. |
 | [**Debug**](skills/debug/) | “Find the cause and prove the fix.” | A faithful reproduction, a scoped correction, and regression evidence. |
@@ -88,12 +88,14 @@ next? Read only; do not resume the build.
 
 ## Checklist: Make Done Something You Can Prove.
 
-Checklist defines complete before the work starts. It turns the request into
-falsifiable items covering three things: the stated requirements, the implied
-ones a competent reviewer would expect, and the failures a pre-mortem predicts.
-It records them in `.checklists/<task-id>.md`. An item gets its check only with
-evidence, and the list can grow but never silently shrink. Only you can waive a
-requirement.
+Checklist turns the request into requirements you can verify. It also records
+implied requirements and failure cases that matter to the task. Each item needs
+evidence to pass. Only you can waive a requirement.
+
+When you validate `.checklists/<task-id>.md`, the validator saves requirement
+changes beside it in `<task-id>.md.history/`. Keep both together. If a later
+revision drops an item you added after the original baseline, the validator
+reports the missing item.
 
 A blind reviewer re-derives the requirements without seeing the checklist, then
 challenges the evidence. A bundled validator rejects placeholder evidence,
@@ -110,13 +112,14 @@ first, verify every item, and run a blind close-out before calling it done.
 
 ## How CTO handles longer builds
 
-CTO can also take an existing plan, PRD, or issue set. It records requirements,
-work items, decisions, failed attempts, and verification evidence in
-`.cto/ledger.md`. After a restart
-or handoff, the next session can inspect the ledger and repository before resuming.
+CTO can take an existing plan, PRD, or issue set. A small build can keep its
+acceptance criteria and check results in the conversation. For work that spans
+sessions or owners, CTO reuses the project record or starts `.cto/ledger.md`.
+When Checklist is involved, its checklist holds the items and evidence. One
+independent review can satisfy both skills when it meets both sets of criteria.
 When repeated fixes fail, CTO changes the diagnostic approach or escalates.
 
-Before closing the ledger, CTO rereads the original request and looks for missing
+Before accepting the result, CTO rereads the original request and looks for missing
 requirements, broken flows, and tests that pass while the behavior is wrong.
 Requested release steps remain part of completion when
 authorized; external blockers remain visible.
@@ -134,6 +137,14 @@ Execution and review are separate decisions. Medium-risk and higher implemented
 behavior requires fresh independent review. Low-risk work gets direct checks and
 a stable audit sample. Hard-bug fixes and consequential decisions retain their
 review requirements through handoffs and repairs.
+
+For ordinary source research and specified low-risk edits, Codex can use a
+trusted hook or task runner to supply the 10% audit decision. An unsampled task
+then proceeds directly. Sampled work, missing assignment data, and Claude Code
+use the full intake check. Across 16 runs on two real repository tasks, both
+workflows produced correct results. Codex used 20 model tool calls versus 28
+with full intake. Claude needed an extra call on each research run.
+[Trial results](docs/evidence/delegate-light-intake/RESULTS.md) · [Codex hook setup](skills/delegate/hosts/codex.md#helper-inputs)
 
 **A review finding goes back into the work.** Reviewers return PASS, REPAIR, or
 BLOCKED, and corrections get verified before acceptance. Models and tools depend
@@ -248,10 +259,10 @@ existing commit history stay protected, and required human approvals remain
 release gates.
 
 Ship verifies changed behavior in a live app, a package installed from its
-registry, or the files published in a repository. The final proof identifies
-the revision, checks, publication,
-verification, and time. Missing infrastructure is reported honestly; an incomplete
-required step cannot become a successful release claim.
+registry, or the files published in a repository. Its proof combines the
+released revision, required checks, and what the destination actually returned.
+The timestamp records when the destination was checked. A failed or missing
+required result identifies the blocked stage. [Release evidence format](skills/ship/references/release-evidence.md)
 
 ```text
 Ship the current changes. Follow this repository's release process, chase
@@ -267,13 +278,11 @@ descriptions claim the same request, a reference grows past the point anyone
 reads it, or a skill fresh from skill-creator arrives with a "pushy"
 description and no exclusions.
 
-Point Skill Audit at the skill you just made, or at everything you have
-installed. Either way it checks against every installed skill, so a new skill
-cannot quietly take another skill's requests or shadow its name. It lints
-against Anthropic's authoring guidance, maps competing descriptions, fixes
-reference hygiene on the spot, and writes numbered proposals for everything
-else. Generated, synced and installed copies are reported to their
-owners, never edited.
+Point Skill Audit at one skill or the whole collection. It inventories and
+lints the collection to find competing descriptions, name clashes, and broken
+references. It reads the guidance relevant to each finding, applies mechanical
+reference fixes within scope, and proposes changes that require judgment.
+It directs fixes for generated or installed copies to their source.
 
 **A description change has to prove it helped.** After you approve the
 proposals, Skill Audit applies them and measures which skill fires for real
@@ -309,7 +318,7 @@ For a larger project, their responsibilities fit together:
 | --- | --- |
 | Establish the current state before resuming | Catchup |
 | Define what complete means and hold the work to evidence | Checklist |
-| Own scope, dependencies, the ledger, and final acceptance | CTO |
+| Own scope, dependencies, integration, and final acceptance | CTO |
 | Route reasoning, escalation, and required review throughout the work | Delegate |
 | Ground interface decisions and design verification in product evidence | Design Director |
 | Investigate failures and prove scoped corrections | Debug |
@@ -326,8 +335,7 @@ Installing the collection makes these workflows available; it does not start
 all of them or authorize every action. CTO retains overall acceptance when it
 owns the plan. As needs emerge, it uses the descriptions of installed skills
 to choose help. A failing import can bring in Debug, and a question about old
-file formats can bring in Impact. When CTO uses Checklist, the ledger links
-to its acceptance items. A straightforward build can use the ledger alone.
+file formats can bring in Impact. When CTO uses Checklist, the checklist holds the only active item rows. A straightforward build can keep its criteria and checks in the conversation.
 
 During review, CTO asks, “What could we remove, and which caller-visible behavior must still pass if we do?”
 
@@ -342,8 +350,11 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 # A selection
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills catchup debug ship
 
-# All fourteen
+# All fourteen in this project
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
+
+# All fourteen for your Codex and Claude Code sessions across projects
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --global
 ```
 
 | Skill | Install name | Codex | Claude Code |
@@ -370,7 +381,7 @@ Installing Verify for Claude Code also adds its invocation instruction to your p
 
 Node.js runs the installer, Delegate's review helper, the Checklist, Design
 Director and CTO ledger validators, Catchup's read-only Git snapshot, Ship's
-release scan and proof check, and Skill Audit's lint, inventory and trigger tests.
+release scan and receipt-based proof, and Skill Audit's lint, inventory and trigger tests.
 Debug, Focus, Prompt Improve, Repo Audit, Verify, Spec, and Impact are instructions only. Consumer skills
 need no repository build or separate service. They use the tools and authorized
 access available in your existing agent session.

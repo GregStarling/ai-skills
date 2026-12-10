@@ -3,9 +3,11 @@
 // recorded state; it cannot prove that the work itself behaves correctly.
 // The format is deliberately strict: anything that could hide or disguise an
 // entry is rejected rather than interpreted.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, linkSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import { basename, dirname, join } from 'node:path';
 
-const USAGE = 'usage: validate-checklist.mjs <checklist.md> [--baseline <earlier-copy.md>] [--status-line]\n' +
+const USAGE = 'usage: validate-checklist.mjs <checklist.md> [--baseline <earlier-copy.md>] [--status-line] [--read-only]\n' +
   '       validate-checklist.mjs <checklist.md> --init-baseline';
 const SECTIONS = ['Request', 'Definition of Complete', 'Items', 'Decisions', 'Pre-Mortem',
   'Exclusions', 'Change Log', 'Verification', 'Close-Out', 'Resume'];
@@ -67,6 +69,13 @@ const ODD_SPACE = /[\f\v\p{Zl}\p{Zp}]|(?! )\p{Zs}/u;
 const CORRECTION = /\b(?:correct(?:ed|ion)?|remov(?:ed|al)|replac(?:ed|ement)|supersed(?:ed|es)|split|merged|reworded|renamed|narrowed|broadened|duplicat(?:e|ed)|erroneous|withdr(?:ew|awn)|deleted|dropped|weakened|tightened|loosened|clarified)\b/i;
 const FIELD_CHANGE = /\b(?:accept|acceptance|verify|verification|outcome|stage)\b[^.;]{0,80}\bchanged\b|\bchanged\b[^.;]{0,80}\b(?:accept|acceptance|verify|verification|outcome|stage)\b/i;
 const NEGATED_CHANGE = /\bnot (?:changed|corrected|removed|replaced|a duplicate)\b|\bunchanged\b|\bno (?:changes?|corrections?)\b|\bnothing\b[^.;]{0,40}\b(?:changed|corrected)\b/i;
+const LOG_PREFIX = String.raw`^[-*+]\s+(?:\d{4}-\d\d-\d\d(?:T\S+)?\s+)?`;
+const LOG_IDS = String.raw`([CF]-\d+(?:(?:,\s*(?:and\s+)?|\s+and\s+)[CF]-\d+)*)\b`;
+const REMOVAL_WORDS = 'removed|deleted|dropped|withdrew|withdrawn|superseded|merged|replaced|split';
+const ADDED_IDS = new RegExp(LOG_PREFIX + 'Added\\s+' + LOG_IDS, 'i');
+const REMOVED_IDS = new RegExp('\\b(?:' + REMOVAL_WORDS + ')\\s+' + LOG_IDS, 'i');
+const CORRECTED_SUBJECT = new RegExp('(?:\\bcorrected\\s+|' + LOG_PREFIX + ')' + LOG_IDS, 'i');
+const REMOVAL_REASON = new RegExp('\\b(?:' + REMOVAL_WORDS + '|duplicate)\\b', 'i');
 
 const key = (text) => text.toLowerCase().replace(/[^a-z]/g, '');
 const words = (text = '') => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -331,6 +340,38 @@ function validate(record, errors, notes) {
   return 'pending';
 }
 
+// Recognize explicit historical additions when a pre-history checklist has
+// only its original baseline and Change Log. Planned or merely mentioned IDs
+// are not accepted obligations.
+function checkLoggedAdditions(record, errors) {
+  const present = new Set([...record.items, ...record.findings].map(entry => entry.id));
+  const additions = new Map();
+  for (const [index, line] of record.changeLog.entries()) {
+    const event = ADDED_IDS.exec(line);
+    for (const id of event?.[1].toUpperCase().match(/[CF]-\d+/g) ?? []) additions.set(id, index);
+  }
+  for (const [id, index] of additions) {
+    if (!present.has(id) && !record.changeLog.slice(index + 1).some(line => explainsRemoval(line, id))) {
+      errors.push(id + ' was removed after a recorded addition without a recorded removal');
+    }
+  }
+}
+
+function explainsRemoval(line, id) {
+  const identifies = idPattern(id);
+  for (const clause of line.split(/[;.]\s/)) {
+    if (NEGATED_CHANGE.test(clause)) continue;
+    const direct = REMOVED_IDS.exec(clause);
+    if (direct && identifies.test(direct[1].toUpperCase())) return true;
+    const subject = CORRECTED_SUBJECT.exec(clause);
+    if (subject && identifies.test(subject[1].toUpperCase())) {
+      const explanation = clause.slice(subject.index + subject[0].length);
+      if (REMOVAL_REASON.test(explanation)) return true;
+    }
+  }
+  return false;
+}
+
 function ratchet(record, baseline, errors) {
   const current = record.changeLog;
   const earlier = baseline.changeLog;
@@ -345,7 +386,7 @@ function ratchet(record, baseline, errors) {
   for (const old of baseline.items) {
     const item = now.get(old.id);
     if (!item) {
-      if (!corrected(old.id)) errors.push(`${old.id} was removed without a new Change Log entry recording the correction (name the ID in the same clause, e.g. "Corrected C-001 and C-002 Accept: ...")`);
+      if (!added.some(line => explainsRemoval(line, old.id))) errors.push(`${old.id} was removed without a new Change Log entry explaining its removal`);
       continue;
     }
     const changed = [['stage', old.stage, item.stage], ['outcome', old.outcome, item.outcome],
@@ -353,16 +394,72 @@ function ratchet(record, baseline, errors) {
       .filter(([, before, after]) => !same(before, after)).map(([name]) => name);
     if (changed.length && !corrected(old.id)) errors.push(`${old.id}: ${changed.join(', ')} changed without a new Change Log entry recording the correction (name the ID in the same clause, e.g. "Corrected C-001 and C-002 Accept: ...")`);
   }
-  const findings = new Set(record.findings.map((finding) => finding.id));
+  const findings = new Map(record.findings.map((finding) => [finding.id, finding]));
   for (const old of baseline.findings) {
-    if (!findings.has(old.id) && !corrected(old.id)) errors.push(`${old.id} was removed without a new Change Log entry recording the correction (name the ID in the same clause, e.g. "Corrected C-001 and C-002 Accept: ...")`);
+    if (!findings.has(old.id) && !added.some(line => explainsRemoval(line, old.id))) errors.push(`${old.id} was removed without a new Change Log entry explaining its removal`);
+    else if (findings.has(old.id) && !same(old.outcome, findings.get(old.id).outcome) && !corrected(old.id)) errors.push(`${old.id}: outcome changed without a recorded correction`);
   }
   // An ID whose removal the baseline log records stays retired.
   const present = new Set(baseline.items.map((item) => item.id));
-  const removal = (id) => new RegExp(`\\b(?:removed|deleted|withdrawn|merged|superseded|dropped)\\b[^.;:]{0,40}\\b${id}\\b|\\b${id}\\b[^.;]{0,40}\\b(?:removed|deleted|withdrawn|superseded|dropped|duplicate)\\b`, 'i');
   const mentioned = new Set(earlier.flatMap((line) => line.match(/\bC-\d+\b/g) ?? []));
-  const retired = new Set([...mentioned].filter((id) => !present.has(id) && earlier.some((line) => removal(id).test(line))));
+  const retired = new Set([...mentioned].filter((id) => !present.has(id) && earlier.some((line) => explainsRemoval(line, id))));
   for (const item of record.items) if (retired.has(item.id)) errors.push(`line ${item.line}: ${item.id} was removed earlier; IDs are never reused`);
+}
+
+// Publish a complete file at a new name. Concurrent writers cannot replace
+// an accepted revision, and interrupted writes are never read as history.
+function publishNew(path, contents) {
+  const temporary = join(dirname(path), '.' + randomUUID() + '.tmp');
+  try {
+    writeFileSync(temporary, contents, { flag: 'wx', mode: 0o600 });
+    linkSync(temporary, path);
+  } finally {
+    rmSync(temporary, { force: true });
+  }
+}
+
+function checkHistory(directory, record, baseline, readOnly, errors) {
+  let revisions = [];
+  try {
+    revisions = readdirSync(directory).filter(name => /^\d+\.json$/.test(name))
+      .map(name => Number.parseInt(name, 10)).sort((a, b) => a - b);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  if (revisions.some((revision, index) => revision !== index + 1)) {
+    throw new Error('missing checklist history revision in ' + directory);
+  }
+  const last = revisions.length;
+  const previous = last ? JSON.parse(readFileSync(join(directory, last + '.json'), 'utf8')) : baseline;
+  if (last && !['items', 'findings', 'changeLog', 'retired'].every(key => Array.isArray(previous?.[key]))) {
+    throw new Error('invalid checklist history revision ' + last);
+  }
+  const retired = new Set(previous?.retired ?? []);
+  const ids = new Set([...record.items, ...record.findings].map(entry => entry.id));
+  if (previous) {
+    if (last) ratchet(record, previous, errors);
+    for (const id of ids) if (retired.has(id)) errors.push(id + ' was removed earlier; IDs are never reused');
+    for (const entry of [...previous.items, ...previous.findings]) {
+      if (!ids.has(entry.id)) retired.add(entry.id);
+    }
+  }
+  if (errors.length || readOnly) return;
+  const snapshot = {
+    items: record.items.map(({ id, stage, outcome, fields }) => ({
+      id, stage, outcome, fields: { Accept: fields.Accept, Verify: fields.Verify },
+    })),
+    findings: record.findings.map(({ id, outcome }) => ({ id, outcome })),
+    changeLog: record.changeLog,
+    retired: [...retired],
+  };
+  const contents = JSON.stringify(snapshot);
+  if (last && JSON.stringify(previous) === contents) return;
+  mkdirSync(directory, { recursive: true, mode: 0o700 });
+  try { publishNew(join(directory, (last + 1) + '.json'), contents + '\n'); }
+  catch (error) {
+    if (error.code === 'EEXIST') throw new Error('checklist history advanced concurrently; re-read the checklist and retry');
+    throw error;
+  }
 }
 
 function main(argv) {
@@ -370,32 +467,36 @@ function main(argv) {
   let baselineFile = null;
   let statusLine = false;
   let initBaseline = false;
+  let readOnly = false;
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === '-h' || arg === '--help') { console.log(USAGE); return 0; }
     if (arg === '--baseline' && argv[index + 1] && !baselineFile) baselineFile = argv[++index];
     else if (arg === '--status-line' && !statusLine) statusLine = true;
     else if (arg === '--init-baseline' && !initBaseline) initBaseline = true;
+    else if (arg === '--read-only' && !readOnly) readOnly = true;
     else if (!arg.startsWith('-') && !file) file = arg;
     else { console.error(`unexpected argument: ${arg}\n${USAGE}`); return 1; }
   }
-  if (!file || (initBaseline && (baselineFile || statusLine))) { console.error(USAGE); return 1; }
+  if (!file || (initBaseline && (baselineFile || statusLine || readOnly))) { console.error(USAGE); return 1; }
   const read = (path) => {
     try { return readFileSync(path, 'utf8'); } catch (error) { console.error(`cannot read ${path}: ${error.message}\n${USAGE}`); return null; }
   };
   const text = read(file);
-  // The baseline is written once, when the first items exist, and never overwritten.
+  const original = file.replace(/(\.md)?$/i, '.baseline.md');
+  const history = file + '.history';
   if (initBaseline) {
     if (text === null) return 1;
     if (!parse(text, [], null).items.length) { console.error(`${file} has no parseable items yet; write the first items before saving a baseline`); return 1; }
-    const target = file.replace(/(\.md)?$/i, '.baseline.md');
-    try { writeFileSync(target, text, { flag: 'wx' }); } catch (error) {
+    const target = original;
+    try { publishNew(target, text); } catch (error) {
       console.error(error.code === 'EEXIST' ? `${target} already exists; a baseline is never overwritten` : `cannot write ${target}: ${error.message}`);
       return 1;
     }
     console.log(`BASELINE SAVED | file=${target}`);
     return 0;
   }
+  baselineFile ??= existsSync(original) ? original : null;
   const earlier = baselineFile === null ? '' : read(baselineFile);
   if (text === null || earlier === null) return 1;
 
@@ -403,10 +504,17 @@ function main(argv) {
   const notes = [];
   const record = parse(text, errors, Date.now());
   const review = validate(record, errors, notes);
+  let baseline = null;
   if (baselineFile !== null) {
-    const baseline = parse(earlier, [], null);
+    baseline = parse(earlier, [], null);
     if (!baseline.items.length) errors.push(`baseline ${baselineFile} has no parseable items`);
     else ratchet(record, baseline, errors);
+  }
+  const tracked = baselineFile || existsSync(history) || (basename(dirname(file)) === '.checklists' && !file.endsWith('.baseline.md'));
+  if (tracked && !errors.length) checkLoggedAdditions(record, errors);
+  if (tracked && !errors.length) {
+    try { checkHistory(history, record, baseline, readOnly, errors); }
+    catch (error) { errors.push('cannot validate checklist history: ' + error.message); }
   }
   if (errors.length) {
     console.log(`CHECKLIST INVALID | errors=${errors.length} | file=${file}`);

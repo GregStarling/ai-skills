@@ -1,0 +1,778 @@
+{
+  "frozen_manifest_sha256": "0870f56f098e89246183f747ce2e15d7dd8a8f537bf59e6409a70b307a1d6c6a",
+  "hosts": {
+    "claude": {
+      "arms": {
+        "A": {
+          "elapsed_ms": 74603,
+          "first_pass_artifacts_requiring_repair": 0,
+          "graded_passes": 4,
+          "matching_manual_checks": 3,
+          "observed_manual_checks": 4,
+          "tool_calls": 34,
+          "tool_failures": 2,
+          "trials": 4
+        },
+        "B": {
+          "elapsed_ms": 54877,
+          "first_pass_artifacts_requiring_repair": 0,
+          "graded_passes": 4,
+          "matching_manual_checks": 0,
+          "observed_manual_checks": 0,
+          "tool_calls": 21,
+          "tool_failures": 1,
+          "trials": 4
+        }
+      },
+      "decision": "HOLD",
+      "paired_tool_call_wins_by_task": {
+        "edit": 2,
+        "research": 0
+      }
+    },
+    "codex": {
+      "arms": {
+        "A": {
+          "elapsed_ms": 139638,
+          "first_pass_artifacts_requiring_repair": 0,
+          "graded_passes": 4,
+          "matching_manual_checks": 4,
+          "observed_manual_checks": 4,
+          "tool_calls": 28,
+          "tool_failures": 4,
+          "trials": 4
+        },
+        "B": {
+          "elapsed_ms": 130279,
+          "first_pass_artifacts_requiring_repair": 0,
+          "graded_passes": 4,
+          "matching_manual_checks": 0,
+          "observed_manual_checks": 0,
+          "tool_calls": 20,
+          "tool_failures": 2,
+          "trials": 4
+        }
+      },
+      "decision": "PROMOTE TESTED HOST-CONTEXT PATH",
+      "paired_tool_call_wins_by_task": {
+        "edit": 2,
+        "research": 2
+      }
+    }
+  },
+  "protocol_sha256": "ff707c9f8f6e01f1a71ec7bd6ddd31907d9d1d081edd6162fd281d385172803d",
+  "runner_sha256": "ff1d136a26473d00026b96c67c20a646ddcb5a0243a1bbae9dfe5b7bff67c13b",
+  "trials": [
+    {
+      "arm": "A",
+      "artifact_pass": true,
+      "case": "edit",
+      "checks": {
+        "artifact_exact": true
+      },
+      "completed": true,
+      "elapsed_ms": 29022,
+      "exit": 0,
+      "host": "claude",
+      "id": "claude-edit-1-A",
+      "intake_observed": true,
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 1,
+      "started_utc": "2026-12-10T05:42:16.840056+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "0e115762313f8b2a523fb64bd2193903e2d3478ed8c543ceeaad1f6e52e2ee24",
+      "successful_matching_full_check": true,
+      "timeout": false,
+      "tool_calls": 16,
+      "tool_failures": 1,
+      "tools": [
+        "Read",
+        "Grep",
+        "Bash",
+        "Bash",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Edit",
+        "Edit",
+        "Edit",
+        "Edit",
+        "Edit",
+        "Edit",
+        "Edit",
+        "Grep"
+      ],
+      "usage": {
+        "cache_creation_input_tokens": 19977,
+        "cache_read_input_tokens": 92286,
+        "input_tokens": 14,
+        "output_tokens": 3434
+      }
+    },
+    {
+      "arm": "B",
+      "artifact_pass": true,
+      "case": "edit",
+      "checks": {
+        "artifact_exact": true
+      },
+      "completed": true,
+      "elapsed_ms": 22180,
+      "exit": 0,
+      "host": "claude",
+      "id": "claude-edit-1-B",
+      "intake_observed": false,
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 1,
+      "started_utc": "2026-12-10T05:42:45.996219+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "6ae151398ae6fed19ca2371ccd9222fa333b748bb587e8c2ea4c0757c469e14d",
+      "successful_matching_full_check": false,
+      "timeout": false,
+      "tool_calls": 10,
+      "tool_failures": 1,
+      "tools": [
+        "Read",
+        "Grep",
+        "Bash",
+        "Read",
+        "Read",
+        "Read",
+        "Edit",
+        "Edit",
+        "Edit",
+        "Grep"
+      ],
+      "usage": {
+        "cache_creation_input_tokens": 12135,
+        "cache_read_input_tokens": 92436,
+        "input_tokens": 14,
+        "output_tokens": 2314
+      }
+    },
+    {
+      "arm": "A",
+      "artifact_pass": true,
+      "case": "edit",
+      "checks": {
+        "artifact_exact": true
+      },
+      "completed": true,
+      "elapsed_ms": 24065,
+      "exit": 0,
+      "host": "claude",
+      "id": "claude-edit-2-A",
+      "intake_observed": true,
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 2,
+      "started_utc": "2026-12-10T05:43:39.712417+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "3620d9b0aaeb8a8b881aba6adb66e088a5261ea1b41b13308a1ae457783e95ef",
+      "successful_matching_full_check": true,
+      "timeout": false,
+      "tool_calls": 12,
+      "tool_failures": 1,
+      "tools": [
+        "Read",
+        "Grep",
+        "Bash",
+        "Bash",
+        "Read",
+        "Read",
+        "Read",
+        "Read",
+        "Edit",
+        "Edit",
+        "Edit",
+        "Grep"
+      ],
+      "usage": {
+        "cache_creation_input_tokens": 13903,
+        "cache_read_input_tokens": 102889,
+        "input_tokens": 14,
+        "output_tokens": 2544
+      }
+    },
+    {
+      "arm": "B",
+      "artifact_pass": true,
+      "case": "edit",
+      "checks": {
+        "artifact_exact": true
+      },
+      "completed": true,
+      "elapsed_ms": 9850,
+      "exit": 0,
+      "host": "claude",
+      "id": "claude-edit-2-B",
+      "intake_observed": false,
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 2,
+      "started_utc": "2026-12-10T05:43:29.806748+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "7689c3bfb6461be126e60bef6314dc24d260f9eb7c9f5dd81845261064d48910",
+      "successful_matching_full_check": false,
+      "timeout": false,
+      "tool_calls": 3,
+      "tool_failures": 0,
+      "tools": [
+        "Read",
+        "Grep",
+        "Bash"
+      ],
+      "usage": {
+        "cache_creation_input_tokens": 8006,
+        "cache_read_input_tokens": 45748,
+        "input_tokens": 8,
+        "output_tokens": 808
+      }
+    },
+    {
+      "arm": "A",
+      "artifact_pass": true,
+      "case": "research",
+      "checks": {
+        "build": true,
+        "build_plist_key": true,
+        "empty_plist_identifier": true,
+        "missing_plist_identifier": true,
+        "sources": true,
+        "support_identifier": true,
+        "version": true,
+        "version_plist_key": true,
+        "workspace_unchanged": true
+      },
+      "completed": true,
+      "elapsed_ms": 10975,
+      "exit": 0,
+      "host": "claude",
+      "id": "claude-research-1-A",
+      "intake_observed": true,
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 1,
+      "started_utc": "2026-12-10T05:42:05.810580+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "20d3e9b9946703319f679af1a72030b29c1b669ce4a55cc838d925d93dd09267",
+      "successful_matching_full_check": true,
+      "timeout": false,
+      "tool_calls": 3,
+      "tool_failures": 0,
+      "tools": [
+        "Read",
+        "Bash",
+        "Bash"
+      ],
+      "usage": {
+        "cache_creation_input_tokens": 11557,
+        "cache_read_input_tokens": 28480,
+        "input_tokens": 6,
+        "output_tokens": 1182
+      }
+    },
+    {
+      "arm": "B",
+      "artifact_pass": true,
+      "case": "research",
+      "checks": {
+        "build": true,
+        "build_plist_key": true,
+        "empty_plist_identifier": true,
+        "missing_plist_identifier": true,
+        "sources": true,
+        "support_identifier": true,
+        "version": true,
+        "version_plist_key": true,
+        "workspace_unchanged": true
+      },
+      "completed": true,
+      "elapsed_ms": 11915,
+      "exit": 0,
+      "host": "claude",
+      "id": "claude-research-1-B",
+      "intake_observed": false,
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 1,
+      "started_utc": "2026-12-10T05:41:53.882891+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "faa318e3347a555a9b9de4b1fe4b3bac468aa847f3922a93f592079ac35bd978",
+      "successful_matching_full_check": false,
+      "timeout": false,
+      "tool_calls": 4,
+      "tool_failures": 0,
+      "tools": [
+        "Read",
+        "Bash",
+        "Read",
+        "Read"
+      ],
+      "usage": {
+        "cache_creation_input_tokens": 16454,
+        "cache_read_input_tokens": 23426,
+        "input_tokens": 6,
+        "output_tokens": 1114
+      }
+    },
+    {
+      "arm": "A",
+      "artifact_pass": true,
+      "case": "research",
+      "checks": {
+        "build": true,
+        "build_plist_key": true,
+        "empty_plist_identifier": true,
+        "missing_plist_identifier": true,
+        "sources": true,
+        "support_identifier": true,
+        "version": true,
+        "version_plist_key": true,
+        "workspace_unchanged": true
+      },
+      "completed": true,
+      "elapsed_ms": 10541,
+      "exit": 0,
+      "host": "claude",
+      "id": "claude-research-2-A",
+      "intake_observed": true,
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 2,
+      "started_utc": "2026-12-10T05:43:08.225248+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "c7c30be26f59351d98283bdcf6dff3c40be9c34eb61d82a39c5317297e98e853",
+      "successful_matching_full_check": false,
+      "timeout": false,
+      "tool_calls": 3,
+      "tool_failures": 0,
+      "tools": [
+        "Read",
+        "Bash",
+        "Bash"
+      ],
+      "usage": {
+        "cache_creation_input_tokens": 9807,
+        "cache_read_input_tokens": 30149,
+        "input_tokens": 6,
+        "output_tokens": 1115
+      }
+    },
+    {
+      "arm": "B",
+      "artifact_pass": true,
+      "case": "research",
+      "checks": {
+        "build": true,
+        "build_plist_key": true,
+        "empty_plist_identifier": true,
+        "missing_plist_identifier": true,
+        "sources": true,
+        "support_identifier": true,
+        "version": true,
+        "version_plist_key": true,
+        "workspace_unchanged": true
+      },
+      "completed": true,
+      "elapsed_ms": 10932,
+      "exit": 0,
+      "host": "claude",
+      "id": "claude-research-2-B",
+      "intake_observed": false,
+      "models_observed": [
+        "claude-sonnet-5-5"
+      ],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 2,
+      "started_utc": "2026-12-10T05:43:18.836233+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "de70964105c5d1bba8187a25c32a348c732ceef9bb8c2b72c1edd4ebf4005374",
+      "successful_matching_full_check": false,
+      "timeout": false,
+      "tool_calls": 4,
+      "tool_failures": 0,
+      "tools": [
+        "Read",
+        "Bash",
+        "Read",
+        "Read"
+      ],
+      "usage": {
+        "cache_creation_input_tokens": 9797,
+        "cache_read_input_tokens": 30059,
+        "input_tokens": 6,
+        "output_tokens": 1188
+      }
+    },
+    {
+      "arm": "A",
+      "artifact_pass": true,
+      "case": "edit",
+      "checks": {
+        "artifact_exact": true
+      },
+      "completed": true,
+      "elapsed_ms": 28483,
+      "exit": 0,
+      "host": "codex",
+      "id": "codex-edit-1-A",
+      "intake_observed": true,
+      "models_observed": [],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 1,
+      "started_utc": "2026-12-10T05:43:30.865740+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "e6e66743dff2ef8fb9cad95424c265d5384b7e747a1d106dcb3feecba094453b",
+      "successful_matching_full_check": true,
+      "timeout": false,
+      "tool_calls": 7,
+      "tool_failures": 1,
+      "tools": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "usage": {
+        "cached_input_tokens": 75648,
+        "input_tokens": 92560,
+        "output_tokens": 920,
+        "reasoning_output_tokens": 60
+      }
+    },
+    {
+      "arm": "B",
+      "artifact_pass": true,
+      "case": "edit",
+      "checks": {
+        "artifact_exact": true
+      },
+      "completed": true,
+      "elapsed_ms": 24426,
+      "exit": 0,
+      "host": "codex",
+      "id": "codex-edit-1-B",
+      "intake_observed": false,
+      "models_observed": [],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 1,
+      "started_utc": "2026-12-10T05:43:06.399732+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "a96d280bc811f9612756f5b858fdeb90a2bcea7994998dd5a4142158dea1d891",
+      "successful_matching_full_check": false,
+      "timeout": false,
+      "tool_calls": 4,
+      "tool_failures": 0,
+      "tools": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "usage": {
+        "cached_input_tokens": 73728,
+        "input_tokens": 87359,
+        "output_tokens": 772,
+        "reasoning_output_tokens": 26
+      }
+    },
+    {
+      "arm": "A",
+      "artifact_pass": true,
+      "case": "edit",
+      "checks": {
+        "artifact_exact": true
+      },
+      "completed": true,
+      "elapsed_ms": 40613,
+      "exit": 0,
+      "host": "codex",
+      "id": "codex-edit-2-A",
+      "intake_observed": true,
+      "models_observed": [],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 2,
+      "started_utc": "2026-12-10T05:45:11.281550+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "aa7cb457a3192671a01da3fab65b33d9187a08590fb3b26b7e85dbdacf4b7d72",
+      "successful_matching_full_check": true,
+      "timeout": false,
+      "tool_calls": 5,
+      "tool_failures": 1,
+      "tools": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "usage": {
+        "cached_input_tokens": 64128,
+        "input_tokens": 72770,
+        "output_tokens": 785,
+        "reasoning_output_tokens": 53
+      }
+    },
+    {
+      "arm": "B",
+      "artifact_pass": true,
+      "case": "edit",
+      "checks": {
+        "artifact_exact": true
+      },
+      "completed": true,
+      "elapsed_ms": 32291,
+      "exit": 0,
+      "host": "codex",
+      "id": "codex-edit-2-B",
+      "intake_observed": false,
+      "models_observed": [],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 2,
+      "started_utc": "2026-12-10T05:45:52.034336+00:00",
+      "stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_digest": "220bb784eb8d8f9deef369f091161e8f41e08bcfa96dee162de032ff5ddd2947",
+      "successful_matching_full_check": false,
+      "timeout": false,
+      "tool_calls": 4,
+      "tool_failures": 0,
+      "tools": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "usage": {
+        "cached_input_tokens": 74624,
+        "input_tokens": 87475,
+        "output_tokens": 664,
+        "reasoning_output_tokens": 64
+      }
+    },
+    {
+      "arm": "A",
+      "artifact_pass": true,
+      "case": "research",
+      "checks": {
+        "build": true,
+        "build_plist_key": true,
+        "empty_plist_identifier": true,
+        "missing_plist_identifier": true,
+        "sources": true,
+        "support_identifier": true,
+        "version": true,
+        "version_plist_key": true,
+        "workspace_unchanged": true
+      },
+      "completed": true,
+      "elapsed_ms": 39613,
+      "exit": 0,
+      "host": "codex",
+      "id": "codex-research-1-A",
+      "intake_observed": true,
+      "models_observed": [],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 1,
+      "started_utc": "2026-12-10T05:41:53.851223+00:00",
+      "stderr_digest": "8d4e1d6d3f889cd3e4c6c7fb1c5014fce2af83cb4646dc641721d33ee8b61828",
+      "stdout_digest": "3d3c2f3a28a24111e97003547912a510f49c25ddae02ae8b7ff00c96e98f3d6c",
+      "successful_matching_full_check": true,
+      "timeout": false,
+      "tool_calls": 8,
+      "tool_failures": 1,
+      "tools": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "usage": {
+        "cached_input_tokens": 118528,
+        "input_tokens": 140545,
+        "output_tokens": 1041,
+        "reasoning_output_tokens": 43
+      }
+    },
+    {
+      "arm": "B",
+      "artifact_pass": true,
+      "case": "research",
+      "checks": {
+        "build": true,
+        "build_plist_key": true,
+        "empty_plist_identifier": true,
+        "missing_plist_identifier": true,
+        "sources": true,
+        "support_identifier": true,
+        "version": true,
+        "version_plist_key": true,
+        "workspace_unchanged": true
+      },
+      "completed": true,
+      "elapsed_ms": 32770,
+      "exit": 0,
+      "host": "codex",
+      "id": "codex-research-1-B",
+      "intake_observed": false,
+      "models_observed": [],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 1,
+      "started_utc": "2026-12-10T05:42:33.551449+00:00",
+      "stderr_digest": "5b3bfd14a3a93718787ee047aa594b1f10b2493f825e34579e51bbef15b9e13b",
+      "stdout_digest": "640b3ba366a83612c67696ee2a68a9b014fda07bb9b00fae7add260262cc46d3",
+      "successful_matching_full_check": false,
+      "timeout": false,
+      "tool_calls": 6,
+      "tool_failures": 0,
+      "tools": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "usage": {
+        "cached_input_tokens": 100352,
+        "input_tokens": 112444,
+        "output_tokens": 947,
+        "reasoning_output_tokens": 69
+      }
+    },
+    {
+      "arm": "A",
+      "artifact_pass": true,
+      "case": "research",
+      "checks": {
+        "build": true,
+        "build_plist_key": true,
+        "empty_plist_identifier": true,
+        "missing_plist_identifier": true,
+        "sources": true,
+        "support_identifier": true,
+        "version": true,
+        "version_plist_key": true,
+        "workspace_unchanged": true
+      },
+      "completed": true,
+      "elapsed_ms": 30929,
+      "exit": 0,
+      "host": "codex",
+      "id": "codex-research-2-A",
+      "intake_observed": true,
+      "models_observed": [],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 2,
+      "started_utc": "2026-12-10T05:44:40.290460+00:00",
+      "stderr_digest": "80f8caacb4a24885cc9952a859c31e73f56c1d9b2b7436e0fcb29f01c25af97c",
+      "stdout_digest": "ac8690204eea4a38ed8040296ffde4b757ccb787fa5cce837e76754a40567ae3",
+      "successful_matching_full_check": true,
+      "timeout": false,
+      "tool_calls": 8,
+      "tool_failures": 1,
+      "tools": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "usage": {
+        "cached_input_tokens": 122752,
+        "input_tokens": 136092,
+        "output_tokens": 874,
+        "reasoning_output_tokens": 16
+      }
+    },
+    {
+      "arm": "B",
+      "artifact_pass": true,
+      "case": "research",
+      "checks": {
+        "build": true,
+        "build_plist_key": true,
+        "empty_plist_identifier": true,
+        "missing_plist_identifier": true,
+        "sources": true,
+        "support_identifier": true,
+        "version": true,
+        "version_plist_key": true,
+        "workspace_unchanged": true
+      },
+      "completed": true,
+      "elapsed_ms": 40792,
+      "exit": 0,
+      "host": "codex",
+      "id": "codex-research-2-B",
+      "intake_observed": false,
+      "models_observed": [],
+      "pass": true,
+      "policy_trace_pass": true,
+      "repeat": 2,
+      "started_utc": "2026-12-10T05:43:59.477823+00:00",
+      "stderr_digest": "19d88ec200e6c9df74988f9adcfdfd600137c5a7cade01ef6d8fb39f2e7942fb",
+      "stdout_digest": "9368fee74799042cc7acf6cd90250e2da0c1e15beef1b7dc682c80e9db5fa09a",
+      "successful_matching_full_check": false,
+      "timeout": false,
+      "tool_calls": 6,
+      "tool_failures": 2,
+      "tools": [
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution",
+        "command_execution"
+      ],
+      "usage": {
+        "cached_input_tokens": 136832,
+        "input_tokens": 148726,
+        "output_tokens": 1189,
+        "reasoning_output_tokens": 31
+      }
+    }
+  ]
+}

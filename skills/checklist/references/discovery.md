@@ -6,14 +6,12 @@ Contents: [Perspectives](#perspectives) · [Pass A: explicit](#pass-a-explicit-r
 [Pass D: pre-mortem](#pass-d-pre-mortem) · [Keep challenging](#keep-challenging) ·
 [Writing good items](#writing-good-items)
 
-Use this before substantial implementation, and again whenever the work reveals
-something the checklist missed. Inspect the actual system first: requirements
-derived without the real implementation describe generic risks, not this
-project's needs.
+Use these questions when the scope or failure cases are unclear. Ground
+requirements in the request and the actual system.
 
 ## Perspectives
 
-Look at the objective as each of these roles:
+Consider the perspectives relevant to the work:
 
 | Role | Question |
 | --- | --- |
@@ -94,9 +92,7 @@ Assume the work was delivered and failed within its first week. Ask:
 - Which integration might fail unexpectedly?
 - What would a skeptical reviewer notice immediately?
 
-For substantial tasks, identify at least three credible failure scenarios and
-record them under Pre-Mortem. Each material scenario must either become an item
-or be mapped to an existing item or a demonstrated protection. Do not turn
+Record credible failure scenarios under Pre-Mortem when they could change the work. Map each material risk to an acceptance item or an existing protection. Do not turn
 speculative or irrelevant possibilities into mandatory work.
 
 ## Keep challenging

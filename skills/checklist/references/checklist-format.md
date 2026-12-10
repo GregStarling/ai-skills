@@ -219,9 +219,9 @@ Change Log entry that names the ID and says what changed, for example
 
 - removing an item;
 - changing an item's stage, outcome, Accept or Verify text;
-- removing a close-out finding.
+- removing a close-out finding or changing its stated outcome.
 
-A removed ID stays retired. `--baseline` enforces all of this. The correction
+A removed ID stays retired. The validator compares the latest accepted requirement history and any supplied baseline. The correction
 check looks for words such as "corrected", "removed", "replaced" or "Accept
 changed" in the same clause as the ID (clauses are split at `;`, `,` and `.`),
 and ignores negations such as "not changed". To correct several items in one
@@ -289,12 +289,9 @@ node "<installed-skill-directory>/scripts/validate-checklist.mjs" ".checklists/<
 node "<installed-skill-directory>/scripts/validate-checklist.mjs" ".checklists/<task-id>.md" --baseline "<earlier-copy.md>"
 ```
 
-For a baseline, use the last committed version, for example
-`git show HEAD:.checklists/<task-id>.md > <temp-dir>/baseline.md`. Without
-commits, copy the checklist to `.checklists/<task-id>.baseline.md` as soon as its
-first items are written. Never edit or re-copy that file, and keep it until the
-task ends so the check can be repeated. If no early copy exists, say so; a later
-copy is not a baseline for the changes made before it.
+In `.checklists/`, each valid change to the item definitions, findings, or Change Log creates a revision in `<file>.history/`. Run the validator when accepting requirements, including newly added items. Keep this directory through handoffs. Repeating an unchanged check reuses the latest revision.
+
+Older checklists may supply their last committed copy with `--baseline <path>`. A sibling `<task-id>.baseline.md` created by `--init-baseline` is used automatically. Either option also starts tracking a checklist stored elsewhere. The original baseline stays immutable. Use `--read-only` for inspection without saving any history. Evidence of earlier unobserved changes must come from previous revisions or records.
 
 The validator prints one line with the computed status and real counts:
 

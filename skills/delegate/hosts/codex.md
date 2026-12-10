@@ -32,7 +32,9 @@ For ordinary research, use `summarize_sources` in that same shape with the actua
 These two assignments infer their work type. Include applicable origin and independent-review flags.
 For a settled implementation plan, continue to specify `approved_execution` and its origin.
 
-The mandatory ordinary `check` needs no host/model fields or saved state; see [SKILL.md](../SKILL.md). For optional evaluation commands such as `dispatch` or `complete`, pass `host:"codex"`.
+Use the host assignment sample for eligible routine work. The fallback `check` needs no host/model fields or saved state; see [SKILL.md](../SKILL.md). For optional evaluation commands such as `dispatch` or `complete`, pass `host:"codex"`.
+
+A Codex `UserPromptSubmit` command hook can run `node "<installed Delegate directory>/scripts/audit-context.mjs"`. It emits the audit decision for the session and turn IDs. The prompt text is unused. Review and trust a new hook with `/hooks` in the Codex CLI. Until a trusted host supplies the sample, follow the full intake. [Codex hook configuration](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks)
 
 Sources checked 2026-10-11: [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills),
 [native subagents and model/effort configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents).

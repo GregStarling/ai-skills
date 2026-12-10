@@ -18,8 +18,7 @@ npx skills add GregStarling/ai-skills --skill ship --agent codex claude-code --c
 ```
 
 Run from your project; add `--global` for personal installation. Or copy this
-complete folder into your agent's skill directory. Ship itself is instructions
-only. It uses your existing Git, hosting, CI, and deployment tools and access.
+complete folder into your agent's skill directory. Ship uses the existing Git, hosting, CI, and deployment tools. Node.js runs its bundled release scan and proof formatter.
 
 ## Use
 
@@ -35,8 +34,13 @@ For an application, Ship checks the deployed behavior. For a package, it checks
 the published version and an install or smoke test. For a repository of skills
 or documentation, it checks the published files and their use. The final proof
 includes the released revision, check results, publication evidence, and time.
-An absent CI or deployment service is reported as not configured or not
-applicable, never as a passing check.
+The bundled formatter can produce the proof directly from release observations:
+
+```sh
+node "<installed-skill-directory>/scripts/validate-proof.mjs" --evidence release.json
+```
+
+It compares the released revision, required CI runs and observed destination behavior. A failed assertion, wrong revision or missing required stage produces a blocked result. The proof carries the time the destination check ran. The formatter accepts historical observations of any age. [Release evidence format](references/release-evidence.md)
 
 ## Works with CTO and Delegate
 
