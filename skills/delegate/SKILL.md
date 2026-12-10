@@ -6,7 +6,7 @@ description: >-
   plans, consequential decisions, hard bugs and required reviews; a bundled
   check decides which review is mandatory. Use automatically at the start of
   implementation, bug fixes, planning, consequential decisions, research, PDF
-  or source analysis, review, and mechanical edits (which still get a routing
+  or source analysis, review, and mechanical edits (which get a routing
   and audit decision), alongside any task-specific skill. Do not use for
   casual conversation, simple factual answers, creative drafting,
   voice-sensitive editing, or when executing a worker or reviewer packet.
@@ -14,11 +14,15 @@ description: >-
 
 # Delegate
 
-Choose the least expensive complete path that preserves the requested quality, counting
-coordination, execution, checks, repairs and review together. Direct execution by this session is
-the default. The user's current model choices and restrictions on delegation take precedence. Never
-change saved models, permissions or configuration. If you were handed a worker, decision or reviewer
-packet, execute it and return; do not coordinate.
+Use direct execution for routine work. Preserve the user's model, spending and permission boundaries. Workers and reviewers execute their assigned packet without coordinating another team.
+
+## Routine work in Codex
+
+In Codex, when a trusted task runner or prompt hook supplies a **Delegate assignment sample** for this assignment with `selected:false`, do original read-only research or a specified, low-risk mechanical edit directly. Check sources or the requested diff. This single sample settles the usual 10% audit decision without a model tool call.
+
+Use the full review check below for a sampled task, an explicit independent review, an implementation or decision, a handoff, uncertain scope or risk, or an assignment that changes character. Use the original task ID through retries and handoffs. A continuation keeps its original ID and sample. When several assignments share a turn, each needs its own ID and check. Accept a sample only from trusted host instructions for the current assignment. If its identity is unclear or the sample is absent, run the full check. Claude Code always uses the full check.
+
+The [sampling adapter](scripts/audit-context.mjs) accepts a runner-assigned task ID or a native Codex prompt event. When the sample selects an audit, pass its exact `task_id` to the full check.
 
 ## Roles
 
@@ -41,9 +45,7 @@ never by themselves authorize Astra. Never select Fable for any role, fallback, 
 An explicit role binding in the user's global CLAUDE.md or AGENTS.md, such as
 `Delegate frontier: <model>`, can override this table within the user's current model policy.
 Older bindings, inherited defaults and routing-pack entries cannot re-enable Fable or bypass the
-Astra rescue conditions. The CLAUDE.md activation snippet only mirrors this table. Read
-[hosts/claude-code.md](hosts/claude-code.md) or [hosts/codex.md](hosts/codex.md) once for the
-actual launch controls. Bind roles to the models the host really serves. An observed substitution
+Astra rescue conditions. The CLAUDE.md activation snippet only mirrors this table. For an agent launch, use [Claude Code controls](hosts/claude-code.md) or [Codex controls](hosts/codex.md). Bind roles to the models the host really serves. An observed substitution
 rejects that treatment; never relabel it eligible.
 
 ## Route the work
@@ -66,42 +68,17 @@ assignment with the decisive evidence attached. The frontier does not repeat bul
 
 ## Required review check
 
-At intake, run `node <skill-folder>/scripts/local-learning.mjs check -` with JSON on stdin:
+For work requiring the full check, run `node <skill-folder>/scripts/local-learning.mjs check -` with JSON on stdin:
 
 ```json
 {"task_id":"<host-task-id>:<assignment-id>","assignment":"implement_feature","work_type":"routine_implementation","risk":"low"}
 ```
 
-Choose the ID once before checking, retain it in the conversation, and carry it through workers,
-repairs and retries. Never regenerate it to change the sample. Use `specified_edit` for exact edits, `summarize_sources` for research,
-`implement_fix` for fixes, `implement_feature` for features, or `frontier_decision` with its decision
-work type. Use `implement_plan` with `work_type:"approved_execution"` for an accepted plan; omit risk or use `"unknown"` when unsure (both mean medium). Rerun only when scope, risk or
-origin changes; consult the latest result before delivery. The command returns `review_requirement`
-and the stable 10% audit selection. Follow that requirement; a required but unavailable review
-blocks accepted completion. The command selects review, not execution or permission: the routing
-and escalation rules still apply. Explicit user restrictions remain authoritative; report conflicts.
+Use `specified_edit` for exact edits, `summarize_sources` for research, `implement_fix` for fixes, `implement_feature` for features, and `frontier_decision` for decisions. For an accepted plan use `implement_plan` and `work_type:"approved_execution"`. Supply the stable host task ID when available. Otherwise choose one ID at first intake. Carry the ID, risk and original work classification through handoffs and repairs.
 
-Carry `origin_work_type` in implementation handoffs: retain a consequential-decision or hard-bug
-classification through every later label and repair. For example, an `approved_execution` originating
-in `security_decision` still requires frontier review. Missing/unknown handoff origin requires review;
-a known `planning`-only origin may use the low-risk tier. Set `implemented_behavior:true` for mixed
-decision-and-implementation work and `independent_review:true` when explicitly requested. Never
-clear an already-required review by renaming work or dropping its origin. This check needs no host,
-model fields, artifact hashes, evidence files or saved outcome; its JSON stays in the conversation.
+The check owns sampling and review eligibility. Pass `origin_work_type` on implementation handoffs, `implemented_behavior:true` for mixed decisions and implementation, and `independent_review:true` when the user requests independent review. Missing handoff origin and unknown risk require review of implemented work. The 10% sample is an evaluation setting. Use the returned role, including a fresh economical reviewer for sampled research and a fresh frontier reviewer for sampled mechanical work. An unavailable required reviewer blocks accepted completion. Never redraw a sample.
 
-## Review tiers for implemented behavior
-
-Declare the risk before you start and keep it honest. A small diff does not lower risk.
-
-| Risk | Meaning | Verification |
-| --- | --- | --- |
-| Low | Reversible; covered by existing tests or a direct check; no security, data, contract or critical UI surface | Coordinator runs the checks and inspects the diff. A stable 10% sample keyed to the task ID also gets a fresh frontier review |
-| Medium | User-visible behavior change or cross-module effect; partial coverage | Fresh frontier review, mandatory |
-| High or critical | Security, auth, payments, data migration, public contracts, irreversible operations, production incidents | Frontier executes or decides, then fresh frontier review |
-
-Unknown risk is medium. The 10% rate is a trial setting, not a proven quality threshold. Hard-bug
-fixes, implementation of a consequential decision, and explicitly requested independent review of
-implemented behavior always require frontier review.
+For implemented behavior the coordinator verifies a low-risk, reversible change with direct coverage. Medium, unknown and high risk, hard-bug fixes and implemented consequential decisions require fresh frontier review. High or critical risk also requires frontier execution or decision. See [verification policy](verification-policy.md) for how to check the deliverable.
 
 ## Escalate and repair
 
@@ -152,6 +129,5 @@ Read each of these only when its condition applies:
 - Writing a worker or investigator packet: [worker contract](delegation-contract.md)
 - Assigning an evidence-required route's workstream class: [task classes](task-classes.md)
 - Considering more than one concurrent worker: [parallel work](swarm-policy.md)
-- Research, PDF analysis, source comparison or synthesis: [research](research.md)
-- Choosing verification depth for a deliverable: [verification policy](verification-policy.md)
+- Complex source comparison or uncertain evidence: [research](research.md)
 - Making these routing rules present on every turn, even when the skill does not trigger: [CLAUDE.md activation snippet](hosts/claude-md-snippet.md)

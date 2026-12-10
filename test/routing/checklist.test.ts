@@ -1,5 +1,5 @@
 import {afterEach, describe, expect, it} from 'vitest';
-import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -571,6 +571,64 @@ describe('portable Checklist validator: seventh review round', () => {
 });
 
 describe('portable Checklist validator: ratchet and usage', () => {
+ it('remembers requirements first accepted after the baseline, across ordinary and read-only checks', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'checklist-history-')); temporary.push(cwd);
+  const check = (...args: string[]) => spawnSync(process.execPath, [validator, 'task.md', ...args], {cwd, encoding: 'utf8'});
+  const save = (text: string) => writeFileSync(join(cwd, 'task.md'), text);
+  save(complete);
+  expect(check('--init-baseline').status).toBe(0);
+  const added = logged(complete, '- User requested that imported rows survive the update.');
+  const item = '- [ ] C-003 [build] Preserve imported rows.\n  - Source: User correction.\n  - Accept: Old rows stay visible.\n  - Verify: Open the old file.\n  - Evidence: Pending.\n';
+  save(added.replace('## Decisions', item + '\n## Decisions'));
+  expect(check('--baseline', 'task.baseline.md').status).toBe(2);
+  save(added);
+  for (const args of [[], ['--baseline', 'task.baseline.md'], ['--read-only', '--status-line']]) {
+   const result = check(...args);
+   expect(result.status, result.stdout).toBe(1);
+   expect(result.stderr).toContain('C-003 was removed');
+  }
+  save(added + '\n');
+  expect(check().status).toBe(1);
+  save(added.replace('User requested that imported rows survive the update.', 'User requested that imported rows survive the update.\n- Removed C-003 as a duplicate of C-001 with user approval.'));
+  expect(check().status).toBe(0);
+  expect(check().status).toBe(0);
+  expect(readFileSync(join(cwd, 'task.baseline.md'), 'utf8')).toBe(complete);
+ });
+ it('recognizes an explicit historical addition on a cold read with the original baseline', () => {
+  const absent = logged(complete, '- 2026-10-09T11:00Z Added C-003 to preserve imported rows.');
+  const args = ['--baseline', 'baseline.md', '--read-only'];
+  expect(run(absent, args, complete).stderr).toContain('C-003 was removed');
+  const fieldChange = absent.replace('to preserve imported rows.', 'to preserve imported rows.\n- Corrected C-003 Verify to exercise the actual import.');
+  expect(run(fieldChange, args, complete).status).toBe(1);
+  const corrected = absent.replace('to preserve imported rows.', 'to preserve imported rows.\n- Removed C-003 as a duplicate of C-001.');
+  expect(run(corrected, args, complete).status).toBe(0);
+ });
+ it('preserves findings and original definitions and records only accepted changes', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'checklist-findings-')); temporary.push(cwd);
+  const folder = join(cwd, '.checklists'); mkdirSync(folder);
+  const file = join(folder, 'task.md');
+  const check = (...args: string[]) => spawnSync(process.execPath, [validator, file, ...args], {cwd, encoding:'utf8'});
+  writeFileSync(file, complete);
+  expect(check('--read-only').status).toBe(0);
+  expect(readdirSync(folder)).toEqual(['task.md']);
+  expect(check().status).toBe(0);
+  const finding = '- [ ] F-007 Import loses a stored row.';
+  const found = closeOut(PASSED + '\n\n' + finding);
+  writeFileSync(file, found);
+  expect(check().status).toBe(2);
+  writeFileSync(file, found.replace('Import loses a stored row.', 'The button color changed.'));
+  expect(check().stderr).toContain('F-007: outcome changed');
+  writeFileSync(file, complete);
+  expect(check('--read-only').stderr).toContain('F-007 was removed');
+  expect(readdirSync(file + '.history').sort()).toEqual(['1.json','2.json']);
+  const removed = logged(complete, '- Removed F-007 as an independently confirmed duplicate.');
+  writeFileSync(file, removed);
+  expect(check().status).toBe(0);
+  writeFileSync(file, logged(found, '- Removed F-007 as an independently confirmed duplicate.'));
+  expect(check().stderr).toContain('F-007 was removed earlier');
+  writeFileSync(join(file + '.history', '3.json'), 'null');
+  expect(check().stderr).toContain('invalid checklist history revision');
+ });
  it('accepts an unchanged baseline and a correction recorded in a new Change Log entry', () => {
   expect(run(complete, ['--baseline', 'baseline.md'], complete).status).toBe(0);
   const corrected = logged(complete.replace('Accept: Published condition holds.', 'Accept: Published condition holds on the release page.'), '- 2026-10-09T12:00Z Corrected C-002 Accept from "Published condition holds." (ambiguous) per user.');

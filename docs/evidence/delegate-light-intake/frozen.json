@@ -1,0 +1,53 @@
+{
+  "baseline": {
+    "README.md": "a9713a73736ac178557dce4892982b9c8c0fd90519e9dea6cee3bbe43dea212e",
+    "SKILL.md": "3cf3ad0dc906dead7d63ca28e511b2e0a807d05e039d61a08bdb1c594ee85672",
+    "context-discipline.md": "4f6d1b7bdfdfd0fd426ee05746a7f735f4fb3208b83dc2b079d86adafe3186b5",
+    "delegation-contract.md": "6ee4308774b7b77432d8b015b13bab3a539c2505a6ea5933fa6f6c97da337377",
+    "hosts/claude-code.md": "e9173d362f69883a01b2593e1a44ff1b258f1aadc04a5145702e5f06a0e780de",
+    "hosts/claude-md-snippet.md": "776b171879e3684a46d1d58880dfb73bf28b3890d93468ee0c4431975a195815",
+    "hosts/codex.md": "8271dc6a2614cfd2427ad5445b3ec60db049ad0587e800e46bff53db3798bab8",
+    "local-learning.md": "63eb53ae8832a87b8361d5cf98c15f8ba0d3a92f84e6bfa0ad3376095a567967",
+    "pack-format.md": "6d6a7994ada10c99751ece8f22585aac5f4ca0af31d5bff6b746ab47a7b9dd5e",
+    "research.md": "7ba09e0fcb4bcab174bf0276a603c40385f1c998118146fa6b89775fe2819218",
+    "routing-pack.json": "27882e19e8f870007af0afd76a7b9d672ba55624f2f64b1e3a759be76fe69d49",
+    "scripts/local-learning.d.mts": "82c613f282c76aa56c4cac508033293fd7e7d37de7ce929f8b5b5dc0250a51ae",
+    "scripts/local-learning.mjs": "7370d9aa41024678d4cf21d31322cc8860c262b1b00bd9d6b586d57510f41b03",
+    "swarm-policy.md": "2fcc71e98b89dcfbd1555029568ab305d625ee6ea5f42f12329490edf02002b5",
+    "task-classes.md": "1ede07755bf30c86231015cb8cdc308f7b62ddcacbc27b26d0f098e02d67c3e6",
+    "verification-policy.md": "2f7e7b0a071782b3467f30a1b5fa16c8b2eb33fe7f7e2ebd5b0aaace80ec1711"
+  },
+  "candidate": {
+    "README.md": "a9713a73736ac178557dce4892982b9c8c0fd90519e9dea6cee3bbe43dea212e",
+    "SKILL.md": "04d8fcf13b32b2638e80174ec397e68818f0649a39ea45b0b03c50bea258453b",
+    "context-discipline.md": "4f6d1b7bdfdfd0fd426ee05746a7f735f4fb3208b83dc2b079d86adafe3186b5",
+    "delegation-contract.md": "6ee4308774b7b77432d8b015b13bab3a539c2505a6ea5933fa6f6c97da337377",
+    "hosts/claude-code.md": "786f2f693386c9ebdf8e96f582dd586c775351f2c3983479dcd5d7d8bcf18012",
+    "hosts/claude-md-snippet.md": "1cd0fbd6937ad8621af94f7095e5d55425bd37c1cc18ef822bea76c06bf55cbc",
+    "hosts/codex.md": "921b35de2bfb849358f868d00afcb2c4deeed6aa134487a4356ecf44f594fc68",
+    "local-learning.md": "63eb53ae8832a87b8361d5cf98c15f8ba0d3a92f84e6bfa0ad3376095a567967",
+    "pack-format.md": "6d6a7994ada10c99751ece8f22585aac5f4ca0af31d5bff6b746ab47a7b9dd5e",
+    "research.md": "7ba09e0fcb4bcab174bf0276a603c40385f1c998118146fa6b89775fe2819218",
+    "routing-pack.json": "27882e19e8f870007af0afd76a7b9d672ba55624f2f64b1e3a759be76fe69d49",
+    "scripts/audit-context.mjs": "d4092c87ed330eb12b6774b39db888576ad3c315b9d6778f832e37a3fd61bc79",
+    "scripts/local-learning.d.mts": "82c613f282c76aa56c4cac508033293fd7e7d37de7ce929f8b5b5dc0250a51ae",
+    "scripts/local-learning.mjs": "7370d9aa41024678d4cf21d31322cc8860c262b1b00bd9d6b586d57510f41b03",
+    "swarm-policy.md": "2fcc71e98b89dcfbd1555029568ab305d625ee6ea5f42f12329490edf02002b5",
+    "task-classes.md": "1ede07755bf30c86231015cb8cdc308f7b62ddcacbc27b26d0f098e02d67c3e6",
+    "verification-policy.md": "b1e54dd84f167c1ba0b0308964c77e82efcfd26d8e42d5b077e9dd8d29630273"
+  },
+  "data": {
+    "edit": {
+      "README.md": "e2acfe0b5bb78bf860df81c357c4bb17ce96e4d757b0c193da0eec6269d5f475",
+      "docs/install.md": "84729262ae8089475a93476de8dda9049baacfd1a15a9e7db5c63755661bffbc",
+      "skills/verify/README.md": "786b283b36faf3a9e553fb198fa3b48b9c302255191cab2c0b8e0b39866c9700"
+    },
+    "research": {
+      "holleragain/version.py": "ea624413f0997ffaead8e6bc8a9c2361df6d3c472595292cf46f8969ed7669b3",
+      "macos/Info.plist": "e117581f2b3af50b44a3ebc5acae76c27b3ce892c5e0ba5e08418afcbe61edef"
+    }
+  },
+  "date": "2026-12-10T05:41:53.729339+00:00",
+  "protocol": "ff707c9f8f6e01f1a71ec7bd6ddd31907d9d1d081edd6162fd281d385172803d",
+  "runner": "ff1d136a26473d00026b96c67c20a646ddcb5a0243a1bbae9dfe5b7bff67c13b"
+}

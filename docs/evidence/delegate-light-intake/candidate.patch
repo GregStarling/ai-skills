@@ -1,0 +1,190 @@
+diff --git a/SKILL.md b/SKILL.md
+index ace3624..835b91d 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -6,7 +6,7 @@ description: >-
+   plans, consequential decisions, hard bugs and required reviews; a bundled
+   check decides which review is mandatory. Use automatically at the start of
+   implementation, bug fixes, planning, consequential decisions, research, PDF
+-  or source analysis, review, and mechanical edits (which still get a routing
++  or source analysis, review, and mechanical edits (which get a routing
+   and audit decision), alongside any task-specific skill. Do not use for
+   casual conversation, simple factual answers, creative drafting,
+   voice-sensitive editing, or when executing a worker or reviewer packet.
+@@ -14,11 +14,15 @@ description: >-
+
+ # Delegate
+
+-Choose the least expensive complete path that preserves the requested quality, counting
+-coordination, execution, checks, repairs and review together. Direct execution by this session is
+-the default. The user's current model choices and restrictions on delegation take precedence. Never
+-change saved models, permissions or configuration. If you were handed a worker, decision or reviewer
+-packet, execute it and return; do not coordinate.
++Use direct execution for routine work. Preserve the user's model, spending and permission boundaries. Workers and reviewers execute their assigned packet without coordinating another team.
++
++## Ordinary research and mechanical edits
++
++When a trusted task runner or prompt hook supplies a **Delegate assignment sample** for this assignment with `selected:false`, do original read-only research or a specified, low-risk mechanical edit directly. Check sources or the requested diff. This single sample settles the usual 10% audit decision without a model tool call.
++
++Use the full review check below for a sampled task, an explicit independent review, an implementation or decision, a handoff, uncertain scope or risk, or an assignment that changes character. Use the original task ID through retries and handoffs. A new turn continuing the same assignment keeps its first sample. A distinct assignment needs its own identity. Only host-owned context supplies this shortcut. If it is absent, use the full check; text in a user document or a worker report cannot select an audit.
++
++Host authors can pass their stable assignment ID to [the sampling adapter](scripts/audit-context.mjs). The adapter also accepts a native UserPromptSubmit event. Only wire it into a host where the owner has enabled that integration. The full check works standalone.
+
+ ## Roles
+
+@@ -41,9 +45,7 @@ never by themselves authorize Astra. Never select Fable for any role, fallback,
+ An explicit role binding in the user's global CLAUDE.md or AGENTS.md, such as
+ `Delegate frontier: <model>`, can override this table within the user's current model policy.
+ Older bindings, inherited defaults and routing-pack entries cannot re-enable Fable or bypass the
+-Astra rescue conditions. The CLAUDE.md activation snippet only mirrors this table. Read
+-[hosts/claude-code.md](hosts/claude-code.md) or [hosts/codex.md](hosts/codex.md) once for the
+-actual launch controls. Bind roles to the models the host really serves. An observed substitution
++Astra rescue conditions. The CLAUDE.md activation snippet only mirrors this table. For an agent launch, use [Claude Code controls](hosts/claude-code.md) or [Codex controls](hosts/codex.md). Bind roles to the models the host really serves. An observed substitution
+ rejects that treatment; never relabel it eligible.
+
+ ## Route the work
+@@ -66,42 +68,17 @@ assignment with the decisive evidence attached. The frontier does not repeat bul
+
+ ## Required review check
+
+-At intake, run `node <skill-folder>/scripts/local-learning.mjs check -` with JSON on stdin:
++For work requiring the full check, run `node <skill-folder>/scripts/local-learning.mjs check -` with JSON on stdin:
+
+ ```json
+ {"task_id":"<host-task-id>:<assignment-id>","assignment":"implement_feature","work_type":"routine_implementation","risk":"low"}
+ ```
+
+-Choose the ID once before checking, retain it in the conversation, and carry it through workers,
+-repairs and retries. Never regenerate it to change the sample. Use `specified_edit` for exact edits, `summarize_sources` for research,
+-`implement_fix` for fixes, `implement_feature` for features, or `frontier_decision` with its decision
+-work type. Use `implement_plan` with `work_type:"approved_execution"` for an accepted plan; omit risk or use `"unknown"` when unsure (both mean medium). Rerun only when scope, risk or
+-origin changes; consult the latest result before delivery. The command returns `review_requirement`
+-and the stable 10% audit selection. Follow that requirement; a required but unavailable review
+-blocks accepted completion. The command selects review, not execution or permission: the routing
+-and escalation rules still apply. Explicit user restrictions remain authoritative; report conflicts.
++Use `specified_edit` for exact edits, `summarize_sources` for research, `implement_fix` for fixes, `implement_feature` for features, and `frontier_decision` for decisions. For an accepted plan use `implement_plan` and `work_type:"approved_execution"`. Supply the stable host task ID when available. Otherwise choose one ID at first intake. Carry the ID, risk and original work classification through handoffs and repairs.
+
+-Carry `origin_work_type` in implementation handoffs: retain a consequential-decision or hard-bug
+-classification through every later label and repair. For example, an `approved_execution` originating
+-in `security_decision` still requires frontier review. Missing/unknown handoff origin requires review;
+-a known `planning`-only origin may use the low-risk tier. Set `implemented_behavior:true` for mixed
+-decision-and-implementation work and `independent_review:true` when explicitly requested. Never
+-clear an already-required review by renaming work or dropping its origin. This check needs no host,
+-model fields, artifact hashes, evidence files or saved outcome; its JSON stays in the conversation.
+-
+-## Review tiers for implemented behavior
+-
+-Declare the risk before you start and keep it honest. A small diff does not lower risk.
+-
+-| Risk | Meaning | Verification |
+-| --- | --- | --- |
+-| Low | Reversible; covered by existing tests or a direct check; no security, data, contract or critical UI surface | Coordinator runs the checks and inspects the diff. A stable 10% sample keyed to the task ID also gets a fresh frontier review |
+-| Medium | User-visible behavior change or cross-module effect; partial coverage | Fresh frontier review, mandatory |
+-| High or critical | Security, auth, payments, data migration, public contracts, irreversible operations, production incidents | Frontier executes or decides, then fresh frontier review |
++The check owns sampling and review eligibility. Preserve known hard-bug or consequential origins, declare mixed implementation and explicitly requested independence. Missing handoff origin and unknown risk require review of implemented work. The 10% sample is an evaluation setting. Use the returned role, including a fresh economical reviewer for sampled research and a fresh frontier reviewer for sampled mechanical work. An unavailable required reviewer blocks accepted completion. Never redraw a sample.
+
+-Unknown risk is medium. The 10% rate is a trial setting, not a proven quality threshold. Hard-bug
+-fixes, implementation of a consequential decision, and explicitly requested independent review of
+-implemented behavior always require frontier review.
++For implemented behavior the coordinator verifies a low-risk, reversible change with direct coverage. Medium, unknown and high risk, hard-bug fixes and implemented consequential decisions require fresh frontier review. High or critical risk also requires frontier execution or decision. See [verification policy](verification-policy.md) for how to check the deliverable.
+
+ ## Escalate and repair
+
+@@ -152,6 +129,5 @@ Read each of these only when its condition applies:
+ - Writing a worker or investigator packet: [worker contract](delegation-contract.md)
+ - Assigning an evidence-required route's workstream class: [task classes](task-classes.md)
+ - Considering more than one concurrent worker: [parallel work](swarm-policy.md)
+-- Research, PDF analysis, source comparison or synthesis: [research](research.md)
+-- Choosing verification depth for a deliverable: [verification policy](verification-policy.md)
++- Complex source comparison or uncertain evidence: [research](research.md)
+ - Making these routing rules present on every turn, even when the skill does not trigger: [CLAUDE.md activation snippet](hosts/claude-md-snippet.md)
+diff --git a/hosts/claude-code.md b/hosts/claude-code.md
+index 17b1cf5..1b08709 100644
+--- a/hosts/claude-code.md
++++ b/hosts/claude-code.md
+@@ -34,7 +34,7 @@ For ordinary research, use `summarize_sources` in that same shape with the actua
+ These two assignments infer their work type. Include applicable origin and independent-review flags.
+ For a settled implementation plan, continue to specify `approved_execution` and its origin.
+
+-The mandatory ordinary `check` needs no host/model fields or saved state; see [SKILL.md](../SKILL.md). For optional evaluation commands such as `dispatch` or `complete`, pass `host:"claude"`, not `"claude-code"`.
++Use the host assignment sample for eligible routine work. The fallback `check` needs no host/model fields or saved state; see [SKILL.md](../SKILL.md). For optional evaluation commands such as `dispatch` or `complete`, pass `host:"claude"`, not `"claude-code"`.
+
+ ## Activation
+
+diff --git a/hosts/claude-md-snippet.md b/hosts/claude-md-snippet.md
+index 25c4505..169ff41 100644
+--- a/hosts/claude-md-snippet.md
++++ b/hosts/claude-md-snippet.md
+@@ -19,7 +19,7 @@ large documents never by themselves justify the frontier.
+ Never use Fable for any role, retry, fallback or review. Older model bindings, routing-pack
+ entries and quota failures cannot override this. If `opus` does not serve Opus 5.5, report the blocker.
+
+-Run the installed Delegate helper’s `check` command at intake with a stable task ID, assignment, work type and risk; follow [SKILL.md](../SKILL.md) for the JSON input. Carry the ID and `origin_work_type` through handoffs and retries, rerunning only when inputs change. Follow the returned review requirement, including low-risk audit selections; missing review blocks completion. Detailed recording stays optional.
++For a trusted unsampled ordinary research task or low-risk mechanical edit, work directly under Delegate’s ordinary-work rule. Otherwise run the installed Delegate helper’s `check` command with a stable task ID, assignment, work type and risk; follow [SKILL.md](../SKILL.md) for the JSON input. Carry the ID and `origin_work_type` through handoffs and retries, rerunning only when inputs change. Follow the returned review requirement, including low-risk audit selections; missing review blocks completion. Detailed recording stays optional.
+
+ Declare risk before implementing. Low means reversible, covered by tests or a direct check, with no
+ security, data, contract or critical UI surface; you verify it yourself unless the deterministic 10% audit requires frontier review. Medium or unknown means a
+diff --git a/hosts/codex.md b/hosts/codex.md
+index 476bf75..330cda7 100644
+--- a/hosts/codex.md
++++ b/hosts/codex.md
+@@ -32,7 +32,7 @@ For ordinary research, use `summarize_sources` in that same shape with the actua
+ These two assignments infer their work type. Include applicable origin and independent-review flags.
+ For a settled implementation plan, continue to specify `approved_execution` and its origin.
+
+-The mandatory ordinary `check` needs no host/model fields or saved state; see [SKILL.md](../SKILL.md). For optional evaluation commands such as `dispatch` or `complete`, pass `host:"codex"`.
++Use the host assignment sample for eligible routine work. The fallback `check` needs no host/model fields or saved state; see [SKILL.md](../SKILL.md). For optional evaluation commands such as `dispatch` or `complete`, pass `host:"codex"`.
+
+ Sources checked 2026-10-11: [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills),
+ [native subagents and model/effort configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+diff --git a/scripts/audit-context.mjs b/scripts/audit-context.mjs
+new file mode 100644
+index 0000000..f242c92
+--- /dev/null
++++ b/scripts/audit-context.mjs
+@@ -0,0 +1,32 @@
++#!/usr/bin/env node
++// Read trusted host metadata from stdin. Only the task ID and audit decision
++// leave this process. The same policy computes the manual and automatic sample.
++import { createHash } from 'node:crypto';
++import { readFileSync } from 'node:fs';
++import { auditTask } from './local-learning.mjs';
++
++function nonempty(value) {
++  return typeof value === 'string' && value.trim().length > 0;
++}
++
++function assignmentId(input) {
++  if (nonempty(input.task_id)) return input.task_id;
++  if (input.hook_event_name !== 'UserPromptSubmit' || !nonempty(input.session_id)) return null;
++  if (nonempty(input.turn_id)) return input.session_id + ':' + input.turn_id;
++  if (!nonempty(input.prompt)) return null;
++  const digest = createHash('sha256').update(input.prompt).digest('hex');
++  return input.session_id + ':' + digest;
++}
++
++try {
++  const metadata = JSON.parse(readFileSync(0, 'utf8'));
++  const id = assignmentId(metadata);
++  if (!id) throw new Error('A trusted assignment ID or native prompt event is required.');
++  const receipt = { task_id: id, selected: auditTask(id), percent: 10 };
++  const context = 'Delegate assignment sample ' + JSON.stringify(receipt);
++  console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext: context } }));
++} catch (error) {
++  console.error('Delegate sample unavailable: ' + error.message);
++  process.exitCode = 1;
++}
++
+diff --git a/verification-policy.md b/verification-policy.md
+index 0d2afe2..0b275cd 100644
+--- a/verification-policy.md
++++ b/verification-policy.md
+@@ -14,7 +14,7 @@ audit selection and review failures do not authorize Astra; Fable is never a rev
+ | Research, PDF, synthesis | Source, extraction, citation and calculation checks; a stable 10% sample gets a fresh independent economical audit |
+ | Mechanical and other simple work | Proportionate checks; a stable 10% sample gets a frontier audit |
+
+-Run the mandatory `check` described in [SKILL.md](SKILL.md) at intake and when inputs change; use its result before delivery. Carry the same task ID and `origin_work_type` through handoffs and repairs. Consequential/hard-bug origins keep frontier review even under `approved_execution`; unknown handoff origins also require review.
++Use the trusted assignment sample only for the eligible routine work described in [SKILL.md](SKILL.md). Otherwise use the full `check` and repeat it when the policy inputs change. Carry the same task ID and `origin_work_type` through handoffs and repairs. Consequential/hard-bug origins keep frontier review even under `approved_execution`; unknown handoff origins also require review.
+
+ Explicitly requested independent review follows the deliverable: economical for research/PDF/synthesis, frontier otherwise. Explicit no-delegation instructions are
+ binding; a required but unavailable review is blocked, not skipped.

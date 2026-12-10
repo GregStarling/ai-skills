@@ -66,9 +66,13 @@ from a date. It also rejects exceptions without authority and inconsistent
 dependencies. It keeps the record open until a blind review is
 recorded as passed with no open findings.
 
-With `--baseline`, it rejects silently removed or weakened items and findings,
-reused IDs, and edits to earlier Change Log entries. It prints the status and
-real counts.
+Validate the checklist when accepting or changing a requirement. Under
+`.checklists/` the validator keeps numbered revisions in `<file>.history/`.
+Keep that directory with the checklist. Later checks reject unexplained
+removals and changes, including requirements accepted after the first version.
+An existing `--baseline` or a sibling created by `--init-baseline` can seed
+history for older records and files outside `.checklists/`.
+Use `--read-only` for an inspection that leaves the record and history untouched.
 
 The validator checks the record, not the work. Behavioral checks and the blind
 close-out decide whether the work is complete.
@@ -77,8 +81,8 @@ close-out decide whether the work is complete.
 
 Checklist needs no other skill. When they are installed:
 
-- **CTO** keeps the plan and ledger, and the checklist becomes the ledger's
-  single item record.
+- **CTO** can use the checklist as its single item record and reuse a qualifying
+  independent close-out.
 - **Delegate** routes the work and sets the required review.
 - **Debug** supplies the regression evidence for defect items.
 - **Ship** supplies the release proof for `[release]` items.

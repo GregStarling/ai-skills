@@ -1,12 +1,11 @@
 # Adversarial acceptance
 
-Try to prove it is not shipped. Read the original plan independently of the
-ledger. Map every requirement to actual behavior and current evidence. Inspect
+Use this guide when a complex build needs final acceptance. When a current blind or independent review already covers the same requirements, artifact and reviewer obligations, use its findings and verdict. Read the original request independently of the work record. Map every requirement to actual behavior and current evidence. Inspect
 the full resulting diff, including new files and configuration.
 
 Check applicable surfaces; record non-applicability instead of inventing work:
 
-- Requirements absent from the ledger; superficial acceptance; stubs, unfinished
+- Requirements absent from the work record; superficial acceptance; stubs, unfinished
   TODOs, stale mocks, development hardcoding, debug code, experimental dead code.
 - Critical paths never exercised end to end; green tests masking wrong behavior;
   integration failures between separately verified components.
@@ -34,5 +33,5 @@ when available. Inspect actual artifacts rather than trusting summaries.
 
 For material findings, reopen/create an item, fix, verify, and repeat the affected
 reviews. Confirm no technical blockers, incomplete criteria, required reviews,
-or requested release steps remain. Reconcile the ledger with reality before
+or requested release steps remain. Reconcile the active record with the delivered result before
 SHIPPED.

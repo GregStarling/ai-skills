@@ -124,6 +124,16 @@ describe('skill-audit inventory and trigger tests', () => {
  }
  // HOME points inside the fixture, so the real installed skills never become neighbours.
  const inventory = (cwd: string, ...roots: string[]) => spawnSync(process.execPath, [script('skill-audit', 'inventory.mjs'), ...roots.map((r) => join(cwd, r))], {cwd, encoding: 'utf8', env: {...process.env, HOME: join(cwd, 'home')}});
+ it.each([['inventory.mjs', 'INVENTORY'], ['lint-skills.mjs', 'PASS']])('runs %s through a linked install', (name, expected) => {
+  const root = collection();
+  const installed = join(root, 'linked-skill');
+  symlinkSync(resolve('skills/skill-audit'), installed, 'dir');
+  const result = spawnSync(process.execPath, [join(installed, 'scripts', name), 'repo/skills/notes'], {
+   cwd: root, encoding: 'utf8', env: {...process.env, HOME: join(root, 'home')},
+  });
+  expect(result.status, result.stderr).toBe(0);
+  expect(result.stdout).toContain(expected);
+ });
  it('marks generated, synced and installed copies report-only and finds shared triggers', () => {
   const root = collection();
   const result = inventory(root, 'installed', 'repo/skills', 'home/.claude/skills');

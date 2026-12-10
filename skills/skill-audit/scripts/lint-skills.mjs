@@ -2,9 +2,8 @@
 // Structural lint for skill folders: size, reference hygiene, name and description rules.
 // Usage: node lint-skills.mjs [path ...]   Each path is a skill folder or a folder of skills (searched three levels
 // deep, default ./skills). Exit 1 when any FAIL is found. Dependency-free so it runs from an installed copy.
-import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs';
+import {readFileSync,readdirSync,existsSync,realpathSync,statSync} from 'node:fs';
 import {resolve,join,relative,basename} from 'node:path';
-import {pathToFileURL} from 'node:url';
 
 // Files that are human overviews or bundled assets, not guidance Claude loads on demand.
 const notReference=new Set(['SKILL.md','README.md','LICENSE.md','CHANGELOG.md']);
@@ -128,7 +127,7 @@ export function lintSkills(root){
  return findSkills(root).map(folder=>({skill:relative(root,folder)||basename(folder),findings:lintSkill(folder)}));
 }
 
-if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(new URL(import.meta.url))) {
  const roots=process.argv.slice(2).length?process.argv.slice(2):['skills'];
  const results=roots.flatMap(root=>{
   const path=resolve(root);

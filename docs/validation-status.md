@@ -18,6 +18,8 @@ The single current-state index. It is updated with every pack recompile and ever
 
 ## Current consumer folder
 
+Codex accepts a host-provided assignment sample for ordinary source research and specified low-risk edits. All other covered work follows the full review check, including every Claude Code assignment. In the paired real-task trial, both workflows passed all 16 artifact checks and Codex used fewer model tool calls on both tasks. The installed integration additionally requires both native Codex IDs and restricts the shortcut to Codex. The routing pack and review helper retain their prior bytes. The November frontier review verifies its [archived policy](../data/routing/archive/2026-11-23/delegate-policy.md). Refreshing the pack requires evidence for the current policy. [Trial decisions and scope](evidence/delegate-light-intake/RESULTS.md)
+
 The December 9 README update documents CTO and Delegate working together independently of an external simplicity skill.
 
 The December 8 guidance update gives routine callers a shorter input and adds question-specific source and candidate-selection guidance. The helper and the November routing pack retain their original bytes.
@@ -49,16 +51,18 @@ Model roles (2026-09-22): Claude Code keeps `sonnet` coordinating and now escala
 
 Collection packaging (2026-09-19) adds a consumer README only; Delegate instructions, helper, host guidance and routing pack are byte-for-byte unchanged. Previous 15-file source: folder `sha256:e1bac3d1f0dd79bdf5918cd8b547a2d013e9748ac49e9822f3a7ddcb85003d5e`, guidance `sha256:56c521954b5aa1767c2806b4d12ae1e7011e22071b4b1ec742316906a9842460`. See [collection validation](skills-collection.md).
 
-The current canonical source uses a mandatory stateless `check` at intake and whenever inputs change. A stable task ID selects the 10% trial audit, while `origin_work_type` preserves consequential-decision and hard-bug review through handoffs. Unknown handoff origins require frontier review; known low-risk planning-only implementation can use the sampled tier. Medium/unknown risk implementation still requires fresh frontier review. Detailed dispatch/completion recording stays optional. See [the local plan and validation](middle-ground.md). Personal installation, saved defaults, the routing pack and historical evidence are unchanged.
+The previous consumer used a mandatory stateless `check` at intake and whenever inputs changed. A stable task ID selects the 10% trial audit, while `origin_work_type` preserves consequential-decision and hard-bug review through handoffs. Unknown handoff origins require frontier review; known low-risk planning-only implementation can use the sampled tier. Medium/unknown risk implementation still requires fresh frontier review. Detailed dispatch/completion recording stays optional. See [the local plan and validation](middle-ground.md). Personal installation, saved defaults, the routing pack and historical evidence are unchanged.
 
 | Current source digest | Value |
 | --- | --- |
-| Helper `folderDigest` (16 consumer files) | `sha256:79dbb0725739c6e34151769b32723fe33330e287730a76e7b572857b08136c9b` |
-| Guidance without `routing-pack.json` | `sha256:0d7381509c5546e470a72b99ee34f9634be081fe5a7cefdf8918d647ba78e99d` |
+| Helper `folderDigest` (17 consumer files) | `sha256:7d3a3462300017f9686002112a11f15a09a532f90c2e46c154ebd5d7be59155e` |
+| Guidance without `routing-pack.json` | `sha256:793e7145e6695d5126601c83e90f4e61c5e02bac984b85f63e3bb13350dee635` |
+
+The full-intake consumer used by both baseline arms had folder digest `sha256:79dbb0725739c6e34151769b32723fe33330e287730a76e7b572857b08136c9b` and guidance digest `sha256:0d7381509c5546e470a72b99ee34f9634be081fe5a7cefdf8918d647ba78e99d`. Its frozen comparison candidate is identified byte-for-byte in the [trial manifest](evidence/delegate-light-intake/frozen.json).
 
 Previous revision (2026-09-12 release verification, 14 consumer files): folder `sha256:c367463c799ef41948052bd15e359f6f27b57e37d003a5df4b31bf547e9996f7`, guidance `sha256:dc9276529090d55202b099f72881db2835aa036b265e7bea56fd44018cef1730`.
 
-Personal installation/default activation remains incomplete. The [targeted live checks](completion-remediation-live.md) apply to their recorded earlier source; the release review repairs require renewed final-source host acceptance before activation. The following entries preserve the earlier consumer and installation history.
+At the time of the earlier remediation, personal installation/default activation remained incomplete. The [targeted live checks](completion-remediation-live.md) apply to their recorded earlier source; the release review repairs require renewed final-source host acceptance before activation. The following entries preserve the earlier consumer and installation history.
 
 Release verification (2026-09-12 UTC): all 885 tests passed on source `sha256:5988b0fcaacc0b338832bcf9d9fd3b4055e5b9295fb64ff1f1ca7633c43fc3ee`, with typecheck, build, portable packaging and routing-pack publication checks. Fresh Astra/high review found two issues—explicit review precedence and disconnected campaign accounting—which were repaired and passed re-review. The earlier test/build concurrency collision and successful affected-file retest remain in local evidence; the final full suite ran without a concurrent build. The Archify diagram passed nine showcase checks, four desktop viewport checks and visual inspection in both themes. Two review executions bring the cumulative ledger to 86/100, with no reservations. No new live pilots, personal installations or default changes were performed. Publication is authorized by the subsequent explicit ship request; personal activation remains gated. Detailed logs and native review traces are retained locally under `artifacts/ship-deterministic-routing/`.
 

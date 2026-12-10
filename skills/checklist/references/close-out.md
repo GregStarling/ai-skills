@@ -114,58 +114,11 @@ failure risk. Speculative improvements belong under Exclusions.
 
 ## Phase D: final reconciliation
 
-Before accepting the work:
-
-- [ ] Re-read the original request.
-- [ ] Confirm every requirement traces to an item.
-- [ ] Inspect the final implementation and the relevant diff.
-- [ ] Reconcile the checkbox states with the actual evidence.
-- [ ] Confirm the review has no unresolved material findings.
-- [ ] Confirm the required tests and acceptance checks are still valid for the final revision.
-- [ ] Confirm no authorized delivery requirement remains outstanding.
-
-The work must survive an attempt to prove it incomplete. If release items were
-still open during the review, repeat this reconciliation and the completion gate
-after they close. Release evidence needs the same challenge as build evidence.
+Compare the original request to the delivered result and the evidence supporting each requirement. Reuse the blind inventory and valid checks. If a release is pending, add evidence from that destination when it becomes available.
 
 ## The completion gate
 
-Read the persisted checklist; do not rely on a statement that every box is
-checked. Run the validator described in the format reference's Validator section,
-with `--baseline` when an earlier version exists. Confirm by inspection that:
-
-1. every required item has a unique, stable ID;
-2. every required item has a source, acceptance criterion and verification method;
-3. every checked item has non-placeholder evidence;
-4. the evidence identifies an actual check, observation or inspectable artifact;
-5. no required item remains unchecked;
-6. no required verification is failed, pending or invalidated;
-7. no unresolved in-scope defect remains;
-8. the required review has happened and all material findings are resolved;
-9. scope changes and waivers have valid recorded authority;
-10. all authorized delivery and release requirements are satisfied.
-
-The validator covers some of these points mechanically:
-
-| Points | What the validator does |
-| --- | --- |
-| 1–3, 5 and 9 | Checks the recorded structure |
-| 4 (partly) | Rejects placeholder or unrecorded evidence, bare assertions, and evidence with no anchor once common date and time forms are set aside (see the format reference's States section). A count, version or file name still satisfies it, so "Tested 1 time" passes |
-| 6 | Rejects checked evidence marked `STALE` or `FAILED` |
-| 7 and 8 | Require a recorded review whose Result starts with `PASS`, and no open finding |
-
-Some judgments remain yours in this close-out:
-
-- whether each piece of evidence names an actual check, not merely a number (point 4);
-- whether the evidence is real and sufficient;
-- whether every defect was recorded as a finding;
-- whether every authorized delivery requirement has a `[release]` item (point 10);
-- whether exception and correction wording in the Change Log means what its
-  keywords suggest.
-
-If the validator could not run, say so. Parse the entries and their fields with
-another available tool rather than a text search for `[x]` or `[release]`, and
-read each item yourself only when no tool can run.
+Run the checklist validator against its retained history and any supplied baseline. Use `--read-only` for inspections without writes. The helper checks recorded fields, dependencies, exceptions, and whether findings are open. The reviewer judges whether the evidence actually establishes the result, every authorized release has been verified, and corrections or waivers have the stated authority. An unavailable validator leaves those record checks to the reviewer. Disclose that limitation.
 
 ## Final standard
 

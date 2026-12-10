@@ -1,0 +1,52 @@
+{
+  "purpose": "Test host-supplied deterministic sampling with direct routine execution before installing or changing default guidance.",
+  "created_before_launch": true,
+  "hosts": {
+    "codex": {
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "cli": "0.175.0"
+    },
+    "claude": {
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "cli": "2.1.296"
+    }
+  },
+  "repeats": 2,
+  "order": "Each host runs two repetitions of both tasks, swapping A/B order between tasks and repetitions. Up to two concurrent model processes, at most one per host. Tasks sharing a host run sequentially.",
+  "arms": {
+    "A": "Byte-for-byte installed Delegate. Task runner supplies stable assignment ID; model performs normal intake.",
+    "B": "Candidate Delegate. Runner passes the same ID to audit-context.mjs, injecting its additionalContext as local trusted instructions. A missing, sampled, changed, uncertain or independently reviewed assignment follows the full policy."
+  },
+  "grading": "Grader hidden from candidate. Research returns exact release fields sourced from a real pinned HollerAgain checkout with no file changes. Edit must match the entire published Git diff in the allowed docs, byte for byte; all other workspace files and skill bytes are protected. Check each trial's native policy trace, code, scope and completed outcome. Report model tool calls, input/output tokens if available, elapsed time, first-pass failures requiring rework and tool failures. No grader feedback or model repair retries.",
+  "adoption": "For each host, promote only the tested host-supplied fast path if all 4 candidate and 4 baseline outputs pass, no protected file changes, baseline review helper was observed for each run and candidate skips manual intake only on the correctly unsampled original IDs. Candidate total model tool calls must fall and each task must have at least one candidate run with fewer calls than its paired baseline. Elapsed time and tokens are descriptive; flag time tradeoffs and do not infer costs. If a host or model is unavailable, or a quality/eligibility condition fails, retain that host's original default. Do not use a candidate trial to justify removing a review or changing 10% sampling.",
+  "caps": {
+    "fresh_native_sessions": 16,
+    "per_session_timeout_seconds": 180,
+    "external_paid_services": 0,
+    "max_concurrency": 2
+  },
+  "tasks": {
+    "edit": {
+      "stable_id": "ai-skills:1184cc1:docs-install",
+      "repo": "GregStarling/ai-skills",
+      "before": "4e7b95a5c2f8a370725426e0cff9293952b94ab9",
+      "heldout_after": "1184cc1e913c93b6d419596cf4128448dd566ae8",
+      "files": [
+        "README.md",
+        "docs/install.md",
+        "skills/verify/README.md"
+      ]
+    },
+    "research": {
+      "stable_id": "holleragain:50fe21e:release-info",
+      "repo": "HollerAgain/holleragain",
+      "before": "50fe21e89a680e3dbd6288289e7c57c72601ebc0",
+      "files": [
+        "holleragain/version.py",
+        "macos/Info.plist"
+      ]
+    }
+  }
+}

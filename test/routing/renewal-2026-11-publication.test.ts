@@ -30,7 +30,8 @@ describe('November 2026 Delegate renewal', () => {
     const report = routing('frontier-probes');
     expect(report.probes.map((p: {evaluation: {status: string}}) => p.evaluation.status))
       .toEqual(['passed', 'passed']);
-    const policy = readFileSync(targets.model_policy.path);
+    const policy = readFileSync('data/routing/archive/2026-11-23/delegate-policy.md');
+    expect(hashBytes(policy)).toBe(targets.model_policy.content_digest);
     expect(() => requireFrontierRefresh(targets, report, pack.generated_at, 7,
       routing('frontier-identity-evidence'), policy, routing('frontier-probe-reviews').evidence)).not.toThrow();
   });

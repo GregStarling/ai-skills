@@ -1,0 +1,29 @@
+{
+  "kind": "installed_codex_smoke",
+  "observed_at": "2026-12-10T06:02:40.497375+00:00",
+  "cli": "codex-cli 0.175.0",
+  "source_revision": "50fe21e89a680e3dbd6288289e7c57c72601ebc0",
+  "hook_source": "personal UserPromptSubmit",
+  "trust_state_before_session": "trusted",
+  "model_requested": "gpt-6.1-sol",
+  "effort_requested": "medium",
+  "sample_selected": false,
+  "manual_intake": false,
+  "checks": {
+    "completed": true,
+    "identifier": true,
+    "workspace_unchanged": true,
+    "sample_bound_to_native_session_and_policy": true,
+    "followed_intake": true,
+    "both_citations_point_to_matching_source_lines": true
+  },
+  "stdout_sha256": "d4662b9075ec8582babb273fd350ca4341b5453e1ab9a791655e70120abfb4ea",
+  "installed_skill_folder_digest": "sha256:7d3a3462300017f9686002112a11f15a09a532f90c2e46c154ebd5d7be59155e",
+  "source_citations": [
+    "holleragain/version.py:30-33",
+    "macos/Info.plist:36-39"
+  ],
+  "model_tool_calls": 4,
+  "qualification_scope": "Post-install Codex CLI integration only. Separate from the frozen 16-session comparison.",
+  "grading_note": "The initial smoke script compared sources to bare filenames and flagged the two path:line-range citations. Both cited spans were then checked against the immutable Git source, without rerunning the model."
+}
