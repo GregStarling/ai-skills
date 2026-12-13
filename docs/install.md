@@ -1,9 +1,9 @@
 # Install skills
 
-Catchup, Checklist, CTO, Delegate, Design Director, Debug, Focus, Prompt Improve,
+1000x, Catchup, Checklist, CTO, Delegate, Design Director, Debug, Focus, Prompt Improve,
 Repo Audit, Ship, Skill Audit, Verify, Spec, and Impact are independent skills. Install any combination. Copy the complete
 folder, including references, metadata and any scripts. None needs the repository's build or Model Governor engine.
-Node.js runs the bundled scripts of Catchup, Checklist, CTO, Delegate, Design Director, Ship
+Node.js runs the bundled scripts of 1000x, Catchup, Checklist, CTO, Delegate, Design Director, Ship
 and Skill Audit. Debug, Focus, Prompt Improve, Repo Audit, Verify, Spec, and Impact are instructions only. Ship uses
 the project's existing release tools. Skill Audit's trigger tests need the `claude` CLI. refresh-models is a
 repository maintenance workflow, not a standalone consumer skill.
@@ -11,7 +11,7 @@ repository maintenance workflow, not a standalone consumer skill.
 ## Install from your project
 
 With Node.js 22.20+ LTS or a newer LTS release and npm, run the following command from your project.
-It copies all fourteen skills for Codex and Claude Code.
+It copies all fifteen skills for Codex and Claude Code.
 
 ```sh
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
@@ -66,7 +66,7 @@ mkdir -p ~/.claude/skills
 test ! -e ~/.claude/skills/cto && test ! -L ~/.claude/skills/cto && cp -R skills/cto ~/.claude/skills/cto
 ```
 
-Replace each `cto` with `catchup`, `checklist`, `delegate`, `design-director`, `debug`,
+Replace each `cto` with `1000x`, `catchup`, `checklist`, `delegate`, `design-director`, `debug`,
 `focus`, `prompt-improve`, `repo-audit`, `ship`, `skill-audit`, `verify`, `spec`, or `impact` to install that skill.
 The guards refuse an existing file, folder or symlink; use the update
 procedure below instead of nesting a new copy inside an old installation.
@@ -77,7 +77,7 @@ library checkout: its `skills/` source stays inert.
 
 ## Invoke and check discovery
 
-Start a fresh session. Use `$catchup`, `$checklist`, `$cto`, `$delegate`, `$design-director`,
+Start a fresh session. Use `$1000x`, `$catchup`, `$checklist`, `$cto`, `$delegate`, `$design-director`,
 `$debug`, `$focus`, `$prompt-improve`, `$repo-audit`, `$ship`, `$skill-audit`, `$spec`, `$impact`, or `$verify` in Codex.
 Use the corresponding `/name` invocation in Claude Code.
 For Prompt Improve, follow the name with your draft or explicitly ask to improve it.
@@ -91,6 +91,23 @@ personal copy when switching versions ([host precedence rules](https://code.clau
 The shared SKILL.md is authoritative for either host; optional metadata does not
 create a separate behavioral implementation. See the [skill catalog](../README.md)
 for each skill's triggers and how the skills work together.
+
+## 1000x records
+
+Use `$1000x` in Codex or `/1000x` in Claude Code from the project root. Review
+the prompt before adding `run` to start. In a fresh session add `resume` to
+continue the last started campaign, even after drafting another prompt.
+
+The bundled Node.js helper keeps the prompt and scoreboard under
+`~/.local/state/ai-skills/1000x/` outside the checkout. Both hosts and linked
+Git worktrees share the record for a given Git common directory. Separate
+clones and non-Git project directories have separate records. Moving a project
+can change its key. Keep the record if you need to recover work on another
+machine. Uninstalling the skill leaves that history in place.
+
+To locate the current project's records without starting a campaign, run
+`node ~/.agents/skills/1000x/scripts/campaign.mjs status` from the project root
+for a global Codex install. Use the equivalent Claude Code skill path if needed.
 
 ## Migrating from claude-commands
 

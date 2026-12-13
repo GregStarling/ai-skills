@@ -28,10 +28,11 @@ skills. [See the prompt, skill calls, and test results](docs/evidence/cto-fresh-
 
 ## The skill collection
 
-Each of the fourteen skills can be installed on its own.
+Each of the fifteen skills can be installed on its own.
 
 | Skill | What you hand off | What you get back |
 | --- | --- | --- |
+| [**1000x**](skills/1000x/SKILL.md) | “What would a world-class version of this project do?” | A project-specific Gauntlet prompt. Start it with `run` or continue the last campaign with `resume`. |
 | [**Catchup**](skills/catchup/) | “Bring me up to speed.” | A concise briefing on current work, unfinished changes, and the next supported step. |
 | [**Checklist**](skills/checklist/) | “Prove this is actually done.” | A falsifiable checklist, evidence for every item, and a blind review that tries to prove the work incomplete. |
 | [**CTO**](skills/cto/) | “This is what I want to build…” or “Take this plan through completion.” | Implementation and evidence against the agreed outcome, with a durable record for longer work. |
@@ -53,6 +54,28 @@ Verify’s instruction to your personal `~/.claude/CLAUDE.md` if missing.
 ```sh
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
 ```
+
+## 1000x
+
+Open a project and invoke `$1000x` in Codex or `/1000x` in Claude Code.
+You can narrow the brief, for example `$1000x focus on game feel`.
+The skill studies the project, chooses real benchmarks and returns a
+standalone prompt you can review or paste into another session. Generation
+leaves the project untouched.
+
+| Intent | Codex | Claude Code |
+| --- | --- | --- |
+| Generate or revise a prompt | `$1000x` | `/1000x` |
+| Accept and execute the latest draft | `$1000x run` | `/1000x run` |
+| Continue the last started campaign | `$1000x resume` | `/1000x resume` |
+
+In a campaign, builders try to beat the current version. A fresh judge checks
+real results against the chosen benchmarks. The local scoreboard tracks wins,
+failed attempts, evidence and what to try next. Generating another draft leaves
+the running campaign intact. Both agents share records on the same machine.
+Execution stays within existing permissions and stops when the session stops.
+
+[Read 1000x](skills/1000x/SKILL.md) · [Local records](docs/install.md#1000x-records)
 
 ## Changing how an app stores settings
 
@@ -307,7 +330,7 @@ On Codex use `$skill-audit retro` or `$skill-audit outcomes`. Both modes are exp
 
 ## Choose the Job. Combine the Skills When It Helps.
 
-You do not need all fourteen for every task. Catchup can brief you without starting
+You do not need all fifteen for every task. Catchup can brief you without starting
 a build. Checklist can audit finished work without changing it. Debug can resolve
 a defect without releasing it. Ship can publish completed work without requiring
 a CTO plan.
@@ -316,6 +339,7 @@ For a larger project, their responsibilities fit together:
 
 | Responsibility | Skill |
 | --- | --- |
+| Generate, run or resume a project improvement campaign | 1000x |
 | Establish the current state before resuming | Catchup |
 | Define what complete means and hold the work to evidence | Checklist |
 | Own scope, dependencies, integration, and final acceptance | CTO |
@@ -350,15 +374,16 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 # A selection
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills catchup debug ship
 
-# All fourteen in this project
+# All fifteen in this project
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
 
-# All fourteen for your Codex and Claude Code sessions across projects
+# All fifteen for your Codex and Claude Code sessions across projects
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --global
 ```
 
 | Skill | Install name | Codex | Claude Code |
 | --- | --- | --- | --- |
+| 1000x | `1000x` | `$1000x` | `/1000x` |
 | Catchup | `catchup` | `$catchup` | `/catchup` |
 | Checklist | `checklist` | `$checklist` | `/checklist` |
 | CTO | `cto` | `$cto` | `/cto` |
@@ -379,7 +404,7 @@ The installer copies skills for Codex and Claude Code by default. Add `--agent c
 Installing Verify for Claude Code also adds its invocation instruction to your personal
 `~/.claude/CLAUDE.md` if it is missing.
 
-Node.js runs the installer, Delegate's review helper, the Checklist, Design
+Node.js runs the installer, the 1000x campaign record helper, Delegate's review helper, the Checklist, Design
 Director and CTO ledger validators, Catchup's read-only Git snapshot, Ship's
 release scan and receipt-based proof, and Skill Audit's lint, inventory and trigger tests.
 Debug, Focus, Prompt Improve, Repo Audit, Verify, Spec, and Impact are instructions only. Consumer skills
@@ -448,7 +473,7 @@ registration file is needed.
 Keep this library checkout inert by installing into your own projects or
 personal directory. [refresh-models](skills/refresh-models/SKILL.md) is a maintainer
 workflow for Delegate's routing pack. Model Governor, policy, fixtures, and
-evaluation history remain maintainer tooling, separate from the fourteen consumer
+evaluation history remain maintainer tooling, separate from the fifteen consumer
 skills above.
 
 Repository checks: `npm test`, `npm run typecheck`, `npm run build`, and
