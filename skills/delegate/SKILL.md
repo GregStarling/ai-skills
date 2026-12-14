@@ -30,6 +30,7 @@ The [sampling adapter](scripts/audit-context.mjs) accepts a runner-assigned task
 | --- | --- | --- |
 | Coordinator, this session | `sonnet` | `gpt-6.1-sol`, medium reasoning |
 | Primary frontier: plans, decisions, hard bugs and reviews | `opus` (Opus 5.5) through the Agent tool | `gpt-6.1-sol`, high reasoning |
+| Rescue for a stuck build | Stay on Opus 5.5; never Fable | `gpt-6-astra`, high reasoning, only under the rescue conditions below |
 | Optional workers | `sonnet` or `haiku` agents | `gpt-6.1-sol` or `gpt-6-luna` agents |
 
 Where GPT-6.1 Sol is not enabled for the account, coordinate on `gpt-6-sol` and use `gpt-6-luna` workers.
@@ -39,12 +40,12 @@ Frontier is a role, not a requirement to switch model families. A separate GPT-6
 high reasoning handles normal Codex frontier work, even when Sol also coordinates. Required
 independent review still needs a fresh context; reviewing your own work in the same context does
 not satisfy it. Risk, task size, planning, hard-bug classification, audits and review requirements
-never authorize Astra. Never select Astra or Fable for any role, fallback, retry, rescue or review.
+never by themselves authorize Astra. Never select Fable for any role, fallback, retry or review.
 
 An explicit role binding in the user's global CLAUDE.md or AGENTS.md, such as
 `Delegate frontier: <model>`, can override this table within the user's current model policy.
-Older bindings, inherited defaults and routing-pack entries cannot re-enable Astra or Fable.
-The CLAUDE.md activation snippet only mirrors this table. For an agent launch, use [Claude Code controls](hosts/claude-code.md) or [Codex controls](hosts/codex.md). Bind roles to the models the host really serves. An observed substitution
+Older bindings, inherited defaults and routing-pack entries cannot re-enable Fable or bypass the
+Astra rescue conditions. The CLAUDE.md activation snippet only mirrors this table. For an agent launch, use [Claude Code controls](hosts/claude-code.md) or [Codex controls](hosts/codex.md). Bind roles to the models the host really serves. An observed substitution
 rejects that treatment; never relabel it eligible.
 
 ## Route the work
@@ -84,13 +85,17 @@ For implemented behavior the coordinator verifies a low-risk, reversible change 
 Two attempts without new evidence or measurable progress send eligible execution to the primary frontier.
 Repairs go back to the executor with the concrete failure, the affected artifact, the expected
 correction and the acceptance check; then retest and re-review where review is required. Two failed
-repairs move the work to the primary frontier. These counters never authorize Astra or Fable.
+repairs move the work to the primary frontier. These counters alone never authorize Astra.
 Research and document failures use better tools or a cheaper retry, or report the limitation;
 they never escalate on their own.
 
-When a build remains stuck, keep frontier work on GPT-6.1 Sol in Codex or Opus 5.5 in Claude Code.
-Report an unresolved blocker with the attempted approaches and failing checks when no supported
-next correction is available. Never substitute Astra or Fable, including for rescue.
+Astra may receive a bounded rescue assignment only when a build is stuck: GPT-6.1 Sol at high
+reasoning has tried at least two materially different approaches to the same implementation or
+debugging blocker, relevant checks still show no progress, and Sol cannot identify a supported
+next correction. Include the blocker, attempted approaches and failing check results in the
+rescue packet. A first failure, two routine retries, a review request, missing tools, permissions,
+model access or quota are insufficient. After the rescue, return implementation and required
+fresh review to the primary frontier. Claude Code stays on Opus 5.5 even when stuck; never Fable.
 
 ## Workers and reviewers
 

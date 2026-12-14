@@ -7,7 +7,7 @@ saved model; only the user does, in settings.
 
 Use Opus 5.5 as the primary frontier, selected with `model:"opus"` through the Agent tool or
 `--model claude-opus-5-5` through the CLI fallback. Verify that `opus` actually serves Opus 5.5.
-Never launch Astra, `fable` or any `claude-fable-*` model for execution, review, retries or fallback,
+Never launch `fable` or any `claude-fable-*` model for execution, review, retries or fallback,
 even when an older role binding or routing pack lists it. Missing Opus 5.5 access is a blocker.
 
 ## Launch controls

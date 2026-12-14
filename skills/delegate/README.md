@@ -5,8 +5,9 @@ for plans, consequential decisions, and hard bugs, with independent review where
 required. Execution and review are separate decisions; original risk and task
 identity survive handoffs.
 
-Frontier work uses GPT-6.1 Sol in Codex and Opus 5.5 in Claude Code. Delegate never selects Fable
-or Astra, including as fallbacks or from historical routing-pack recommendations.
+Primary frontier work uses GPT-6.1 Sol in Codex and Opus 5.5 in Claude Code. Codex may use
+Astra only for [bounded rescue of a stuck build](SKILL.md#escalate-and-repair). Delegate never
+selects Fable for any role, fallback or rescue, even if a historical routing pack recommends it.
 
 ## Install
 

@@ -17,16 +17,17 @@ describe('maintainer model defaults',()=>{
   expect(used.length).toBeGreaterThan(0);
   expect(used.filter(u=>!current.has(u.model))).toEqual([]);
  });
- it('lets consumer guidance name routed models and the documented fallback, with no Astra or Fable rescue role',()=>{
+ it('lets consumer guidance name routed models and the documented fallback and rescue roles',()=>{
   const routed=new Set(Object.values(read('skills/delegate/routing-pack.json').treatments).map((t:any)=>t.model_id));
   const skill=readFileSync('skills/delegate/SKILL.md','utf8');
   const fallback=skill.match(/Where GPT-6\.1 Sol is not enabled for the account, coordinate on `(gpt-[^`]+)`/)?.[1];
   expect(fallback).toBe('gpt-6-sol');
-  expect(skill.split('\n').some(line=>line.startsWith('| Rescue'))).toBe(false);
-  expect(skill).toContain('Never select Astra or Fable for any role, fallback, retry, rescue or review.');
+  const rescue=skill.split('\n').find(line=>line.startsWith('| Rescue for a stuck build'))?.match(/`(gpt-[^`]+)`/)?.[1];
+  expect(rescue).toBe('gpt-6-astra');
+  expect(skill).toContain('Never select Fable for any role, fallback, retry or review.');
   const docs=(readdirSync('skills/delegate',{recursive:true}) as string[]).filter(p=>p.endsWith('.md'));
   const named=docs.flatMap(path=>[...readFileSync(`skills/delegate/${path}`,'utf8').matchAll(/(claude-[a-z]+-\d[a-z0-9-]*|gpt-\d[a-z0-9.-]*)/g)].map(m=>({path,model:m[1]})));
   expect(named.length).toBeGreaterThan(0);
-  expect(named.filter(n=>!routed.has(n.model)&&n.model!==fallback)).toEqual([]);
+  expect(named.filter(n=>!routed.has(n.model)&&n.model!==fallback&&n.model!==rescue)).toEqual([]);
  });
 });

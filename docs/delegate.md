@@ -11,14 +11,16 @@ The coordinator classifies the request, applies a prescribed routing rule, and r
 | Codex | `gpt-6.1-sol` · medium reasoning (`gpt-6-sol` where 6.1 is not enabled) | `gpt-6.1-sol` · high reasoning |
 | Claude Code | `sonnet` | `opus` (Opus 5.5) · supported effort controls |
 
-Plans, decisions, difficult bugs and independent reviews use this primary frontier. Never select
-Astra or Fable, including for fallback, review or rescue of a stuck build. Task size, risk, review
-requirements, retries and access or quota failures do not authorize another frontier model.
-Unavailable GPT-6.1 Sol or Opus 5.5 blocks the required frontier work.
+Plans, decisions, difficult bugs and independent reviews use this primary frontier. Codex uses
+Astra only for a bounded rescue when a build is stuck after at least two materially different
+approaches by Sol 6.1 at high reasoning, with failing checks and no supported next correction.
+Task size, risk, review requirements, routine retries and access or quota failures do not qualify.
+After rescue, implementation and fresh review return to Sol. Claude Code stays on Opus 5.5
+when stuck. Neither host may select Fable for any role, fallback, retry, review or rescue.
 
 The parent conversation keeps its model. Agents receive bounded assignments, return their results, and the coordinator continues. Routine launches need no extra confirmation within the user's existing permissions. Explicit model choices and restrictions on delegation take precedence; unavailable models or quota limits are reported as blockers.
 
-These are the intended host settings. Installing the skill does not change saved models or switch an existing session. An explicit role binding in your global `~/.claude/CLAUDE.md` (Claude Code) or `~/.codex/AGENTS.md` (Codex), such as `Delegate frontier: <model>`, can override the role table within the user's current model policy. Older bindings and routing-pack entries cannot re-enable Astra or Fable. Independent Sol review uses a separate fresh context even when Sol also coordinates.
+These are the intended host settings. Installing the skill does not change saved models or switch an existing session. An explicit role binding in your global `~/.claude/CLAUDE.md` (Claude Code) or `~/.codex/AGENTS.md` (Codex), such as `Delegate frontier: <model>`, can override the role table within the user's current model policy. Older bindings and routing-pack entries cannot re-enable Fable or bypass the Astra rescue conditions. Independent Sol review uses a separate fresh context even when Sol also coordinates.
 
 ## The Architecture
 
@@ -44,7 +46,7 @@ The main path stays with the economical coordinator. Frontier assignments and in
 
 Following an accepted plan stays economical. A new consequential choice returns to frontier. A mixed request to read documents and create a plan separates economical evidence gathering from frontier planning.
 
-A hard bug can return to economical execution once there is evidence of the reproduction, root cause, bounded correction, and regression check. Two execution attempts without new evidence or measurable progress trigger the primary frontier, never Astra or Fable; research and PDF failures instead use appropriate economical tools or report the limitation.
+A hard bug can return to economical execution once there is evidence of the reproduction, root cause, bounded correction, and regression check. Two execution attempts without new evidence or measurable progress trigger the primary frontier, not automatic Astra rescue; research and PDF failures instead use appropriate economical tools or report the limitation.
 
 Reviewers return `PASS`, `REPAIR`, or `BLOCKED`. Repairs return to the executor for targeted fixes and retesting, followed by fresh review where required. Two unsuccessful repairs move difficult execution to frontier. Missing required review prevents accepted completion.
 
@@ -104,8 +106,8 @@ Independent investigations and settled workstreams can use bounded workers when 
 
 ## Validation and Rollout Status
 
-**2026-10-16 model policy (rebased onto GitHub main).** The primary frontier is GPT-6.1 Sol at high reasoning on Codex and
-Opus 5.5 on Claude Code. Astra and Fable are prohibited, including for stuck-build rescue.
+**2026-12-14 model policy.** The primary frontier is GPT-6.1 Sol at high reasoning on Codex and
+Opus 5.5 on Claude Code. Astra is reserved for documented stuck-build rescue. Fable is prohibited.
 The historical routing pack and benchmark records remain unchanged and do not authorize a model
 that this policy excludes. Evidence-qualified routing needs a permitted observed treatment;
 ordinary frontier routing does not claim that qualification. This repository update does not

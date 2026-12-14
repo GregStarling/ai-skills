@@ -3,7 +3,8 @@
 Verification depth follows the assignment's declared risk and affected behavior, not repository size.
 Frontier review uses the primary frontier in [SKILL.md](SKILL.md#roles): GPT-6.1 Sol at high
 reasoning on Codex or Opus 5.5 on Claude Code, always in a fresh context when required. Risk,
-audit selection, review failures and stuck builds never authorize Astra or Fable as executor, reviewer, rescue or fallback.
+audit selection and review failures do not authorize Astra. Never use Fable for execution, review,
+retry, rescue or fallback.
 
 | Deliverable | Verification |
 | --- | --- |

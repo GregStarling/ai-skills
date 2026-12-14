@@ -31,7 +31,7 @@ the final `complete` command. Do not run a separate final dispatch-then-observe 
 
 Select the primary frontier from [SKILL.md](SKILL.md#roles): GPT-6.1 Sol at high reasoning for
 Codex and Opus 5.5 for Claude Code. An `escalate` outcome means that role; it does not authorize
-Astra or Fable, including for rescue of a stuck build.
+Astra. Astra requires the separate stuck-build rescue conditions. Never select Fable.
 
 Save actual check results to a task-relative evidence file. `check_evidence` is a nonempty array
 of `{path,digest}` with each digest the SHA256 of that file's bytes. All evidence paths are relative

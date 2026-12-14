@@ -3,10 +3,11 @@
 `lookup` reads `routing-pack.json` (`routing_pack.v3`, production mode, content digest recomputed, validity window checked) and returns: `pack` (`content_digest`, `refresh_due`, `refresh_after`, `expires_at`); `route` (`shape`, `scope`, `review_rule`, `tools`, `stratum_digest`); ordered `workers` and `reviewers` (`candidate_id`, `model`, `effort`, `serving`, `evidence_tier`, `basis`, `expires_at`); `limitations`; `host_checks`; `gap`.
 
 Apply the current [model policy](SKILL.md#roles) before using this optional evidence path. Supply
-`host_treatments` containing only selectable, permitted treatments: exclude Astra and Fable for
-every role, including rescue and fallback. Do not launch candidates from
-the unfiltered default roster. Use permitted entries in order, preserving all evidence and review
-constraints. If the pack has no permitted reviewer, report the evidence route unavailable; use
+`host_treatments` containing only selectable, permitted treatments: exclude Fable for every role,
+including rescue and fallback. Exclude Astra unless the stuck-build rescue conditions are met.
+Do not launch candidates from the unfiltered default roster. Use permitted entries in order,
+preserving all evidence and review constraints. If the pack has no permitted reviewer,
+report the evidence route unavailable; use
 ordinary primary-frontier routing only when evidence-qualified routing was not required. Do not
 relabel old Astra or Fable evidence as Sol or Opus evidence, or treat a low-effort Sol observation
 as high-effort qualification. Historical pack entries do not change the current model policy.
