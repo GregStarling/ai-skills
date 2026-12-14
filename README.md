@@ -28,7 +28,7 @@ skills. [See the prompt, skill calls, and test results](docs/evidence/cto-fresh-
 
 ## The skill collection
 
-Each of the fifteen skills can be installed on its own.
+Each of the sixteen skills can be installed on its own.
 
 | Skill | What you hand off | What you get back |
 | --- | --- | --- |
@@ -40,6 +40,7 @@ Each of the fifteen skills can be installed on its own.
 | [**Design Director**](skills/design-director/) | “Give this interface a direction.” | Design decisions grounded in product evidence, with explicit unknowns and verification criteria. |
 | [**Debug**](skills/debug/) | “Find the cause and prove the fix.” | A faithful reproduction, a scoped correction, and regression evidence. |
 | [**Focus**](skills/focus/) | “Complete this request and stop.” | Scoped execution, proportionate verification, and brief notes about material adjacent findings. |
+| [**Orchestrator**](skills/orchestrator/SKILL.md) | “Coordinate this multi-step build with a Spymaster review.” | A confirmed model roster, dependency plan, live-steered worker diffs, and a 4-point anti-cheat gate before merge. |
 | [**Prompt Improve**](skills/prompt-improve/SKILL.md) | “Help me tighten this prompt.” | A copy-ready prompt grounded in your conversation or project. Reply `run` to execute it. |
 | [**Ship**](skills/ship/) | “Get these changes released.” | A verified release, with the revision, check results, and published-result evidence. |
 | [**Verify**](skills/verify/SKILL.md) | “Check that retry zero makes one attempt.” | The observed result from the real entry point, with a repeatable project check when useful. |
@@ -330,7 +331,7 @@ On Codex use `$skill-audit retro` or `$skill-audit outcomes`. Both modes are exp
 
 ## Choose the Job. Combine the Skills When It Helps.
 
-You do not need all fifteen for every task. Catchup can brief you without starting
+You do not need all sixteen for every task. Catchup can brief you without starting
 a build. Checklist can audit finished work without changing it. Debug can resolve
 a defect without releasing it. Ship can publish completed work without requiring
 a CTO plan.
@@ -347,6 +348,7 @@ For a larger project, their responsibilities fit together:
 | Ground interface decisions and design verification in product evidence | Design Director |
 | Investigate failures and prove scoped corrections | Debug |
 | Keep execution within the request and stop when it is complete | Focus |
+| Coordinate multi-model builders with live diff steering and an adversarial gate | Orchestrator |
 | Rewrite a draft prompt before running it | Prompt Improve |
 | Draft a conversation's settled requirements for implementation | Spec |
 | Exercise a flow through its user entry point | Verify |
@@ -374,10 +376,10 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 # A selection
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills catchup debug ship
 
-# All fifteen in this project
+# All sixteen in this project
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
 
-# All fifteen for your Codex and Claude Code sessions across projects
+# All sixteen for your Codex and Claude Code sessions across projects
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --global
 ```
 
@@ -391,6 +393,7 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 | Design Director | `design-director` | `$design-director` | `/design-director` |
 | Debug | `debug` | `$debug` | `/debug` |
 | Focus | `focus` | `$focus` | `/focus` |
+| Orchestrator | `orchestrator` | `$orchestrator` | `/orchestrator` |
 | Prompt Improve | `prompt-improve` | `$prompt-improve` | `/prompt-improve` |
 | Ship | `ship` | `$ship` | `/ship` |
 | Verify | `verify` | `$verify` | `/verify` |
@@ -407,7 +410,7 @@ Installing Verify for Claude Code also adds its invocation instruction to your p
 Node.js runs the installer, the 1000x campaign record helper, Delegate's review helper, the Checklist, Design
 Director and CTO ledger validators, Catchup's read-only Git snapshot, Ship's
 release scan and receipt-based proof, and Skill Audit's lint, inventory and trigger tests.
-Debug, Focus, Prompt Improve, Repo Audit, Verify, Spec, and Impact are instructions only. Consumer skills
+Debug, Focus, Orchestrator, Prompt Improve, Repo Audit, Verify, Spec, and Impact are instructions only. Consumer skills
 need no repository build or separate service. They use the tools and authorized
 access available in your existing agent session.
 
@@ -473,7 +476,7 @@ registration file is needed.
 Keep this library checkout inert by installing into your own projects or
 personal directory. [refresh-models](skills/refresh-models/SKILL.md) is a maintainer
 workflow for Delegate's routing pack. Model Governor, policy, fixtures, and
-evaluation history remain maintainer tooling, separate from the fifteen consumer
+evaluation history remain maintainer tooling, separate from the sixteen consumer
 skills above.
 
 Repository checks: `npm test`, `npm run typecheck`, `npm run build`, and
