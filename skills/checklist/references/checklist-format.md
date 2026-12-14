@@ -11,6 +11,10 @@ to it.
 
 ## Location
 
+For restricted edits, keep the record and its side files in the Git directory
+as [directed by Checklist](../SKILL.md), or in chat if necessary. Leave other
+trackers untouched. Use the chosen path in the validator examples below.
+
 Default: `.checklists/<task-id>.md` at the project root. Use a stable,
 descriptive task ID such as `export-dry-run`; several tasks can coexist. If the
 project already keeps an authoritative task or acceptance record, extend it

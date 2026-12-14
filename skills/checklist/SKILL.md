@@ -21,7 +21,9 @@ Define observable acceptance criteria from the request, preserve later correctio
 - **AUDIT** — inspect the existing result. Record demonstrated gaps as open items with the failure evidence. The audit can finish with open items. Implementing fixes requires the user's authorization.
 - **PLAN** — deliver the acceptance checklist. Implementation stays open.
 
-Use the project's established record if it supports the [checklist format](references/checklist-format.md). Otherwise keep the items in `.checklists/<task-id>.md`; another tracker can link to the whole file. Give an explicitly read-only request its record in chat. Only the user can waive a required outcome, authorize publication, or widen the scope.
+Give an explicitly read-only request its record in chat. When the user specifies which files or paths to change or forbids extra files or cleanup, leave no working-tree changes outside that scope. Keep the checklist at `$(git rev-parse --absolute-git-dir)/.checklists/<task-id>.md` with its history and review inventory alongside it. Use chat if that location is unavailable or disallowed. Never widen the scope or an acceptance criterion to allow your own artifacts.
+
+For other requests, use the project's established record if it supports the [checklist format](references/checklist-format.md). Otherwise keep the items in `.checklists/<task-id>.md`. Another tracker can link to the whole file. Only the user can waive a required outcome, authorize publication, or widen the scope.
 
 ## Define and preserve requirements
 
@@ -32,7 +34,7 @@ Each item has a stable ID, a build or release stage, an outcome, source, accepta
 When you accept new requirements or findings, run the bundled validator on the saved checklist. For a file in `.checklists/` it automatically retains changes to requirement definitions, findings, and the Change Log in `<file>.history/`. Preserve that directory with the checklist across sessions and commits. A valid open checklist also records its requirements.
 
 ```sh
-node "<installed-skill-directory>/scripts/validate-checklist.mjs" ".checklists/<task-id>.md"
+node "<installed-skill-directory>/scripts/validate-checklist.mjs" "<checklist-path>"
 ```
 
 For an existing checklist, supply an earlier copy with `--baseline <path>` when available. The original `--init-baseline` command still saves the first version and enables tracking for a checklist outside `.checklists/`. History starts at the first observed version. For read-only checks, add `--read-only` to compare against existing history without recording a revision.
@@ -47,7 +49,7 @@ If a change invalidates evidence, reopen affected items and dependent items, mar
 
 When the implementation items have evidence, use the [blind close-out](references/close-out.md) to find a required outcome the checklist missed. The reviewer first derives an inventory from the request, constraints, system, and delivered work, then compares it with the checklist and evidence. One qualifying review can cover multiple skills. Record material findings and their resolution. When independent review is optional and unavailable, disclose a self-review. When independence is required, an unavailable reviewer leaves that requirement open.
 
-Run the validator with `--status-line` to report the result. It checks the record, including retained requirements and the recorded review. Verify the underlying behavior with the item's own evidence. If the validator is unavailable, inspect the entries, identify the limitation, and report the observed state.
+Check your working-tree changes, including untracked files, against the original request. Run the validator with `--status-line` to report the result. It checks the record, including retained requirements and the recorded review. Verify the underlying behavior with the item's own evidence. For chat records or an unavailable validator, inspect the entries, identify the limitation, and report the observed state.
 
 - **CHECKLIST VERIFIED COMPLETE** requires verified evidence for every required item and a passing close-out.
 - **CHECKLIST ACCEPTED WITH EXCEPTIONS** identifies explicitly waived requirements.

@@ -2,7 +2,7 @@ import {afterEach, describe, expect, it} from 'vitest';
 import {mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
-import {spawnSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 
 const validator = resolve('skills/checklist/scripts/validate-checklist.mjs');
 const temporary: string[] = [];
@@ -602,6 +602,34 @@ describe('portable Checklist validator: ratchet and usage', () => {
   expect(run(fieldChange, args, complete).status).toBe(1);
   const corrected = absent.replace('to preserve imported rows.', 'to preserve imported rows.\n- Removed C-003 as a duplicate of C-001.');
   expect(run(corrected, args, complete).status).toBe(0);
+ });
+ it('keeps the checklist, blind inventory and history out of a path-restricted working tree', () => {
+  const root = mkdtempSync(join(tmpdir(), 'checklist-scope-')); temporary.push(root);
+  const cwd = join(root, 'project');
+  execFileSync('git', ['init', '-q', '--separate-git-dir', join(root, 'git metadata'), cwd]);
+  writeFileSync(join(cwd, 'vtt.ts'), 'export {};');
+  writeFileSync(join(cwd, 'vtt.test.ts'), 'export {};');
+  const before = readdirSync(cwd, {recursive:true}).sort();
+
+  const skill = readFileSync(resolve('skills/checklist/SKILL.md'), 'utf8');
+  expect(skill).toContain('$(git rev-parse --absolute-git-dir)/.checklists/<task-id>.md');
+  const gitDir = execFileSync('git', ['rev-parse', '--absolute-git-dir'], {cwd, encoding:'utf8'}).trim();
+  const folder = join(gitDir, '.checklists'); mkdirSync(folder);
+  const file = join(folder, 'task.md');
+  const review = join(folder, 'task.review.md');
+  const check = () => spawnSync(process.execPath, [validator, file, '--status-line'], {cwd, encoding:'utf8'});
+  const scoped = complete.replace('First condition holds.', 'Only vtt.ts and vtt.test.ts change.');
+  writeFileSync(file, closeOut('- Review: pending\n- Inventory: pending\n- Result: pending', scoped));
+  expect(check().status).toBe(2);
+  expect(readdirSync(file + '.history')).toEqual(['1.json']);
+  writeFileSync(review, 'Only vtt.ts and vtt.test.ts may change.');
+  const reviewed = logged(scoped.replace('review.md', review), '- Reviewed the changed paths against the request.');
+  writeFileSync(file, reviewed);
+  expect(check().stdout).toContain('CHECKLIST VERIFIED COMPLETE');
+  writeFileSync(file, reviewed.replace('vtt.test.ts change.', 'vtt.test.ts and acceptance records change.'));
+  expect(check().stderr).toContain('C-001: Accept changed');
+  expect(readdirSync(file + '.history').sort()).toEqual(['1.json', '2.json']);
+  expect(readdirSync(cwd, {recursive:true}).sort()).toEqual(before);
  });
  it('preserves findings and original definitions and records only accepted changes', () => {
   const cwd = mkdtempSync(join(tmpdir(), 'checklist-findings-')); temporary.push(cwd);
