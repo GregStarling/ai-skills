@@ -14,28 +14,37 @@ concurrency:
 
 jobs:
   checks:
-    name: Repository checks
+    name: ${{ matrix.label }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node: '22'
+            label: Repository checks (Node 22)
+          - node: '24'
+            label: Repository checks
+          - node: '26'
+            label: Repository checks (Node 26)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The legacy export regression needs the historical Delegate tree.
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: '24'
+          node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
       - run: npm test
+        env:
+          HOME: ${{ runner.temp }}/test-home
+          npm_config_offline: 'true'
+          DISABLE_TELEMETRY: '1'
       - run: npm run typecheck
       - run: npm run build
       - run: node scripts/verify/skills.mjs
       - name: Validate published routing pack
-        run: |
-          node --input-type=module <<'NODE'
-          import {readFileSync} from 'node:fs';
-          import {validateRoutingPackPublication} from './dist/routing/index.js';
-          const pack = validateRoutingPackPublication(JSON.parse(readFileSync('skills/delegate/routing-pack.json', 'utf8')));
-          const earliest_entry_expires_at = pack.routes.flatMap(route => [...route.workers, ...route.reviewers]).map(entry => entry.expires_at).sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? null;
-          console.log(JSON.stringify({status: 'VALID', content_digest: pack.content_digest, refresh_after: pack.refresh_after, expires_at: pack.expires_at, earliest_entry_expires_at}));
-          NODE
+        run: node scripts/verify/publication.mjs

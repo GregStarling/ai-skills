@@ -2,6 +2,15 @@
 
 The single current-state index. It is updated with every pack recompile and every consumer-folder change; `scripts/verify/skills.mjs` fails when the pack content digest or the consumer folder digest below stops matching what ships. Every dated report linked at the end is historical and immutable, except for dated append-only addenda. Nothing here is qualification, and no savings are claimed.
 
+## Skill inventory
+
+This lists the folders covered by the structural checks. It makes no claim about live validation.
+
+| Skill audience | Folders |
+| --- | --- |
+| Consumer | `1000x`, `catchup`, `checklist`, `cto`, `debug`, `delegate`, `design-director`, `focus`, `impact`, `orchestrator`, `prompt-improve`, `repo-audit`, `ship`, `skill-audit`, `spec`, `verify` |
+| Maintainer | `refresh-models` |
+
 ## Current pack
 
 | Field | Value |

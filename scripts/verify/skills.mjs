@@ -1,50 +1,59 @@
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,mkdtempSync,cpSync,readdirSync,lstatSync,rmSync} from 'node:fs';
-import {resolve,join,dirname,relative,isAbsolute} from 'node:path';
+import {resolve,join,relative} from 'node:path';
 import {tmpdir} from 'node:os';
 import {parse} from 'yaml';
-import {folderDigest} from '../../skills/delegate/scripts/local-learning.mjs';
+import {checkCatalog,checkDelegate} from './skill-index.mjs';
+import {checkContent,checkImports,checkSyntax,markdownLinks} from './skill-files.mjs';
 import {lintSkills} from '../../skills/skill-audit/scripts/lint-skills.mjs';
 const root=resolve(process.env.SKILLS_ROOT||resolve(import.meta.dirname,'../..'));
-const skillNames=readdirSync(resolve(root,'skills'),{withFileTypes:true}).filter(entry=>entry.isDirectory()).map(entry=>entry.name).sort();
-assert.ok(skillNames.length,'No skills found');
+const entries=readdirSync(resolve(root,'skills'),{withFileTypes:true});
+for(const entry of entries)assert.ok(!entry.isSymbolicLink(),`Symlink in skills: ${entry.name}`);
+assert.ok(!entries.some(entry=>entry.name==='SKILL.md'),'Unexpected skills/SKILL.md would shadow the skill collection');
+const skillNames=entries.filter(entry=>entry.isDirectory()).map(entry=>entry.name).sort();
+assert.ok(skillNames.includes('delegate') && skillNames.includes('refresh-models'),'Required Delegate or maintainer skill missing');
 for(const name of skillNames){
- const source=readFileSync(resolve(root,'skills',name,'SKILL.md'),'utf8'),match=/^---\n([\s\S]+?)\n---\n/.exec(source);assert.ok(match);
- const metadata=parse(match[1]);assert.deepEqual(Object.keys(metadata).filter(key=>key!=='disable-model-invocation').sort(),['description','name']);assert.equal(metadata.name,name);assert.ok(metadata.description.length>30);assert.ok(!/\[INSERT|\[TODO/.test(source));
+ const path=resolve(root,'skills',name,'SKILL.md');
+ assert.ok(lstatSync(path).isFile(),`Expected regular file: ${name}/SKILL.md`);
+ const source=readFileSync(path,'utf8'),match=/^---\r?\n([\s\S]+?)\r?\n---\r?\n/.exec(source);
+ assert.ok(match,`Missing frontmatter: ${name}`);
+ checkContent(`${name}/SKILL.md`,source);
+ const metadata=parse(match[1]);
+ assert.deepEqual(Object.keys(metadata).filter(key=>key!=='disable-model-invocation').sort(),['description','name']);
+ assert.equal(metadata.name,name);
+ assert.match(name,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+ const description=metadata.description;
+ assert.ok(typeof description==='string' && description.trim().length>30 && description.length<=1024,`${name}: description must be 31–1024 characters`);
+ if(Object.hasOwn(metadata,'disable-model-invocation'))assert.equal(typeof metadata['disable-model-invocation'],'boolean',`${name}: disable-model-invocation must be boolean`);
+ assert.ok(source.slice(match[0].length).trim(),`${name}: empty skill body`);
+ assert.ok(!/\[INSERT|\[TODO/.test(source));
 }
 for(const path of ['.claude/skills','.codex/skills','.agents/skills'])assert.equal(existsSync(resolve(root,path)),false,'Library source must stay inert in this checkout.');
 // Copy only the consumer directory, so a link cannot accidentally depend on the maintainer checkout.
 const consumers=skillNames.filter(name=>name!=='refresh-models'),packages={};
 // refresh-models explicitly operates on the maintainer checkout; consumer skills must stand alone.
-for(const name of consumers){
+const status=readFileSync(resolve(root,'docs/validation-status.md'),'utf8');
+const scripts=[];
+for(const name of skillNames){
 const temporary=mkdtempSync(join(tmpdir(),`${name}-package-`)),copy=join(temporary,name);
 const files=[];
 try{
  cpSync(resolve(root,'skills',name),copy,{recursive:true});
- const inside=path=>{const rel=relative(copy,path);return rel!=='..'&&!rel.startsWith('../')&&!isAbsolute(rel);};
  const links=new Map();
  function inspect(directory){for(const entryName of readdirSync(directory)){
+  assert.ok(!entryName.startsWith('.'),`Hidden file excluded from consumer digest: ${name}/${entryName}`);
   const path=join(directory,entryName),stat=lstatSync(path);assert.equal(stat.isSymbolicLink(),false,'Consumer pack cannot depend on external symlinks');
   if(stat.isDirectory()){inspect(path);continue;}assert.ok(stat.isFile());files.push(relative(copy,path));
   const source=readFileSync(path,'utf8'),file=relative(copy,path);
-  // The consumer folder ships without package.json: only node: builtins and relative files may be imported.
-  if(/\.(mjs|d\.mts)$/.test(path))for(const [,specifier] of source.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"]+)['"]/g))assert.ok(/^(node:|\.)/.test(specifier),`Consumer helper must import only node: or relative modules: ${file} imports '${specifier}'`);
+  if(file!=='SKILL.md')checkContent(`${name}/${file}`,source);
+  const consumer=name!=='refresh-models';
+  if(consumer && /\.([cm]?js|d\.mts)$/.test(path))checkImports(copy,path,source);
+  if(/\.([cm]?js|sh|bash|py)$/.test(path))scripts.push(`${name}/${file}`);
   if(!path.endsWith('.md'))continue;
-  links.set(path,[]);
-  for(const match of source.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)){
-   const target=match[1];if(/^(https?:|#)/.test(target))continue;
-   const linked=resolve(dirname(path),target.split('#')[0]);
-   assert.ok(inside(linked),`External consumer dependency: ${target}`);assert.ok(existsSync(linked),`Missing copied reference: ${target}`);
-   links.get(path).push(linked);
-  }
-  // Backtick-quoted .md/.mjs paths are references too: try the containing directory, then the folder root.
-  for(const [,quoted] of (name==='delegate'?source.matchAll(/`([^`\n]+)`/g):[])){
-   if(!/^[A-Za-z0-9_./-]+\.(md|mjs)$/.test(quoted)||quoted.includes('http'))continue;
-   const linked=[resolve(dirname(path),quoted),resolve(copy,quoted)].find(candidate=>inside(candidate)&&existsSync(candidate));
-   assert.ok(linked,`Backtick path must resolve inside the consumer folder: \`${quoted}\` in ${file}`);
-   links.get(path).push(linked);
-  }
+  if(consumer)links.set(path,markdownLinks(copy,path,source,name==='delegate'));
+  else markdownLinks(root,resolve(root,'skills',name,file),source,false);
  }}inspect(copy);
+ if(name==='refresh-models')continue;
  const reachable=new Set(), pending=[join(copy,'SKILL.md'),...(existsSync(join(copy,'README.md'))?[join(copy,'README.md')]:[])];
  while(pending.length){const path=pending.pop();if(reachable.has(path))continue;reachable.add(path);pending.push(...(links.get(path)??[]));}
  for(const path of links.keys())assert.ok(reachable.has(path),`Unreachable consumer guidance: ${relative(copy,path)}`);
@@ -57,12 +66,12 @@ try{
  assert.equal(problems.length,0,`SKILL.md guard failed: ${problems.join('; ')}`);
  const pack=JSON.parse(readFileSync(join(copy,'routing-pack.json'),'utf8'));assert.equal(pack.schema_version,'routing_pack.v3');assert.equal(pack.mode,'production');
  for(const route of pack.routes)for(const ref of [...route.workers,...route.reviewers])assert.ok(Object.hasOwn(pack.treatments,ref.candidate_identity),'Copied treatment reference must resolve');
- // The status index must describe the pack and folder that actually ship; a recompile or any consumer edit without updating it fails here.
- const status=readFileSync(resolve(root,'docs/validation-status.md'),'utf8'),shipped=await folderDigest(copy);
- for(const [what,value] of [['pack content_digest',pack.content_digest],['consumer folder digest',shipped]])assert.ok(status.includes(value),`docs/validation-status.md must cite the current ${what} ${value}`);
+ await checkDelegate(status,copy,files.length,pack);
 }finally{rmSync(temporary,{recursive:true,force:true});}
 }
 // Structural lint (size, reference hygiene, name and description rules) runs after the closure checks so their errors surface first; warnings do not fail.
 const lintFailures=lintSkills(resolve(root,'skills')).flatMap(({skill,findings})=>findings.filter(f=>f.level==='FAIL').map(f=>`${skill}: [${f.rule}] ${f.message}`));
 assert.equal(lintFailures.length,0,`Skill lint failed:\n${lintFailures.join('\n')}`);
+checkCatalog(readFileSync(resolve(root,'README.md'),'utf8'),status,consumers);
+for(const file of scripts)checkSyntax(resolve(root,'skills',file),file);
 console.log(JSON.stringify({schema_version:'portable_skills_check.v1',status:'passed',skills:skillNames,inert:true,copied_consumer_files:packages,scope:'source_structure_and_reference_closure_only',behavioral_validation_required:true}));
