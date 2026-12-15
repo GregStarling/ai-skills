@@ -1,14 +1,13 @@
 ---
 name: design-director
 description: >-
-  Makes and reviews product design decisions from evidence by deriving,
-  evaluating, analyzing or amending a product-specific design constitution, and
-  emits a validated design_resolution.v1 proposal. Use when a design choice
-  needs a defensible, evidence-backed decision: autonomous UX, visual,
-  interaction, motion or content/IA choices, assessing an interface against its
-  constitution, or resolving a design conflict. Do not use for hands-on
-  frontend building, styling or polish passes, or for picking a style from
-  trends, product category or taste.
+  Resolves product design choices from evidence and returns a validated
+  design_resolution.v1, advisory in standalone use. Use when asked to derive,
+  evaluate or revise a design constitution or justify a UX, visual, motion,
+  interaction or navigation decision, e.g. "which layout fits our users and
+  why?", "does this flow follow our design rules?", "/design-director" or
+  "$design-director". Do not use for frontend implementation, styling passes
+  or choosing a look from trends or taste alone.
 ---
 
 # Design Director

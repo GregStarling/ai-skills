@@ -1,6 +1,12 @@
 ---
 name: prompt-improve
-description: Rewrite a draft prompt in the user's voice. Use only when explicitly asked to improve a prompt or invoked by name. Offer to run the finished prompt on a later reply.
+description: >-
+  Rewrites a supplied prompt in the user's voice while preserving its scope
+  and constraints. Use only when the user explicitly asks, e.g. "tighten this
+  prompt", "make this request clearer for the next agent", "/prompt-improve"
+  or "$prompt-improve". Treats the draft as text and waits for a separate
+  reply before execution. Do not use for carrying out quoted instructions,
+  drafting a specification from a discussion or polishing ordinary prose.
 ---
 
 # Prompt Improve

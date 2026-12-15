@@ -1,11 +1,12 @@
 ---
 name: impact
 description: >-
-  Checks whether a change preserves compatibility for existing callers, saved
-  data, or public contracts. Use when someone asks what a change could break
-  or whether an older client or file still works with the new version, including
-  a compatibility check during a CTO build. Also use for /impact or $impact.
-  Keep the check scoped to the named change.
+  Checks whether a specific change preserves existing callers, saved data and
+  public contracts. Use when asked "what could this change break?", "will
+  older clients still work?" or "can the new reader open last year's files?",
+  or for "/impact" or "$impact". Do not use for a general repository audit, an
+  ordinary pull request review, testing only current behavior or fixing a
+  reported regression.
 ---
 
 # Impact

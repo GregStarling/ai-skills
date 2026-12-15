@@ -1,15 +1,14 @@
 ---
 name: checklist
 description: >-
-  Defines what complete means as a persisted, falsifiable acceptance checklist,
-  verifies work against it, and refuses to declare completion until every
-  required item has evidence and survives a blind adversarial close-out.
-  Supports BUILD, AUDIT and PLAN modes. Use when the user asks to define or
-  prove done, e.g. "/checklist", "$checklist", "checklist mode", "define done",
-  "make sure this is actually complete", "prove it is finished", "completion
-  audit", "acceptance checklist". Do not use to execute a supplied plan end to
-  end, to write a checklist as content (packing, onboarding, shopping or launch
-  lists), for simple to-do tracking, casual questions or trivial edits.
+  Defines what counts as done and checks each requirement against evidence,
+  with a blind review before close-out. Use when the user asks for an
+  acceptance checklist, a completion audit or proof that the whole task is
+  finished, e.g. "prove it's done", "what's still missing from the delivery?",
+  "make sure this is actually complete", "/checklist" or "$checklist". Do not
+  use for testing one flow, diagnosing a failure, executing a supplied plan
+  end to end, publishing finished work, casual questions, trivial edits,
+  ordinary to-do lists or lists written as content.
 ---
 
 # Checklist

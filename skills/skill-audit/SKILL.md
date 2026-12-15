@@ -1,16 +1,14 @@
 ---
 name: skill-audit
 description: >-
-  Audits one skill or a whole collection against Anthropic's skill-authoring
-  best practices, always checked against every installed skill: lints, maps
-  trigger collisions and name clashes, fixes reference hygiene, proposes
-  description and content changes for approval, then applies the approved
-  changes and measures triggering before and after. Catches the problems
-  skill-creator output tends to carry. Use only when the user explicitly asks,
-  e.g. "/skill-audit", "$skill-audit", "audit my skills", "check the skill
-  skill-creator just made". Do not use to create a new skill from scratch or for
-  a routine edit to one skill. Explicit `skill-audit outcomes` compares downstream
-  artifacts; `skill-audit retro` diagnoses one named run without editing.
+  Audits one skill or a collection against installed neighbours, checks
+  structure, trigger overlaps and name clashes, fixes reference hygiene and
+  proposes wording changes for approval. Use only when the user explicitly
+  asks via "/skill-audit" or "$skill-audit", e.g. "check these skills for
+  conflicting triggers" or "audit this new skill against the collection".
+  Supports trigger tests with live authorization. The "retro" mode diagnoses
+  one named run. The "outcomes" mode compares downstream artifacts. Do not use
+  for creating a skill, routine edits or reviewing application code.
 disable-model-invocation: true
 ---
 

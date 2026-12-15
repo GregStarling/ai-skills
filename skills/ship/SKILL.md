@@ -1,13 +1,13 @@
 ---
 name: ship
 description: >-
-  Releases completed repository work: reviews the scoped diff, commits and
-  integrates, pushes through the required release process, chases CI and
-  publication failures, and verifies the published result, ending with a SHIP
-  PROOF or SHIP BLOCKED line. Use when the user intends publication, e.g.
-  "/ship", "$ship", "ship these changes", "commit, push and chase", "deploy
-  this". Do not use for unfinished implementation, deployment advice,
-  preview-only work or editing this skill.
+  Releases finished repository changes through the authorized path, checks
+  readiness and CI, and proves delivery at the destination or reports the
+  blocker. Use when the user asks to publish, e.g. "ship it", "deploy this
+  branch", "release the package", "commit, push and chase CI", "/ship" or
+  "$ship". Do not use for readiness questions alone, unfinished feature
+  development, local checks, previews, deployment advice or publishing written
+  content.
 ---
 
 # Ship

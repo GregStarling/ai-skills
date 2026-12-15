@@ -1,10 +1,13 @@
 ---
 name: verify
 description: >-
-  Verifies a named user flow through its real entrypoint, observable effects and
-  cleanup, reusing a project-owned command when possible. Use for /verify,
-  $verify, "verify this flow", or "check this works end to end". Do not use for
-  diagnosing a reported bug, general code review, or publishing a release.
+  Tests a specific user flow through its real entrypoint and reports observed
+  effects and cleanup. Use when asked to run a specific flow and check its
+  result, e.g. "run checkout and show that the order was saved", "check that
+  zero retries makes one attempt", "verify this flow", "/verify" or "$verify".
+  Do not use for general questions, proving a whole task is complete, building
+  a feature, resolving a blocker, diagnosing a bug, assessing backward
+  compatibility or publishing a release.
 ---
 
 # Verify

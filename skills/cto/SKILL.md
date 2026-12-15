@@ -1,12 +1,13 @@
 ---
 name: cto
 description: >-
-  Builds a product or feature from a plain-language request such as "This is what
-  I want to build" or from a supplied plan, spec, PRD or task list. Clarifies
-  material product choices, implements the requested outcome and verifies it.
-  Use for end-to-end builds, "implement this plan", "/cto" or "CTO mode".
-  Do not use for brainstorming, spec-only or plan-only requests, isolated edits,
-  status briefings or releasing finished work.
+  Builds a complete feature or product from a brief or supplied plan,
+  coordinates dependencies and verifies the integrated result. Use when the
+  user requests end-to-end implementation, e.g. "build the whole thing",
+  "implement this plan", "CTO mode", "take this from idea to working app",
+  "/cto" or "$cto". Do not use for isolated edits, a single failing check, a
+  missing prerequisite alone, drafting requirements, status updates, auditing
+  completed work or releasing finished changes.
 ---
 
 # CTO
