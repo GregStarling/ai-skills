@@ -60,19 +60,30 @@ it.each(Object.entries(hosts))('installs each bundled consumer alone and togethe
   expect(readdirSync(project)).toEqual([]);
 }, 30_000);
 
-it('preflights collisions across both hosts and requires explicit replacement for upgrades', async () => {
+it('updates an earlier installation in place by overwriting it, including obsolete files', async () => {
   const folder = join(project, '.claude/skills/verify');
   mkdirSync(folder, { recursive: true });
   writeFileSync(join(folder, 'SKILL.md'), 'previous version');
-  writeFileSync(join(folder, 'obsolete'), 'keep until upgrade');
-  await expect(run(['debug', 'verify'])).rejects.toThrow(/verify.*--replace/);
-  expect(readFileSync(join(folder, 'obsolete'), 'utf8')).toBe('keep until upgrade');
+  writeFileSync(join(folder, 'obsolete'), 'removed by the update');
+  const { stdout } = await run(['debug', 'verify']);
+  expect(stdout).toMatch(/Updated verify for claude-code/);
+  expect(stdout).toMatch(/Installed debug for claude-code/);
+  compareTree(join(bundle, 'skills/verify'), folder);
+  expect(existsSync(join(folder, 'obsolete'))).toBe(false);
+  const again = await run(['verify']);
+  expect(again.stdout).toMatch(/Already installed verify for claude-code/);
+  compareTree(join(bundle, 'skills/verify'), folder);
+});
+
+it('refuses a non-skill folder before changing any host', async () => {
+  const folder = join(project, '.claude/skills/verify');
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(join(folder, 'notes'), 'mine');
+  await expect(run(['debug', 'verify'])).rejects.toThrow(/verify.*SKILL\.md/);
+  expect(readFileSync(join(folder, 'notes'), 'utf8')).toBe('mine');
   expect(existsSync(join(project, '.agents'))).toBe(false);
+  expect(existsSync(join(project, '.claude/skills/debug'))).toBe(false);
   expect(existsSync(join(home, 'Claude settings/CLAUDE.md'))).toBe(false);
-  await run(['--replace', 'verify']);
-  compareTree(join(bundle, 'skills/verify'), folder);
-  await run(['verify']);
-  compareTree(join(bundle, 'skills/verify'), folder);
 });
 
 it('protects unrelated paths, including linked skills roots and Claude instructions', async () => {
@@ -80,14 +91,14 @@ it('protects unrelated paths, including linked skills roots and Claude instructi
   const target = join(skills, 'cto');
   mkdirSync(skills, { recursive: true });
   writeFileSync(target, 'mine');
-  await expect(run(['--replace', 'cto'])).rejects.toThrow(/cto.*directory/);
+  await expect(run(['cto'])).rejects.toThrow(/cto.*directory/);
   expect(readFileSync(target, 'utf8')).toBe('mine');
   rmSync(target);
   symlinkSync(home, target, 'junction');
-  await expect(run(['--replace', 'cto'])).rejects.toThrow(/cto.*link/);
+  await expect(run(['cto'])).rejects.toThrow(/cto.*link/);
   rmSync(target);
   symlinkSync(home, join(project, '.claude'), 'junction');
-  await expect(run(['--replace', 'cto'])).rejects.toThrow(/\.claude.*link/);
+  await expect(run(['cto'])).rejects.toThrow(/\.claude.*link/);
   expect(readdirSync(home)).toEqual([]);
   const file = join(home, 'CLAUDE.md');
   mkdirSync(file);
@@ -116,7 +127,7 @@ it('keeps help, the catalog, both invocation forms and the install guide aligned
   const rows = [...readme.matchAll(/\| `([a-z0-9-]+)` \| `\$\1` \| `\/\1` \|/g)];
   expect(rows.map(row => row[1]).sort()).toEqual(consumers);
   expect(stdout).toContain('Available: ' + consumers.join(', '));
-  expect(stdout).toContain('--replace');
+  expect(stdout).toContain('Rerun to update');
   for (const name of consumers) {
     expect(readme).toContain('](skills/' + name + '/');
     expect(guide).toContain('`$' + name + '`');

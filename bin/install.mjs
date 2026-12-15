@@ -96,7 +96,6 @@ export async function install(args, source = fileURLToPath(new URL('../', import
     options: {
       global: { type: 'boolean', short: 'g' },
       agent: { type: 'string', multiple: true },
-      replace: { type: 'boolean' },
       help: { type: 'boolean', short: 'h' },
     },
   });
@@ -104,12 +103,12 @@ export async function install(args, source = fileURLToPath(new URL('../', import
   const catalog = folders.filter(entry => entry.isDirectory() && entry.name !== 'refresh-models')
     .map(entry => entry.name).sort();
   if (values.help) {
-    console.log(`Usage: install-ai-skills [--global] [--agent <name>]... [--replace] [skill ...]
+    console.log(`Usage: install-ai-skills [--global] [--agent <name>]... [skill ...]
 Defaults to all skills for both codex and claude-code in the current project.
   -g, --global   Install for your user across projects.
   --agent        Select codex or claude-code. Repeat to select both.
-  --replace      Replace differing skill folders, deleting local changes.
   -h, --help     Show this help.
+Rerun to update: installed skills are overwritten with this version.
 Verify for Claude Code also adds an instruction to your personal CLAUDE.md.
 Available: ${catalog.join(', ')}`);
     return;
@@ -161,14 +160,13 @@ Available: ${catalog.join(', ')}`);
           console.log(`Already installed ${skill} for ${agent} at ${target}`);
           continue;
         }
-        if (!values.replace) throw new Error(`${target} differs. Back it up, then use --replace to overwrite it.`);
       }
       plan.push({ agent, skill, source: from, target, existing });
     }
   }
   for (const item of plan) {
     await place(item);
-    console.log(`Installed ${item.skill} for ${item.agent} at ${item.target}`);
+    console.log(`${item.existing ? 'Updated' : 'Installed'} ${item.skill} for ${item.agent} at ${item.target}`);
   }
   if (configure) await configureClaude(claude);
 }

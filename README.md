@@ -413,7 +413,8 @@ The installer copies skills for Codex and Claude Code by default. Add `--agent c
 The project copies live in `.agents/skills/<name>` and `.claude/skills/<name>`.
 Installing Verify for Claude Code also adds its invocation instruction to your personal
 `~/.claude/CLAUDE.md` if missing. `CLAUDE_CONFIG_DIR` overrides the personal Claude directory.
-Identical copies are left in place. If a folder differs, [back it up before replacing it](docs/install.md#update-or-remove).
+To update, rerun the same command: earlier installs are overwritten with the new version,
+including any local edits, and identical copies are left in place. [Update details](docs/install.md#update-or-remove).
 
 Node.js runs the installer, the 1000x campaign record helper, Delegate's review helper, the Checklist, Design
 Director and CTO ledger validators, Catchup's read-only Git snapshot, Ship's

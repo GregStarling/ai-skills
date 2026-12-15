@@ -156,18 +156,17 @@ See the [skill overview](../skills/design-director/README.md#source-and-migratio
 
 ## Update or remove
 
-**Bundled installer.** Rerun the same command to check for differences. If it
-reports a conflict, review and back up the old folder outside all skill discovery
-directories. To replace a skill with the downloaded version, repeat the command
-with `--replace`. Keep the original host and scope flags. For example, to upgrade
-only the project Codex copy of CTO, run
+**Bundled installer.** Rerun the same command to update. Each installed skill
+is overwritten with the downloaded version, and the installer reports `Updated`
+for each one it replaced. Keep the original host and scope flags. For example,
+to update only the project Codex copy of CTO, run
 
 ```sh
-npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --agent codex --replace cto
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --agent codex cto
 ```
 
-Replacement deletes local changes and obsolete files in each selected skill.
-Omitting names selects all sixteen. The installer refuses a linked host or skills
+Updating deletes local changes and obsolete files in each selected skill, so
+back up any edits you want to keep first. Omitting names selects all sixteen. The installer refuses a linked host or skills
 directory, a linked target, a non-directory target, or a folder without a regular
 `SKILL.md`. Move the conflicting item aside after reviewing it. For a linked
 personal Claude directory, set `CLAUDE_CONFIG_DIR` to the real directory.

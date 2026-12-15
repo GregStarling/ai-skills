@@ -135,8 +135,7 @@ it('leaves an unrelated same-name directory intact even on an explicit skill upg
   const directory = join(project, '.agents/skills/debug');
   mkdirSync(directory, { recursive: true });
   writeFileSync(join(directory, 'user-file'), 'important');
-  await expect(install(['--agent', 'codex', 'debug'])).rejects.toThrow(/debug/);
-  await expect(install(['--agent', 'codex', '--replace', 'debug'])).rejects.toThrow(/SKILL\.md/);
+  await expect(install(['--agent', 'codex', 'debug'])).rejects.toThrow(/debug.*SKILL\.md/);
   expect(readFileSync(join(directory, 'user-file'), 'utf8')).toBe('important');
 });
 
