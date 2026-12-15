@@ -24,7 +24,7 @@ In a fresh-repo test, Codex (GPT-6.2 Astra) and Claude Code (Opus 5.5) each used
 CTO, Delegate, Impact, and Verify to complete a build request that named no
 skills. [See the prompt, skill calls, and test results](docs/evidence/cto-fresh-repo-tests/RESULTS.md).
 
-[Install CTO](skills/cto/#install)
+[Install CTO](#install-one-skill-or-the-whole-collection)
 
 ## The skill collection
 
@@ -49,8 +49,9 @@ Each of the sixteen skills can be installed on its own.
 | [**Repo Audit**](skills/repo-audit/SKILL.md) | “Audit this repo. What could go wrong and still pass CI?” | A read-only report showing the failure, which checks miss it, and the smallest useful fix or regression test. |
 | [**Skill Audit**](skills/skill-audit/) | “Check this new skill, or all of them.” | Lint and approved fixes, collisions and name clashes against every installed skill, and before/after trigger results. |
 
-Run this from your project to install the full collection. For Claude Code, it also adds
-Verify’s instruction to your personal `~/.claude/CLAUDE.md` if missing.
+With Node.js 22.20+ LTS or a newer LTS and npm, run this from your project root
+to install all sixteen skills for Codex and Claude Code. This also adds Verify’s
+instruction to your personal `CLAUDE.md` if missing. See [paths and the exact instruction](docs/install.md#install-from-your-project).
 
 ```sh
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
@@ -261,10 +262,10 @@ open, you get one focused question. A draft that already works comes back
 verbatim. Once the prompt is ready, you can copy it, ask for another edit,
 or reply `run` in the same chat to execute the latest version.
 
-To use it across projects, copy the same file to the path for each agent you use.
+To use it across projects, install `prompt-improve` with `--global` or follow the [manual steps](docs/install.md#manual-install).
 Replace `<draft>` with your text in the agent's input.
 
-| Agent | User-level install path | Invocation |
+| Agent | Default user-level install path | Invocation |
 | --- | --- | --- |
 | Codex | `~/.agents/skills/prompt-improve/SKILL.md` | `$prompt-improve <draft>` |
 | Claude Code | `~/.claude/skills/prompt-improve/SKILL.md` | `/prompt-improve <draft>` |
@@ -367,10 +368,15 @@ During review, CTO asks, “What could we remove, and which caller-visible behav
 
 ## Install One Skill or the Whole Collection
 
-Run the installer from your project. Pass the names of the skills you want, or omit them for the full collection.
+Use Node.js 22.20+ LTS or a newer LTS and npm. From the target project root,
+pass names from the table or omit them for the full collection. The installer
+copies the folders included in the downloaded package. No clone or build is needed.
 
 ```sh
-# One skill
+# CTO for Codex only
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --agent codex cto
+
+# One skill for both hosts
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills debug
 
 # A selection
@@ -404,8 +410,10 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 
 The installer copies skills for Codex and Claude Code by default. Add `--agent codex` or
 `--agent claude-code` for a single host, and `--global` for availability across projects.
+The project copies live in `.agents/skills/<name>` and `.claude/skills/<name>`.
 Installing Verify for Claude Code also adds its invocation instruction to your personal
-`~/.claude/CLAUDE.md` if it is missing.
+`~/.claude/CLAUDE.md` if missing. `CLAUDE_CONFIG_DIR` overrides the personal Claude directory.
+Identical copies are left in place. If a folder differs, [back it up before replacing it](docs/install.md#update-or-remove).
 
 Node.js runs the installer, the 1000x campaign record helper, Delegate's review helper, the Checklist, Design
 Director and CTO ledger validators, Catchup's read-only Git snapshot, Ship's
@@ -414,9 +422,10 @@ Debug, Focus, Orchestrator, Prompt Improve, Repo Audit, Verify, Spec, and Impact
 need no repository build or separate service. They use the tools and authorized
 access available in your existing agent session.
 
-Skills can activate for matching requests or be invoked by name. Start a fresh
-session if a new installation does not appear. They preserve your permissions
-and model settings, and cannot keep running after their host closes. Reinvoke
+Start a fresh session and invoke a skill using the table above. Most skills
+can also activate for matching requests. Skill Audit requires explicit invocation.
+Skills preserve your permissions and model settings, and cannot keep running
+after their host closes. Reinvoke
 CTO or Checklist in the same project to resume from its ledger or checklist.
 
 [Manual installation, updates, and removal →](docs/install.md)
@@ -453,7 +462,7 @@ These are bounded checks. Simulated provider cases and synthetic contract
 fixtures do not prove production behavior or design quality for every project.
 The records keep those limits explicit:
 
-- [Collection installation and discovery](docs/skills-collection.md)
+- [Original collection installation and discovery report](docs/skills-collection.md)
 - [Delegate validation history](docs/validation-status.md)
 - [Catchup and Debug exercises](docs/catchup-debug.md)
 - [Ship release exercise](docs/ship-skill.md)

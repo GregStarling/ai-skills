@@ -2,9 +2,17 @@
 
 Copy the complete `skills/delegate/` folder, including `routing-pack.json`, `scripts/` and every reference file. A partial copy or a symlink into this repository is not an installation. When updating, replace the whole installed folder so old and new routing files are never mixed. This repository's source location is intentionally inert: nothing under `skills/` is discovered from this checkout, and `scripts/verify/skills.mjs` asserts that stays true.
 
+From the target project root, install just Delegate for both hosts with Node.js 22.20+ LTS or a newer LTS and npm.
+
+```sh
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills delegate
+```
+
+Add `--agent claude-code` or `--agent codex` for a single host and `--global` for a personal install. Start a fresh session after installation.
+
 ## Claude Code
 
-Skills are discovered under `.claude/skills/delegate/` for a project or `~/.claude/skills/delegate/` for personal use and invoked as `/delegate`. Keep project settings enabled when testing installed `/delegate` discovery; an empty `--setting-sources` disables that discovery.
+Skills are discovered under `.claude/skills/delegate/` for a project or `~/.claude/skills/delegate/` for personal use and invoked as `/delegate`. If set, `CLAUDE_CONFIG_DIR` replaces the personal `~/.claude` directory. Keep project settings enabled when testing installed `/delegate` discovery; an empty `--setting-sources` disables that discovery.
 
 ## Codex
 
@@ -14,11 +22,11 @@ Exact copy commands for a fresh installation are in the [manual installation gui
 
 ## Test-period activation through CLAUDE.md
 
-Skill discovery is the primary path. For a guaranteed second path while testing on Claude Code, append the block in `skills/delegate/hosts/claude-md-snippet.md` to `~/.claude/CLAUDE.md` and remove it when the test ends. It restates the routing, mandatory review check and review-tier rules; the installed SKILL.md stays authoritative.
+Skill discovery is the primary path. For an optional reminder while testing on Claude Code, review `hosts/claude-md-snippet.md` inside the installed folder. With permission, append the block below its divider to your personal `CLAUDE.md` for the test and remove it afterward. The installed SKILL.md stays authoritative.
 
 ## Measuring the test
 
-Usage is measured from host transcripts, not from inside the session:
+Run the measurement script from the ai-skills checkout. It reads local Claude Code transcripts from `~/.claude/projects` by default. For a custom Claude directory add `--root "$CLAUDE_CONFIG_DIR/projects"`.
 
 ```sh
 node scripts/measure-usage.mjs --since 2026-09-14

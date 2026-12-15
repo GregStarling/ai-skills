@@ -130,3 +130,21 @@ it('scopes 1000x to a single project and rejects corrupted prompts and empty dra
   expect(() => campaign(['resume'])).toThrow(/changed/);
   expect((await exec('git', ['status', '--porcelain'], { cwd: project })).stdout).toBe('');
 });
+
+it('leaves an unrelated same-name directory intact even on an explicit skill upgrade', async () => {
+  const directory = join(project, '.agents/skills/debug');
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(join(directory, 'user-file'), 'important');
+  await expect(install(['--agent', 'codex', 'debug'])).rejects.toThrow(/debug/);
+  await expect(install(['--agent', 'codex', '--replace', 'debug'])).rejects.toThrow(/SKILL\.md/);
+  expect(readFileSync(join(directory, 'user-file'), 'utf8')).toBe('important');
+});
+
+it('uses the same custom Claude root for personal skills and instructions without changing Codex paths', async () => {
+  const directory = join(home, 'Claude settings');
+  await install(['--global', '--agent', 'codex', '--agent', 'claude-code', 'verify'], project, directory);
+  expect(existsSync(join(directory, 'skills/verify/SKILL.md'))).toBe(true);
+  expect(existsSync(join(directory, 'CLAUDE.md'))).toBe(true);
+  expect(existsSync(join(home, '.agents/skills/verify/SKILL.md'))).toBe(true);
+  expect(existsSync(config)).toBe(false);
+});

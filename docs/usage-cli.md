@@ -1,6 +1,6 @@
 # Local CLI workflow
 
-This guide describes the optional Model Governor engine. The standalone `skills/delegate/SKILL.md` skill does not require these commands, a binding, or an engine checkout.
+This guide describes the optional Model Governor engine. For a standalone skill, follow the [installation guide](install.md). Delegate runs from its complete skill folder without these commands, a binding or an engine checkout.
 
 Run commands from the Model Governor checkout after `npm ci` and `npm run build`. The checkout and the workspace to be edited are separate paths. Commands use JSON/YAML request files and print JSON. No global installation, provider API keys or user configuration changes are needed.
 
@@ -12,7 +12,7 @@ node dist/cli/index.js validate-binding fixtures/bindings/valid-initial-backend.
 node dist/cli/index.js validate-binding fixtures/bindings/invalid-invented-rules.json
 ```
 
-The second command validates a **simulation** envelope containing its exact version 1 policy. The third exits 2. Current policy version 2 references the two real harvested fixture buckets. Passing a simulation fixture never authorizes production.
+The second command validates a **simulation** envelope containing its exact version 1 policy. The third exits 2. The [current policy](../policy/constitution.json) references the two harvested fixture buckets. Passing a simulation fixture never authorizes production.
 
 Create a disposable native bundle and refresh example using the fixture envelope:
 
@@ -44,7 +44,7 @@ Repeat apply is idempotent. A normal no-change refresh returns HOLD and leaves a
 
 `policy`, `registry`, `candidates` and `observations` are the actual versioned objects. `sources` maps content digest to exact source text; `runtimeReports` maps digest to the actual runtime report. `request` contains `role_id`, `task_class_id`, categorical `risk`, `cohort_id`, a concrete shared `constraints` object and its `constraints_digest`. An injected `now` supports reproducible offline analysis. Production execution reloads the designated policy and uses the current clock.
 
-`qualify` accepts `{candidate_id,selection}`. `validate-binding` and `status` accept `{binding,selection}`. `compare` accepts raw same-task pairs and explicit `alpha`/`nonInferiorityMargin`; see the README. `validate-evidence` accepts `{ledger,sources,observations}` and independently recomputes aggregate counts and costs.
+`qualify` accepts `{candidate_id,selection}`. `validate-binding` and `status` accept `{binding,selection}`. `compare` accepts `{pairs, options: {alpha, nonInferiorityMargin}}`. Each pair contains `taskId`, `cohortId`, `incumbentAccepted` and `candidateAccepted`. See the [input schema](../src/cli/registry/foundation.ts). `validate-evidence` accepts `{ledger,sources,observations}` and independently recomputes aggregate counts and costs.
 
 `render <claude|codex>` accepts `{binding,selection,mode,directory,policyFile?,outputSchema?}`. `mode` is `production` or disposable `adapter-test`. Production defaults to `policy/constitution.json`. Structured worker/review result schemas are supplied by default when the candidate requires structured output. A rendered bundle proves configuration conformance; the native bridge independently validates it before any production launch.
 
