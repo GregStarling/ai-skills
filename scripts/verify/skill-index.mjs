@@ -1,5 +1,15 @@
 import assert from 'node:assert/strict';
-import {digest, folderDigest} from '../../skills/delegate/scripts/local-learning.mjs';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {join, sep} from 'node:path';
+
+const digest = bytes => 'sha256:' + createHash('sha256').update(bytes).digest('hex');
+
+export function folderDigest(directory, files) {
+  const paths = files.map(file => file.split(sep).join('/')).sort();
+  const hashes = paths.map(file => [file, digest(readFileSync(join(directory, file)))]);
+  return digest(JSON.stringify(Object.fromEntries(hashes)));
+}
 
 // Compare a whole table, including duplicates. Historical prose and other tables
 // cannot supply a missing current row.
@@ -15,12 +25,14 @@ function table(document, heading) {
   return rows;
 }
 
-export function checkCatalog(readme, status, consumers) {
-  const index = table(status, '| Skill audience |');
-  const names = audience => index.filter(([key]) => key === audience)
-    .flatMap(([,value]) => value.split(', ').map(item => item.replace(/^`|`$/g,''))).sort();
-  assert.deepEqual(names('Consumer'), consumers, 'docs/validation-status.md consumer skills must match skills/');
-  assert.deepEqual(names('Maintainer'), ['refresh-models'], 'Missing maintainer skill in docs/validation-status.md');
+export function checkCatalog(readme, status, consumers, digests) {
+  const index = table(status, '| Skill folder |');
+  assert.deepEqual(index.map(([name]) => name), consumers.map(name => `\`${name}\``),
+    'docs/validation-status.md consumer skills must match skills/');
+  for (const [i, name] of consumers.entries()) {
+    assert.deepEqual(index[i].slice(1), [`\`${digests[name]}\``],
+      `docs/validation-status.md must cite the current consumer folder digest for ${name}: ${digests[name]}`);
+  }
 
   const catalog = table(readme, '| Skill | What you hand off |');
   const linked = catalog.map(([cell]) => cell.match(/^\[.+\]\(skills\/([^/]+)\/(?:SKILL\.md)?\)$/)?.[1]);
@@ -28,25 +40,4 @@ export function checkCatalog(readme, status, consumers) {
   const installs = table(readme, '| Skill | Install name |');
   const commands = consumers.map(name => [`\`${name}\``, `\`$${name}\``, `\`/${name}\``]);
   assert.deepEqual(installs.map(row => row.slice(1)).sort(), commands.sort(), 'README.md install table must match consumer commands');
-}
-
-export async function checkDelegate(status, directory, count, pack) {
-  const {content_digest, ...body} = pack;
-  assert.equal(digest(body), content_digest, 'Pack content digest mismatch');
-  const current = table(status, '| Field | Value |');
-  const source = table(status, '| Current source digest |');
-  function check(rows, key, expected, label) {
-    const values = rows.filter(([name]) => name === key).map(row => row.slice(1));
-    assert.deepEqual(values, [[expected]], `docs/validation-status.md must cite the current ${label} ${expected}`);
-  }
-  check(current, '`content_digest`', `\`${content_digest}\``, 'pack content_digest');
-  for (const key of ['generated_at', 'refresh_after', 'expires_at']) {
-    check(current, `\`${key}\``, pack[key], key);
-  }
-  const entries = pack.routes.flatMap(route => [...route.workers, ...route.reviewers]);
-  const earliest = Math.min(...entries.map(entry => Date.parse(entry.expires_at)));
-  check(current, 'Earliest route-entry expiry', new Date(earliest).toISOString(), 'earliest route-entry expiry');
-  check(source, `Helper \`folderDigest\` (${count} consumer files)`, `\`${await folderDigest(directory)}\``, 'consumer folder digest');
-  const guidance = await folderDigest(directory, ['routing-pack.json']);
-  check(source, 'Guidance without `routing-pack.json`', `\`${guidance}\``, 'guidance digest');
 }

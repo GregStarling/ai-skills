@@ -3,13 +3,11 @@ import {appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, sy
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {afterEach, beforeEach, expect, it} from 'vitest';
-import {folderDigest} from '../../skills/delegate/scripts/local-learning.mjs';
 
 let root: string;
 const path = (file: string) => join(root, file);
 const status = 'docs/validation-status.md';
 const skill = 'skills/orchestrator/SKILL.md';
-const pack = 'skills/delegate/routing-pack.json';
 const append = (file: string, text: string) => appendFileSync(path(file), '\n'+text+'\n');
 function edit(file: string, pattern: RegExp, replacement: string) {
   const text = readFileSync(path(file), 'utf8');
@@ -20,7 +18,7 @@ function edit(file: string, pattern: RegExp, replacement: string) {
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'skills-check-'));
-  for (const file of ['skills', status, 'README.md', 'scripts/probe-frontiers.mjs']) cpSync(file, path(file), {recursive:true});
+  for (const file of ['skills', status, 'README.md']) cpSync(file, path(file), {recursive:true});
 });
 afterEach(() => rmSync(root, {recursive:true, force:true}));
 
@@ -33,7 +31,10 @@ const cases: [string, () => unknown, string][] = [
   ['missing quoted reference', () => append(skill, 'Read `references/missing.md`.'), 'Missing copied reference: references/missing.md'],
   ['missing link definition target', () => append(skill, '[Guide][guide]\n\n[guide]: missing.md'), 'Missing copied reference: missing.md'],
   ['missing documented helper', () => append(skill, 'Run `node <skill-folder>/scripts/missing.mjs`.'), 'Missing copied reference: scripts/missing.mjs'],
-  ['maintainer broken link', () => append('skills/refresh-models/SKILL.md', '[Guide](missing.md)'), 'Missing copied reference: missing.md'],
+  ['retired consumer', () => mkdirSync(path('skills/delegate')), 'Retired skill must be absent: delegate'],
+  ['retired maintainer', () => mkdirSync(path('skills/refresh-models')), 'Retired skill must be absent: refresh-models'],
+  ['orphan cycle', () => append('skills/cto/orphan.md', '[Self](orphan.md)'), 'Unreachable consumer guidance: orphan.md'],
+  ['removed link', () => edit('skills/cto/SKILL.md', /\[escalation guide\]\(references\/escalation.md\)/, 'guide'), 'Unreachable consumer guidance: references/escalation.md'],
   ['nonexecutable direct command', () => {
     mkdirSync(path('skills/orchestrator/scripts'));
     writeFileSync(path('skills/orchestrator/scripts/check.sh'), '#!/bin/sh\nexit 0\n', {mode:0o644});
@@ -41,10 +42,10 @@ const cases: [string, () => unknown, string][] = [
   }, 'Direct invocation requires executable'],
   ['broken syntax', () => append('skills/skill-audit/scripts/inventory.mjs', 'const broken = ;'), 'Invalid syntax: skill-audit/scripts/inventory.mjs'],
   ['missing import', () => append('skills/skill-audit/scripts/inventory.mjs', "import './absent.mjs';"), 'Missing consumer import: ./absent.mjs'],
-  ['escaping import', () => append('skills/skill-audit/scripts/inventory.mjs', "import '../../delegate/scripts/local-learning.mjs';"), 'External consumer import: ../../delegate'],
+  ['escaping import', () => append('skills/skill-audit/scripts/inventory.mjs', "import '../../cto/scripts/validate-ledger.mjs';"), 'External consumer import: ../../cto'],
   ['fake builtin', () => append('skills/skill-audit/scripts/inventory.mjs', "import 'node:nonexistent';"), 'Unknown Node builtin'],
   ['symlinked skill', () => symlinkSync(path('skills/focus'), path('skills/alias'), 'dir'), 'Symlink in skills'],
-  ['hidden file omitted from digest', () => append('skills/delegate/.env', 'example'), 'Hidden file excluded'],
+  ['hidden file omitted from digest', () => append('skills/cto/.env', 'example'), 'Hidden file excluded'],
   ['shadowed lint', () => cpSync(path(skill), path('skills/SKILL.md')), 'Unexpected skills/SKILL.md'],
   ['machine path', () => append(skill, 'Read /Users/example/private.txt'), 'Machine-specific path'],
   ['secret', () => append(skill, 'ghp_' + 'Z'.repeat(36)), 'Possible secret'],
@@ -56,17 +57,9 @@ const cases: [string, () => unknown, string][] = [
   }, 'validation-status.md consumer skills'],
   ['omitted catalog entry', () => edit('README.md', /^\| .*\]\(skills\/orchestrator\/SKILL.md\).*$/m, ''), 'README.md catalog'],
   ['omitted install row', () => edit('README.md', /^\| Orchestrator \| `orchestrator`.*$/m, ''), 'README.md install table'],
-  ['pack digest in history only', () => stale(/\| `content_digest` \|/), 'current pack content_digest'],
-  ['folder digest in history only', () => stale(/\| Helper `folderDigest` \(\d+ consumer files\) \|/), 'current consumer folder digest'],
-  ['stale guidance digest', () => stale(/\| Guidance without `routing-pack.json` \|/), 'current guidance digest'],
-  ['stale expiry', () => edit(status, /^\| `expires_at` \| .*$/m, '| `expires_at` | 2099-01-01T00:00:00Z |'), 'current expires_at'],
-  ['ordinary folder edit', () => append('skills/delegate/README.md', 'Changed'), 'current consumer folder digest'],
-  ['pack whitespace edit', () => append(pack, ' '), 'current consumer folder digest'],
-  ['tampered pack with reindexed folder', async () => {
-    edit(pack, /"generated_at"\s*:\s*"[^"]+"/, '"generated_at":"2026-11-23T05:27:03.000Z"');
-    const digest = await folderDigest(path('skills/delegate'));
-    edit(status, /(\| Helper `folderDigest` \(\d+ consumer files\) \| `)sha256:\w+/, '$1'+digest);
-  }, 'Pack content digest mismatch'],
+  ['folder digest in history only', () => stale(/\| `cto` \|/), 'current consumer folder digest for cto'],
+  ['ordinary folder edit', () => append('skills/debug/README.md', 'Changed'), 'current consumer folder digest for debug'],
+  ['extra file', () => append('skills/focus/extra.txt', 'Changed'), 'current consumer folder digest for focus'],
 ];
 
 function stale(label: RegExp) {

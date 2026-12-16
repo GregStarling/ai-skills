@@ -60,7 +60,7 @@ export function checkSyntax(path, file) {
   assert.equal(result.status,0,`Invalid syntax: ${file}`);
 }
 
-export function markdownLinks(root, path, source, delegate) {
+export function markdownLinks(root, path, source) {
   const links = [];
   function add(target, base = dirname(path)) {
     if (/^(https?:|mailto:|#)/i.test(target)) return;
@@ -87,7 +87,7 @@ export function markdownLinks(root, path, source, delegate) {
     }
   }
   for (const [,quoted] of source.matchAll(/`([A-Za-z0-9_./-]+\.(?:md|mjs))`/g)) {
-    if (!delegate && !quoted.startsWith('references/')) continue;
+    if (!quoted.startsWith('references/')) continue;
     const local = resolve(dirname(path),quoted);
     add(quoted,inside(root,local) && statSync(local,{throwIfNoEntry:false}) ? dirname(path) : root);
   }

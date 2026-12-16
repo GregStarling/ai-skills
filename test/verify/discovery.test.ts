@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {it,expect} from 'vitest';
 import {mkdtemp,mkdir,writeFile,readFile,cp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -17,7 +18,9 @@ it.each([
   await mkdir(join(root,'docs'));
   await cp(resolve('docs/validation-status.md'),join(root,'docs/validation-status.md'));
   const index=join(root,'docs/validation-status.md');
-  await writeFile(index,(await readFile(index,'utf8')).replace('| Consumer |','| Consumer | `example`,'));
+  const hash = (text: string) => 'sha256:' + createHash('sha256').update(text).digest('hex');
+  const digest = hash(JSON.stringify({'SKILL.md': hash(entry)}));
+  await writeFile(index,(await readFile(index,'utf8')).replace('| `focus` |', '| `example` | `'+digest+'` |\n| `focus` |'));
   const readme=(await readFile('README.md','utf8'))
     .replace('| [**1000x**]', '| [Example](skills/example/) | Input | Output |\n| [**1000x**]')
     .replace('| 1000x | `1000x`', '| Example | `example` | `$example` | `/example` |\n| 1000x | `1000x`');
