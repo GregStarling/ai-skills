@@ -1,16 +1,16 @@
 # Install skills
 
 1000x, Catchup, Checklist, CTO, Design Director, Debug, Focus, Orchestrator, Prompt Improve,
-Repo Audit, Ship, Skill Audit, Verify, Spec, and Impact are independent skills. Install any combination. Copy the complete
+Readback, Repo Audit, Ship, Skill Audit, Verify, Spec, and Impact are independent skills. Install any combination. Copy the complete
 folder, including references, metadata and any scripts. None needs a build or a separate service.
 Node.js runs the bundled scripts of 1000x, Catchup, Checklist, CTO, Design Director, Ship
-and Skill Audit. Debug, Focus, Orchestrator, Prompt Improve, Repo Audit, Verify, Spec, and Impact are instructions only. Ship uses
+and Skill Audit. Debug, Focus, Orchestrator, Prompt Improve, Readback, Repo Audit, Verify, Spec, and Impact are instructions only. Ship uses
 the project's existing release tools. Skill Audit's trigger tests need the `claude` CLI.
 
 ## Install from your project
 
 With Node.js 22.20+ LTS or a newer LTS release and npm, run the following command from your project.
-It copies all fifteen consumer skills for Codex and Claude Code from the downloaded
+It copies all sixteen consumer skills for Codex and Claude Code from the downloaded
 package. Run it outside this library checkout. The initial download needs network
 access or a populated npm cache. The copy step uses no separate repository fetch.
 The full collection includes Verify, which also updates your personal Claude instructions.
@@ -86,7 +86,7 @@ test ! -e "$claude_skills/cto" && test ! -L "$claude_skills/cto" && cp -R skills
 ```
 
 Replace each `cto` with `1000x`, `catchup`, `checklist`, `design-director`, `debug`,
-`focus`, `orchestrator`, `prompt-improve`, `repo-audit`, `ship`, `skill-audit`, `verify`, `spec`, or `impact` to install that skill.
+`focus`, `orchestrator`, `prompt-improve`, `readback`, `repo-audit`, `ship`, `skill-audit`, `verify`, `spec`, or `impact` to install that skill.
 The guards refuse an existing file, folder or symlink; use the update
 procedure below instead of nesting a new copy inside an old installation.
 
@@ -98,7 +98,7 @@ library checkout: its `skills/` source stays inert.
 
 Check that each printed folder contains `SKILL.md` directly inside it, alongside
 the bundled resources. Start a fresh session from the project. Use `$1000x`, `$catchup`, `$checklist`, `$cto`, `$design-director`,
-`$debug`, `$focus`, `$orchestrator`, `$prompt-improve`, `$repo-audit`, `$ship`, `$skill-audit`, `$spec`, `$impact`, or `$verify` in Codex.
+`$debug`, `$focus`, `$orchestrator`, `$prompt-improve`, `$readback`, `$repo-audit`, `$ship`, `$skill-audit`, `$spec`, `$impact`, or `$verify` in Codex.
 Use the corresponding `/name` invocation in Claude Code.
 For Prompt Improve, follow the name with your draft or explicitly ask to improve it.
 Put `hilltop` before the draft to ask for the most ambitious prompt your goal and constraints allow.
@@ -165,7 +165,7 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 ```
 
 Updating deletes local changes and obsolete files in each selected skill, so
-back up any edits you want to keep first. Omitting names selects all fifteen. The installer refuses a linked host or skills
+back up any edits you want to keep first. Omitting names selects all sixteen. The installer refuses a linked host or skills
 directory, a linked target, a non-directory target, or a folder without a regular
 `SKILL.md`. Move the conflicting item aside after reviewing it. For a linked
 personal Claude directory, set `CLAUDE_CONFIG_DIR` to the real directory.

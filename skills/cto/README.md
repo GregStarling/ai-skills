@@ -19,6 +19,10 @@ is needed for CTO itself.
 - Claude Code: `/cto Implement the plan in PLAN.md`
 - Natural language: “This is what I want to build: a tool that lists open orders from my CSV.”
 
+Before substantial work with materially different interpretations, CTO briefly
+states its understanding. It uses Readback when installed and does the same
+check inline otherwise. Clear edits skip this step.
+
 If the CSV already defines an open order, CTO can start building. If two
 definitions fit the data and give different results, it asks which one you want.
 Your answer lets it continue the build in the same conversation.

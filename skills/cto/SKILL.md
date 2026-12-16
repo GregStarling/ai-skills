@@ -14,6 +14,12 @@ description: >-
 
 Deliver the requested build at its authorized destination. Define success in observable terms, implement it, and keep working through integration, testing, and any requested release. Choose reversible engineering defaults. Ask about missing authority or a product choice that would materially change what the user receives. Honor stops, plan-only requests, and restrictions on access, publication, spending, and destructive actions.
 
+When plausible interpretations materially change the result, show the user a short readback **before the first edit**, even for a one-line change. Consider new features, architectural refactors, multi-system or multistep builds, subjective design, competing requirements and evolving threads. Skip routine, unambiguous edits.
+
+Unresolved decisions always trigger a readback. These include alternatives the user listed without choosing and values users normally set (prices, money, margins, rates, thresholds or user-facing policy) unless the request or project fixes the choice. Ask and recommend an answer. Wait for the user's decision before dependent work. Continue only independent authorized work.
+
+Use installed Readback when available. Otherwise summarize outcome, scope, constraints, assumptions, potential mismatch and success criteria inline. Honor instructions to wait, stay read-only or get approval first. Otherwise, with no open decision, proceed this turn without confirmation. Carry the accepted interpretation, constraints and success criteria into delegated briefs.
+
 ## Choose the work record
 
 - For a straightforward build that fits in the session, keep acceptance criteria and actual check results in the conversation. Report the result there.

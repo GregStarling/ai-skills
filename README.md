@@ -24,7 +24,7 @@ waiting to ship appear in the list.
 
 ## The skill collection
 
-Each of the fifteen skills can be installed on its own.
+Each of the sixteen skills can be installed on its own.
 
 | Skill | What you hand off | What you get back |
 | --- | --- | --- |
@@ -37,6 +37,7 @@ Each of the fifteen skills can be installed on its own.
 | [**Focus**](skills/focus/) | “Complete this request and stop.” | Scoped execution, proportionate verification, and brief notes about material adjacent findings. |
 | [**Orchestrator**](skills/orchestrator/SKILL.md) | “Coordinate this multi-step build with a Spymaster review.” | A confirmed model roster, dependency plan, live-steered worker diffs, and a 4-point anti-cheat gate before merge. |
 | [**Prompt Improve**](skills/prompt-improve/SKILL.md) | “Help me tighten this prompt.” | A copy-ready prompt grounded in your conversation or project. Reply `run` to execute it. |
+| [**Readback**](skills/readback/) | “Tell me what you think I’m asking for.” | A short account of the outcome, scope, assumptions and how you’ll know it worked. |
 | [**Ship**](skills/ship/) | “Get these changes released.” | A verified release, with the revision, check results, and published-result evidence. |
 | [**Verify**](skills/verify/SKILL.md) | “Check that retry zero makes one attempt.” | The observed result from the real entry point, with a repeatable project check when useful. |
 | [**Spec**](skills/spec/SKILL.md) | “Turn our decisions into a spec for CTO.” | A draft in chat with acceptance criteria and the choices still open. |
@@ -45,7 +46,7 @@ Each of the fifteen skills can be installed on its own.
 | [**Skill Audit**](skills/skill-audit/) | “Check this new skill, or all of them.” | Lint and approved fixes, collisions and name clashes against every installed skill, and before/after trigger results. |
 
 With Node.js 22.20+ LTS or a newer LTS and npm, run this from your project root
-to install all fifteen skills for Codex and Claude Code. This also adds Verify’s
+to install all sixteen skills for Codex and Claude Code. This also adds Verify’s
 instruction to your personal `CLAUDE.md` if missing. See [paths and the exact instruction](docs/install.md#install-from-your-project).
 
 ```sh
@@ -242,6 +243,24 @@ Replace `<draft>` with your text in the agent's input.
 
 [Read Prompt Improve →](skills/prompt-improve/SKILL.md)
 
+## Readback
+
+“Let editors preview the newsletter” could mean opening a preview in the
+editor or sending a test email. If that distinction matters, ask for a
+readback before the agent starts.
+
+```text
+$readback
+```
+
+Readback uses the latest request and your corrections. It explains what
+would change, what would stay intact and how you could tell it worked.
+Correct any part or say “proceed” to start the authorized work. CTO can
+also give a short readback during an ambiguous build and continue when
+there’s no decision left for you.
+
+[Explore Readback →](skills/readback/)
+
 ## Ship: Close the Gap Between Done and Live.
 
 Completed code still needs a release. Ship reviews the intended changes, runs
@@ -302,7 +321,7 @@ On Codex use `$skill-audit retro` or `$skill-audit outcomes`. Both modes are exp
 
 ## Choose the Job. Combine the Skills When It Helps.
 
-You do not need all fifteen for every task. Catchup can brief you without starting
+You do not need all sixteen for every task. Catchup can brief you without starting
 a build. Checklist can audit finished work without changing it. Debug can resolve
 a defect without releasing it. Ship can publish completed work without requiring
 a CTO plan.
@@ -320,6 +339,7 @@ For a larger project, their responsibilities fit together:
 | Keep execution within the request and stop when it is complete | Focus |
 | Coordinate multi-model builders with live diff steering and an adversarial gate | Orchestrator |
 | Rewrite a draft prompt before running it | Prompt Improve |
+| Check the agent’s understanding before work starts | Readback |
 | Draft a conversation's settled requirements for implementation | Spec |
 | Exercise a flow through its user entry point | Verify |
 | Check the compatibility assumption behind a change | Impact |
@@ -351,10 +371,10 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 # A selection
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills catchup debug ship
 
-# All fifteen in this project
+# All sixteen in this project
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
 
-# All fifteen for your Codex and Claude Code sessions across projects
+# All sixteen for your Codex and Claude Code sessions across projects
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --global
 ```
 
@@ -369,6 +389,7 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 | Focus | `focus` | `$focus` | `/focus` |
 | Orchestrator | `orchestrator` | `$orchestrator` | `/orchestrator` |
 | Prompt Improve | `prompt-improve` | `$prompt-improve` | `/prompt-improve` |
+| Readback | `readback` | `$readback` | `/readback` |
 | Ship | `ship` | `$ship` | `/ship` |
 | Verify | `verify` | `$verify` | `/verify` |
 | Spec | `spec` | `$spec` | `/spec` |
@@ -441,6 +462,7 @@ The records keep those limits explicit:
 - [Ship release exercise](docs/ship-skill.md)
 - [Design Director import and contract checks](docs/design-director-import.md)
 - [Checklist validator and behavior exercises](docs/checklist-skill.md)
+- [Readback cases and grading limits](docs/readback-evals.md)
 - [Repo Audit pilot findings](docs/evidence/repo-audit-pilot/RESULTS.md)
 - [Skill Audit design and exercises](docs/skill-audit-skill.md)
 

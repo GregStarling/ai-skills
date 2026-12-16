@@ -1,0 +1,4 @@
+interface:
+  display_name: "Readback"
+  short_description: "Check the agent's understanding before work starts"
+  default_prompt: "Use $readback to explain what you understand about my request, what should stay intact and how I could tell it worked. Stop before doing the work."
