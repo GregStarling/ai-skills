@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
@@ -7,7 +7,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest';
 
 const exec = promisify(execFile);
 const root = resolve(import.meta.dirname, '../..');
-const consumers = readdirSync(join(root, 'skills')).filter(name => name !== 'refresh-models').sort();
+const consumers = readdirSync(join(root, 'skills')).sort();
 const hosts = { codex: '.agents', 'claude-code': '.claude' };
 let sandbox: string;
 let home: string;
@@ -15,7 +15,7 @@ let project: string;
 let bundle: string;
 
 beforeEach(() => {
-  sandbox = mkdtempSync(join(tmpdir(), 'gx-c1-'));
+  sandbox = realpathSync(mkdtempSync(join(tmpdir(), 'gx-c1-')));
   home = join(sandbox, 'home');
   project = join(sandbox, 'new project');
   bundle = join(sandbox, 'package');
@@ -24,7 +24,9 @@ beforeEach(() => {
   // A fresh npm install with optional dependencies omitted and no engine build.
   for (const dir of ['bin', 'skills']) cpSync(join(root, dir), join(bundle, dir), { recursive: true });
   mkdirSync(join(bundle, 'node_modules'));
-  symlinkSync(join(root, 'node_modules/proper-lockfile'), join(bundle, 'node_modules/proper-lockfile'), 'junction');
+  for (const dependency of ['proper-lockfile', 'yaml']) {
+    symlinkSync(join(root, 'node_modules', dependency), join(bundle, 'node_modules', dependency), 'junction');
+  }
 });
 afterEach(() => rmSync(sandbox, { recursive: true, force: true }));
 
@@ -56,7 +58,9 @@ it.each(Object.entries(hosts))('installs each bundled consumer alone and togethe
     expect(readdirSync(target).sort()).toEqual(expected);
     for (const name of expected) compareTree(join(bundle, 'skills', name), join(target, name));
   }
-  await expect(run(['--agent', agent, 'refresh-models'])).rejects.toThrow(/maintainer/);
+  for (const name of ['delegate', 'refresh-models']) {
+    await expect(run(['--agent', agent, name])).rejects.toThrow(/Unknown skill/);
+  }
   expect(readdirSync(project)).toEqual([]);
 }, 30_000);
 
@@ -142,4 +146,83 @@ it('refuses linked personal instructions before copying any skill', async () => 
   await expect(run(['verify'], project, home)).rejects.toThrow(/CLAUDE\.md.*link/);
   expect(readdirSync(project)).toEqual([]);
   expect(readdirSync(other)).toEqual([]);
+});
+
+function seed(directory: string, name: string, content = `---\nname: ${name}\n---\n`) {
+  const target = join(directory, name);
+  mkdirSync(target, { recursive: true });
+  writeFileSync(join(target, 'SKILL.md'), content);
+  return target;
+}
+
+it('removes both retired skills on update and leaves a repeat install unchanged', async () => {
+  await run([]);
+  for (const host of Object.values(hosts)) {
+    const directory = join(project, host, 'skills');
+    seed(directory, 'delegate');
+    seed(directory, 'refresh-models', '---\r\nname: "refresh-models"\r\n---\r\nOld copy');
+    seed(directory, 'user-skill');
+    writeFileSync(join(directory, 'debug/SKILL.md'), 'old version');
+  }
+  const { stdout } = await run([]);
+  expect(stdout.match(/^Removed retired /gm)).toHaveLength(4);
+  expect(stdout).toContain('Delegate routing (test period)');
+  expect(stdout).toContain('UserPromptSubmit');
+  expect(stdout).toContain('scripts/audit-context.mjs');
+  for (const [agent, host] of Object.entries(hosts)) {
+    const directory = join(project, host, 'skills');
+    for (const name of ['delegate', 'refresh-models']) {
+      expect(stdout).toContain(`Removed retired ${name} for ${agent} at ${join(directory, name)}`);
+    }
+    expect(readdirSync(directory).sort()).toEqual([...consumers, 'user-skill'].sort());
+    for (const name of consumers) compareTree(join(bundle, 'skills', name), join(directory, name));
+  }
+  const again = await run([]);
+  expect(again.stdout.match(/^Already installed /gm)).toHaveLength(2 * consumers.length);
+  expect(again.stdout).not.toContain('Removed retired');
+});
+
+it.each([
+  '---\nname: user-skill\n---\nname: delegate',
+  '---\nname: refresh-models\n---\n',
+  '---\nname: delegate\nname: user-skill\n---\n',
+  '---\nmetadata:\n  name: delegate\n---\n',
+  '---\nname: delegate\n',
+  'My notes\n---\nname: delegate\n---\n',
+])('warns and preserves a folder with unverified frontmatter %j', async content => {
+  const target = seed(join(project, '.agents/skills'), 'delegate', content);
+  const { stderr } = await run(['--agent', 'codex', 'debug']);
+  expect(stderr).toContain('Warning: kept ' + target);
+  expect(readFileSync(join(target, 'SKILL.md'), 'utf8')).toBe(content);
+});
+
+it('leaves linked folders, linked or absent manifests and non-directories alone', async () => {
+  const source = seed(home, 'delegate');
+  const codex = join(project, '.agents/skills');
+  const claude = join(project, '.claude/skills');
+  mkdirSync(join(codex, 'refresh-models'), { recursive: true });
+  mkdirSync(join(claude, 'delegate'), { recursive: true });
+  symlinkSync(source, join(codex, 'delegate'), 'junction');
+  symlinkSync(join(source, 'SKILL.md'), join(claude, 'delegate/SKILL.md'));
+  writeFileSync(join(claude, 'refresh-models'), 'mine');
+  const { stderr } = await run(['debug']);
+  expect(stderr.match(/^Warning: kept /gm)).toHaveLength(4);
+  expect(lstatSync(join(codex, 'delegate')).isSymbolicLink()).toBe(true);
+  expect(lstatSync(join(claude, 'delegate/SKILL.md')).isSymbolicLink()).toBe(true);
+  expect(readdirSync(source)).toEqual(['SKILL.md']);
+  expect(readdirSync(join(codex, 'refresh-models'))).toEqual([]);
+  expect(readFileSync(join(claude, 'refresh-models'), 'utf8')).toBe('mine');
+});
+
+it('cleans only the selected agent and scope on a named install without editing configuration', async () => {
+  const config = join(home, 'Claude settings');
+  const selected = seed(join(config, 'skills'), 'delegate');
+  const others = [home, project].map(base => seed(join(base, '.agents/skills'), 'delegate'));
+  others.push(seed(join(project, '.claude/skills'), 'delegate'));
+  for (const file of ['CLAUDE.md', 'AGENTS.md', 'settings.json']) writeFileSync(join(config, file), 'unchanged');
+  await run(['--global', '--agent', 'claude-code', 'focus']);
+  expect(existsSync(selected)).toBe(false);
+  expect(readdirSync(join(config, 'skills'))).toEqual(['focus']);
+  for (const path of others) expect(existsSync(path)).toBe(true);
+  for (const file of ['CLAUDE.md', 'AGENTS.md', 'settings.json']) expect(readFileSync(join(config, file), 'utf8')).toBe('unchanged');
 });

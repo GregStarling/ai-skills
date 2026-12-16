@@ -4,6 +4,9 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import lockfile from 'proper-lockfile';
+import { isMap, parseDocument } from 'yaml';
+
+const retired = ['delegate', 'refresh-models'];
 
 const instruction = 'When I ask you to check how existing software behaves, invoke the installed `verify` skill with the Skill tool before running the check.';
 
@@ -48,6 +51,38 @@ async function checkDirectory(path) {
   if (entry?.isSymbolicLink()) throw new Error(`${path} is a link. Move it aside before installing.`);
   if (entry && !entry.isDirectory()) throw new Error(`${path} is not a directory.`);
   return entry;
+}
+
+async function matchesRetiredSkill(target, name) {
+  const file = join(target, 'SKILL.md');
+  if (!(await inspect(file))?.isFile()) return false;
+  const source = await readFile(file, 'utf8');
+  const header = /^---[ \t]*\r?\n([\s\S]*?)^---[ \t]*\r?$/m.exec(source);
+  if (!header || header.index !== 0) return false;
+  const doc = parseDocument(header[1]);
+  return !doc.errors.length && !doc.warnings.length && isMap(doc.contents) && doc.get('name') === name;
+}
+
+async function removeRetired(agent, directory) {
+  for (const name of retired) {
+    const target = join(directory, name);
+    try {
+      const entry = await inspect(target);
+      if (!entry) continue;
+      if (!entry.isDirectory() || !await matchesRetiredSkill(target, name)) {
+        console.warn(`Warning: kept ${target}. Expected a real directory with a regular SKILL.md named ${name} in frontmatter.`);
+        continue;
+      }
+    } catch (error) {
+      console.warn(`Warning: kept ${target}. Could not verify the retired skill (${error.code ?? 'invalid frontmatter'}).`);
+      continue;
+    }
+    await rm(target, { recursive: true });
+    console.log(`Removed retired ${name} for ${agent} at ${target}`);
+    if (name === 'delegate') {
+      console.log('If configured, remove the “Delegate routing (test period)” block from CLAUDE.md, Codex UserPromptSubmit hooks running scripts/audit-context.mjs, and any Delegate helper references in AGENTS.md or other instructions.');
+    }
+  }
 }
 
 // Compare the whole tree, including extra files, without following installed links.
@@ -100,7 +135,7 @@ export async function install(args, source = fileURLToPath(new URL('../', import
     },
   });
   const folders = await readdir(join(source, 'skills'), { withFileTypes: true });
-  const catalog = folders.filter(entry => entry.isDirectory() && entry.name !== 'refresh-models')
+  const catalog = folders.filter(entry => entry.isDirectory() && !retired.includes(entry.name))
     .map(entry => entry.name).sort();
   if (values.help) {
     console.log(`Usage: install-ai-skills [--global] [--agent <name>]... [skill ...]
@@ -109,6 +144,8 @@ Defaults to all skills for both codex and claude-code in the current project.
   --agent        Select codex or claude-code. Repeat to select both.
   -h, --help     Show this help.
 Rerun to update: installed skills are overwritten with this version.
+Even a named install removes matching retired delegate and refresh-models copies
+for the selected agents and scope. Review old hooks and instructions manually.
 Verify for Claude Code also adds an instruction to your personal CLAUDE.md.
 Available: ${catalog.join(', ')}`);
     return;
@@ -116,7 +153,6 @@ Available: ${catalog.join(', ')}`);
 
   const skills = new Set(positionals.length ? positionals : catalog);
   for (const name of skills) {
-    if (name === 'refresh-models') throw new Error('refresh-models is a maintainer workflow requiring the repository checkout.');
     if (!catalog.includes(name)) throw new Error(`Unknown skill "${name}". Available: ${catalog.join(', ')}`);
     const file = join(source, 'skills', name, 'SKILL.md');
     if (!(await inspect(file))?.isFile()) throw new Error(`Incomplete package: missing ${file}`);
@@ -143,11 +179,13 @@ Available: ${catalog.join(', ')}`);
 
   // Preflight every selected host before changing any of them.
   const plan = [];
+  const destinations = new Map();
   for (const agent of agents) {
     const base = agent === 'codex' ? join(values.global ? homedir() : cwd, '.agents')
       : values.global ? claude : join(cwd, '.claude');
     await checkDirectory(base);
     await checkDirectory(join(base, 'skills'));
+    destinations.set(agent, join(base, 'skills'));
     for (const skill of skills) {
       const from = join(source, 'skills', skill);
       const target = join(base, 'skills', skill);
@@ -169,4 +207,5 @@ Available: ${catalog.join(', ')}`);
     console.log(`${item.existing ? 'Updated' : 'Installed'} ${item.skill} for ${item.agent} at ${item.target}`);
   }
   if (configure) await configureClaude(claude);
+  for (const [agent, directory] of destinations) await removeRetired(agent, directory);
 }

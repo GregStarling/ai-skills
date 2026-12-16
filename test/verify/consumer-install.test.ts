@@ -20,7 +20,7 @@ it('installs every validated consumer file byte-for-byte on both hosts offline',
         XDG_CONFIG_HOME:join(home,'.config'), DISABLE_TELEMETRY:'1', npm_config_offline:'true'},
     });
     const consumers = readdirSync('skills', {withFileTypes:true})
-      .filter(entry => entry.isDirectory() && entry.name !== 'refresh-models').map(entry => entry.name).sort();
+      .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
     for (const host of ['.agents', '.claude']) {
       const installed = join(project, host, 'skills');
       expect(readdirSync(installed).sort()).toEqual(consumers);
