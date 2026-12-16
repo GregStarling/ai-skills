@@ -42,11 +42,10 @@ node "<installed-skill-directory>/scripts/validate-proof.mjs" --evidence release
 
 It compares the released revision, required CI runs and observed destination behavior. A failed assertion, wrong revision or missing required stage produces a blocked result. The proof carries the time the destination check ran. The formatter accepts historical observations of any age. [Release evidence format](references/release-evidence.md)
 
-## Works with CTO and Delegate
+## Works with CTO
 
 CTO owns the full plan and final acceptance. Ship handles its authorized release
-step. Delegate supplies routing and required review when installed. Ship can
-also run independently.
+step. Ship can also run independently.
 
 ## Moving from claude-commands
 

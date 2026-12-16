@@ -1,12 +1,12 @@
 ---
 name: focus
 description: >-
-  Keeps execution inside the user's requested scope and stops when the
-  deliverable and its necessary checks are done, noting adjacent findings
-  instead of acting on them. Honors plan-only requests and keeps depth and
-  pushback in analysis. Use when the user asks for it, e.g. "/focus", "$focus",
-  "stay on task", "don't expand scope", "just do what I asked". Do not use as a
-  reason to skip required checks or to shorten analysis and recommendations.
+  Keeps work within an explicitly requested scope, preserves necessary checks
+  and stops at the requested deliverable. Use when the user asks to prevent
+  scope creep, e.g. "just do what I asked", "stay on task", "no drive-by
+  fixes", "flag unrelated issues and leave them alone", "/focus" or "$focus".
+  Do not use merely because a task is small, a plan is requested or a brief
+  answer would do. Never skip required checks or cut requested analysis short.
 ---
 
 # Focus
@@ -39,7 +39,7 @@ Once you have enough information to complete the task correctly and safely,
 stop investigating and execute. More context, a cleaner architecture, or an
 interesting uncertainty is not by itself a reason to keep searching.
 
-Run parallel investigations or delegate only when it shortens the path to the
+Run parallel investigations or assign work only when it shortens the path to the
 result or provides a necessary independent check. Keep each assignment within
 the same scope and stop it when its contribution is complete.
 

@@ -52,8 +52,8 @@ to the project, not the installed skill folder.
 ## Composition and scope
 
 Design Director owns design reasoning and its evidence contract. CTO can include
-that work in a larger plan, Delegate can route decisions and required review,
-and Ship can handle a separately authorized release. No companion is required.
+that work in a larger plan, and Ship can handle a separately authorized release.
+No companion is required.
 Use their actual installed instructions; this bundle does not pin model names or
 change host permissions.
 

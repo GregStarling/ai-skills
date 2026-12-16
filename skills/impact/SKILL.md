@@ -1,11 +1,12 @@
 ---
 name: impact
 description: >-
-  Checks whether a change preserves compatibility for existing callers, saved
-  data, or public contracts. Use when someone asks what a change could break
-  or whether an older client or file still works with the new version, including
-  a compatibility check during a CTO build. Also use for /impact or $impact.
-  Keep the check scoped to the named change.
+  Checks whether a specific change preserves existing callers, saved data and
+  public contracts. Use when asked "what could this change break?", "will
+  older clients still work?" or "can the new reader open last year's files?",
+  or for "/impact" or "$impact". Do not use for a general repository audit, an
+  ordinary pull request review, testing only current behavior or fixing a
+  reported regression.
 ---
 
 # Impact
@@ -41,6 +42,6 @@ probe result or proposed command, unverified consumers/environment behavior and
 any material finding. Feed this evidence into the existing review record when
 one exists; do not create another tracker. A narrow passing probe never proves
 all affected flows safe or substitutes for required fresh independent review.
-Delegate retains routing and required review, Debug owns demonstrated bug repair,
-and Verify can supply valid flow evidence when installed. All are optional;
-missing required independent review remains an explicit limit.
+Debug owns demonstrated bug repair,
+and Verify can supply valid flow evidence when installed. Both are optional.
+Missing required independent review remains an explicit limit.

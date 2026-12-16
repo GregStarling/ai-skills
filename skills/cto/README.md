@@ -38,7 +38,6 @@ that assumption. It uses each result to decide what to do next. For a small, cle
 When CTO uses Checklist, the checklist owns the item rows and completion counts. A qualifying independent close-out supplies the review to both skills.
 
 CTO reviews its own changes for simplifications and checks the behavior callers
-rely on. Install Delegate separately for routing, risk classification, and
-required independent review.
+rely on. It uses fresh independent review for material behavior changes when supported.
 
 [Canonical instructions](SKILL.md) · [Ledger template](references/ledger-template.md)

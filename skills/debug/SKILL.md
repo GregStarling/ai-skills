@@ -1,13 +1,13 @@
 ---
 name: debug
 description: >-
-  Investigates a reported software defect: reproduces the failure, fixes its
-  demonstrated cause and proves the correction with before-and-after regression
-  evidence, or stops at a diagnosis when only that was asked. Use when a bug,
-  error, failing test or broken behavior is reported, e.g. "/debug", "$debug",
-  "debug this", "reproduce and fix", "why is this failing". Do not use for new
-  features, general programming explanations, or reviews without a reported
-  defect.
+  Investigates a reported software failure, seeks a reproduction and traces
+  the cause. When a fix is requested, targets the demonstrated cause and
+  checks for regression before and after the change. Use when asked to
+  diagnose or fix broken behavior, e.g. "why does this hang?", "the tests
+  started failing", "fix the crash on save", "/debug" or "$debug". Do not use
+  for general error explanations, new features, routine flow checks, missing
+  access, completion audits or reviews without a reported defect.
 ---
 
 # Debug
@@ -98,9 +98,6 @@ or capability, report the exact limit and preserve a usable handoff.
 
 Discover available companion skills and follow their actual instructions:
 
-- **Delegate** owns routing, escalation, and required independent review. Preserve
-  its assignment identity, origin, and review requirements through repairs;
-  renaming work as a routine fix does not remove hard-bug review.
 - **Verify**, when available, helps discover a suitable project-owned flow command.
   Reuse current command evidence for the same inputs, relevant source state and
   environment; retain Debug's faithful before/after cause proof and affected

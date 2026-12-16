@@ -1,6 +1,6 @@
 # Release evidence
 
-Use this format when a release job or agent already has machine-readable measurements. Pipe JSON to `validate-proof.mjs --evidence -`, or pass the path to the receipt. It performs no publication, provider requests, or writes. A project can adapt existing output with its own tools. Keep original evidence links or file paths. For browser or manual checks, record the actual observation and its source.
+Pipe a JSON receipt to `validate-proof.mjs --evidence -` on every invocation, including blocked and interrupted releases. The helper performs no publication, provider requests, or writes. A project can adapt existing output with its own tools. Keep original evidence links or file paths. For browser or manual checks, record the actual observation and its source.
 
 A release receipt names the intended `kind` (`repository`, `package`, or `application`), full released Git `revision`, and `target`. Use the same unambiguous target for readback and behavior verification, such as the remote ref, registry/package@version, or deployment URL. Set `observedAt` to the recorded UTC time the destination verification completed, with seconds, an optional 1–3 fractional digits and a final `Z`. The comparison's expected values come from the release requirements.
 

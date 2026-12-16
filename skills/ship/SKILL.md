@@ -1,13 +1,13 @@
 ---
 name: ship
 description: >-
-  Releases completed repository work: reviews the scoped diff, commits and
-  integrates, pushes through the required release process, chases CI and
-  publication failures, and verifies the published result, ending with a SHIP
-  PROOF or SHIP BLOCKED line. Use when the user intends publication, e.g.
-  "/ship", "$ship", "ship these changes", "commit, push and chase", "deploy
-  this". Do not use for unfinished implementation, deployment advice,
-  preview-only work or editing this skill.
+  Releases finished repository changes through the authorized path, checks
+  readiness and CI, and proves delivery at the destination or reports the
+  blocker. Use when the user asks to publish, e.g. "ship it", "deploy this
+  branch", "release the package", "commit, push and chase CI", "/ship" or
+  "$ship". Do not use for readiness questions alone, unfinished feature
+  development, local checks, previews, deployment advice or publishing written
+  content.
 ---
 
 # Ship
@@ -28,16 +28,17 @@ Track the actual merged or published revision. Match required CI to the revision
 - For a **package or artifact**, confirm the registry, channel, version, and provenance or digest. Exercise the published artifact from an isolated consumer.
 - For a **repository release**, confirm integration at the requested remote ref and exercise the published change. An installable skill calls for a consumer install check, and rendered documentation calls for inspecting the delivered result.
 
-Reuse a valid check against the same inputs, environment, and affected behavior. Verify can supply a project-owned command. Delegate's required independent review still applies. Give CTO, Checklist, or the existing release record a reference to the same evidence. A passing local check alone cannot establish an external release.
+Reuse a valid check against the same inputs, environment, and affected behavior. Verify can supply a project-owned command. Preserve any required independent review. Give CTO, Checklist, or the existing release record a reference to the same evidence. A passing local check alone cannot establish an external release.
 
-## Report from release evidence
+## Required final step on every invocation
 
-Use the actual Git or registry readback, required CI results, deployment state and destination assertions from the release. Record when the destination check ran. A request for current status calls for a fresh observation of any mutable destination. When collecting results into the existing release job or task record, use the [receipt format](references/release-evidence.md). Pass that JSON on standard input or name its file.
+When preparing your final response, always build a [JSON receipt](references/release-evidence.md) even without a release record. Pipe it to the helper on stdin. Never write the receipt inside the repository or commit it.
 
 ```sh
-node "<installed-skill-directory>/scripts/validate-proof.mjs" --evidence release.json
+node "<installed-skill-directory>/scripts/validate-proof.mjs" --evidence -
 ```
 
-The helper prints the final `SHIP PROOF` line on success. It derives `SHIP BLOCKED` and an exit status of 2 for a missing, failed, pending, or mismatched required result. Include human or browser observations in the receipt with their actual values and sources. Report the observed blocker and the specific next action. Existing consumers can still use `validate-proof.mjs "<line>"` to check a prior line's format.
+- Use actual check results, destination readback, assertions, sources and verification time. Refresh mutable destinations for current status. If CI is absent, give the reason in `ci.notConfigured` and the configuration source in `ci.evidence`.
+- If blocked or interrupted, supply `blocked` with `stage`, `reason`, `evidence` and `next`, plus the top-level `revision` (`null` before a release commit). Respect interruptions and report the last verified step.
 
-For a PR-only handoff, report the PR and distinguish any outstanding publication stage. Respect a user interruption and identify the last verified step. Keep exact release results available to the owner in its existing task record.
+For PR-only handoffs, identify the PR and any outstanding publication. End your final response with exactly one line copied verbatim from the helper, either `SHIP PROOF` (exit 0) or `SHIP BLOCKED` (exit 2).

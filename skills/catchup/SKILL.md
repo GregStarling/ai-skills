@@ -1,11 +1,11 @@
 ---
 name: catchup
 description: >-
-  Gives a concise, read-only briefing on a repository or project: recent work,
-  current changes, work in flight and the next supported step. Use when the user
-  wants to get reoriented, e.g. "/catchup", "$catchup", "catch me up on this
-  project", "where did we leave off". Do not use for general news summaries or
-  to resume implementation.
+  Gives a read-only project briefing from recent changes, unfinished work and
+  recorded next steps. Use when the user wants to get reoriented, e.g. "where
+  did we leave off?", "what changed on this branch while I was away?", "what's
+  in flight?", "/catchup" or "$catchup". Do not use for general news, starting
+  or resuming implementation, running fresh checks or certifying completion.
 ---
 
 # Catchup
@@ -98,4 +98,4 @@ Separate observations, recorded claims, and inferences. Do not call a build
 verified or shipped merely because a task record says so.
 
 Catchup works without other skills. It may read CTO's ledger but never resumes
-CTO, invokes Ship, or delegates write work as part of a briefing.
+CTO, invokes Ship, or assigns write work as part of a briefing.

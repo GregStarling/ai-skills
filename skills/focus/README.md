@@ -40,9 +40,9 @@ For execution work (code, documents, edits, tasks), follow the Focus skill: keep
 ## Composition
 
 Focus bounds the work while other skills provide their relevant procedures.
-Delegate can supply routing and required independent review; Debug can prove a
-correction; CTO or Checklist can track the requested outcome; Ship can complete
-an authorized release. Their checks still apply within that outcome. No
-companion skill is required, and Focus adds no tracking files or permissions.
+Debug can prove a correction. CTO or Checklist can track the requested outcome.
+Ship can complete an authorized release. Their checks still apply within that
+outcome. No companion skill is required, and Focus adds no tracking files or
+permissions.
 
 [Canonical instructions](SKILL.md)

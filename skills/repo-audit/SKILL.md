@@ -1,6 +1,13 @@
 ---
 name: repo-audit
-description: Review a repository or subsystem for consequential bugs and regressions that its current checks could miss. Use when the user asks for a codebase audit or how to make agent changes safer. A single reported defect, a PR review, or an audit of skill descriptions has a narrower scope.
+description: >-
+  Reviews a repository or subsystem for consequential bugs and regressions
+  that current checks could miss. Ranks findings and recommends checks before
+  any edits. Use when asked "what could go wrong here while tests stay
+  green?", "audit this codebase", "where could automated changes cause silent
+  failures?", "/repo-audit" or "$repo-audit". Do not use for a single reported
+  defect, a pull request review, compatibility of one change, completion
+  checks or auditing skill descriptions.
 ---
 
 # Repo Audit

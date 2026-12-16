@@ -1,17 +1,19 @@
 # Install skills
 
-1000x, Catchup, Checklist, CTO, Delegate, Design Director, Debug, Focus, Orchestrator, Prompt Improve,
+1000x, Catchup, Checklist, CTO, Design Director, Debug, Focus, Orchestrator, Prompt Improve,
 Repo Audit, Ship, Skill Audit, Verify, Spec, and Impact are independent skills. Install any combination. Copy the complete
-folder, including references, metadata and any scripts. None needs the repository's build or Model Governor engine.
-Node.js runs the bundled scripts of 1000x, Catchup, Checklist, CTO, Delegate, Design Director, Ship
+folder, including references, metadata and any scripts. None needs a build or a separate service.
+Node.js runs the bundled scripts of 1000x, Catchup, Checklist, CTO, Design Director, Ship
 and Skill Audit. Debug, Focus, Orchestrator, Prompt Improve, Repo Audit, Verify, Spec, and Impact are instructions only. Ship uses
-the project's existing release tools. Skill Audit's trigger tests need the `claude` CLI. refresh-models is a
-repository maintenance workflow, not a standalone consumer skill.
+the project's existing release tools. Skill Audit's trigger tests need the `claude` CLI.
 
 ## Install from your project
 
 With Node.js 22.20+ LTS or a newer LTS release and npm, run the following command from your project.
-It copies all sixteen skills for Codex and Claude Code.
+It copies all fifteen consumer skills for Codex and Claude Code from the downloaded
+package. Run it outside this library checkout. The initial download needs network
+access or a populated npm cache. The copy step uses no separate repository fetch.
+The full collection includes Verify, which also updates your personal Claude instructions.
 
 ```sh
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
@@ -39,13 +41,29 @@ the file if needed and honors `CLAUDE_CONFIG_DIR` when set.
 
 > When I ask you to check how existing software behaves, invoke the installed `verify` skill with the Skill tool before running the check.
 
-Use `--agent codex` for Codex alone. The underlying Skills CLI is also available for
-file-only installs and listing skills with `npx skills add GregStarling/ai-skills --list`.
-See the [Skills CLI documentation](https://github.com/vercel-labs/skills).
+Use `--agent codex` for Codex alone. Repeat `--agent` for multiple hosts. Omit it
+for both. Use `--global` (or `-g`) to install for your user and `--help` (or `-h`)
+to list supported names and options. Without `--global`, the current directory is
+the project root. Missing host directories are created.
+
+| Host | Project folder | Personal folder |
+| --- | --- | --- |
+| Codex | `.agents/skills/<name>` | `~/.agents/skills/<name>` |
+| Claude Code | `.claude/skills/<name>` | `~/.claude/skills/<name>` |
+
+`CLAUDE_CONFIG_DIR` replaces the personal `~/.claude` directory for both skills
+and `CLAUDE.md`. `CODEX_HOME` does not move the personal `.agents` folder.
+The installer leaves identical copies alone and stops on conflicts. See
+[updates and removal](#update-or-remove) before replacing a folder.
+
+For a file-only install, follow the manual steps below or use the separate
+[Skills CLI](https://github.com/vercel-labs/skills). For example,
+`npx skills add GregStarling/ai-skills --skill cto --agent codex claude-code --copy`
+installs CTO. Only `install-ai-skills` adds the personal Verify instruction.
 
 ## Manual install
 
-Clone once:
+Use a POSIX shell with Git. Clone once:
 
 ```sh
 git clone https://github.com/GregStarling/ai-skills.git
@@ -62,11 +80,12 @@ test ! -e ~/.agents/skills/cto && test ! -L ~/.agents/skills/cto && cp -R skills
 For a fresh personal CTO install in Claude Code:
 
 ```sh
-mkdir -p ~/.claude/skills
-test ! -e ~/.claude/skills/cto && test ! -L ~/.claude/skills/cto && cp -R skills/cto ~/.claude/skills/cto
+claude_skills="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills"
+mkdir -p "$claude_skills"
+test ! -e "$claude_skills/cto" && test ! -L "$claude_skills/cto" && cp -R skills/cto "$claude_skills/cto"
 ```
 
-Replace each `cto` with `1000x`, `catchup`, `checklist`, `delegate`, `design-director`, `debug`,
+Replace each `cto` with `1000x`, `catchup`, `checklist`, `design-director`, `debug`,
 `focus`, `orchestrator`, `prompt-improve`, `repo-audit`, `ship`, `skill-audit`, `verify`, `spec`, or `impact` to install that skill.
 The guards refuse an existing file, folder or symlink; use the update
 procedure below instead of nesting a new copy inside an old installation.
@@ -77,13 +96,16 @@ library checkout: its `skills/` source stays inert.
 
 ## Invoke and check discovery
 
-Start a fresh session. Use `$1000x`, `$catchup`, `$checklist`, `$cto`, `$delegate`, `$design-director`,
+Check that each printed folder contains `SKILL.md` directly inside it, alongside
+the bundled resources. Start a fresh session from the project. Use `$1000x`, `$catchup`, `$checklist`, `$cto`, `$design-director`,
 `$debug`, `$focus`, `$orchestrator`, `$prompt-improve`, `$repo-audit`, `$ship`, `$skill-audit`, `$spec`, `$impact`, or `$verify` in Codex.
 Use the corresponding `/name` invocation in Claude Code.
 For Prompt Improve, follow the name with your draft or explicitly ask to improve it.
 Put `hilltop` before the draft to ask for the most ambitious prompt your goal and constraints allow.
 Reply `run` to the finished prompt's invitation to execute it in the same chat.
 Skill Audit runs only when invoked by name. Install `skill-audit` to use its `retro` and `outcomes` modes (for example, `$skill-audit retro` or `/skill-audit outcomes`).
+If you set `CLAUDE_CONFIG_DIR`, give Skill Audit the full path of that directory’s
+`skills` folder explicitly. Its default inventory checks `~/.claude/skills`.
 Codex also exposes skills through its skill selector. Keep Claude
 project settings enabled for project-scope discovery. A personal Claude skill
 with the same name takes precedence over a project copy; update or remove the
@@ -133,14 +155,45 @@ See the [skill overview](../skills/design-director/README.md#source-and-migratio
 
 ## Update or remove
 
-For CLI-managed installs, use `npx skills update` and `npx skills remove` as
-appropriate for the installation scope; consult their help for targeting agents.
-For manual installs, pull the repository, move the entire old installed folder
-to a backup outside any skill-discovery directory, then copy the new complete
-folder. Do not merge old and new files. Local edits belong in your backup.
+**Bundled installer.** Rerun the same command to update. Each installed skill
+is overwritten with the downloaded version, and the installer reports `Updated`
+for each one it replaced. Keep the original host and scope flags. For example,
+to update only the project Codex copy of CTO, run
 
-To remove a manual install, remove only that installed skill folder or link.
+```sh
+npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --agent codex cto
+```
+
+Updating deletes local changes and obsolete files in each selected skill, so
+back up any edits you want to keep first. Omitting names selects all fifteen. The installer refuses a linked host or skills
+directory, a linked target, a non-directory target, or a folder without a regular
+`SKILL.md`. Move the conflicting item aside after reviewing it. For a linked
+personal Claude directory, set `CLAUDE_CONFIG_DIR` to the real directory.
+
+**Retired skills.** Every install, including a named install, checks for
+`delegate` and `refresh-models` in the selected hosts and scope. Back up any
+local edits first. The installer removes each entire folder only if it is a real
+directory with a regular `SKILL.md` whose frontmatter name matches the folder.
+It warns and keeps ambiguous entries, including links. Run separately in each
+project and with `--global` to clean up both scopes.
+
+Remove the “Delegate routing (test period)” block from `CLAUDE.md`, any Codex
+`UserPromptSubmit` hook running `scripts/audit-context.mjs` from that folder,
+and stale helper paths in `AGENTS.md` or other instructions if present.
+Cleanup leaves those files alone. The separate Verify instruction described
+above still applies when installing Verify for Claude Code.
+
+**Manual copies.** Pull the repository, move the entire old installed folder to
+a backup outside discovery directories, then copy the new complete folder.
+
+**Removal.** For bundled and manual copies, remove just the selected skill folder
+from each intended host and scope in the table above. The bundled installer has
+no uninstall command and leaves Skills CLI lockfiles alone.
+
+**Skills CLI installs.** For copies tracked by the separate Skills CLI, including
+older installer versions that wrote Skills CLI lockfiles, use `npx skills update`
+and `npx skills remove` with that tool’s scope and agent options. Back up local
+edits first. Avoid managing the same copy with both tools.
+
 Removing CTO does not delete a project's execution ledger. If you retire Verify from all
 Claude projects, you can remove its instruction from your personal `CLAUDE.md`.
-
-[Delegate maintainer activation and measurement notes](delegate-install.md)

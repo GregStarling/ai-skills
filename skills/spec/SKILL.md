@@ -1,11 +1,14 @@
 ---
 name: spec
 description: >-
-  Turn a conversation or settled requirements into a CTO-ready draft specification
-  in chat. Use for /spec, $spec, or a request to turn the discussion into a spec.
-  Do not use for rewriting a supplied prompt, executing a plan, or ordinary code edits.
-  If commands are expressly forbidden, draft from the conversation without shell-based
-  skill or source loading; mark unread sources uninspected.
+  Turns settled requirements or a conversation into a draft specification for
+  implementation with scope, acceptance criteria and open questions. Use when
+  asked to "turn our decisions into a build brief", "turn our discussion into
+  a spec", "/spec" or "$spec". Drafts in chat unless asked to save. If
+  commands are forbidden, draft from the conversation without shell-based
+  skill or source loading and mark unread sources uninspected. Do not use for
+  rewriting a supplied prompt, listing acceptance checks alone or executing a
+  plan.
 ---
 
 # Spec

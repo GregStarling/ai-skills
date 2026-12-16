@@ -1,57 +1,32 @@
 {
-  "name": "model-governor",
+  "name": "ai-skills",
   "version": "1.0.0",
-  "description": "Local evidence-governed model qualification, native delegation, and portable skills.",
+  "description": "Portable skills for Codex and Claude Code.",
   "type": "module",
   "private": true,
   "bin": {
-    "model-governor": "./dist/cli/index.js",
     "install-ai-skills": "./bin/install-ai-skills.mjs"
   },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    },
-    "./cli": {
-      "types": "./dist/cli/index.d.ts",
-      "import": "./dist/cli/index.js"
-    }
-  },
   "files": [
-    "dist",
-    "policy",
-    "schemas",
     "skills",
     "docs",
-    "fixtures/harvested",
     "bin"
   ],
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run --maxWorkers=3",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "build": "node --input-type=module -e \"import { rmSync } from 'node:fs'; rmSync('dist', { recursive: true, force: true });\" && tsc -p tsconfig.build.json",
-    "verify:v1": "node scripts/verify/v1.mjs",
-    "verify:v1:live": "node scripts/verify/v1-live.mjs",
-    "governor": "npm run --silent build && node dist/cli/index.js"
+    "build": "tsc -p tsconfig.build.json"
   },
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
   },
   "dependencies": {
-    "@iarna/toml": "^2.2.5",
     "proper-lockfile": "4.1.2",
-    "yaml": "^2.9.0",
-    "zod": "^4.6.1"
+    "yaml": "^2.9.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.2",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0"
-  },
-  "optionalDependencies": {
-    "skills": "1.10.1"
   }
 }

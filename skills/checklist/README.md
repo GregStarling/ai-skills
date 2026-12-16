@@ -33,12 +33,17 @@ Choose a mode in the request:
 | **AUDIT** | An independent completeness audit of existing work, without code changes unless you authorize them |
 | **PLAN** | The checklist and completion contract, without implementation |
 
-The checklist lives at `.checklists/<task-id>.md` with the request, the
+By default the checklist lives at `.checklists/<task-id>.md` with the request, the
 definition of complete, items, decisions, a pre-mortem, exclusions, an
 append-only change log, verification, close-out and a resume point. A later
 session reads it and reconciles it with the code before continuing. Checklist
 does not run in the background and cannot bypass permissions; invoke it again
 to resume.
+
+When you limit which paths may change or forbid extra files or cleanup, the
+checklist, history and review stay under `.checklists/` in the worktree's Git
+directory. They stay local to that worktree. Read-only requests and restricted
+edits without a writable Git directory use chat instead.
 
 ## What it refuses to do
 
@@ -83,7 +88,6 @@ Checklist needs no other skill. When they are installed:
 
 - **CTO** can use the checklist as its single item record and reuse a qualifying
   independent close-out.
-- **Delegate** routes the work and sets the required review.
 - **Debug** supplies the regression evidence for defect items.
 - **Ship** supplies the release proof for `[release]` items.
 

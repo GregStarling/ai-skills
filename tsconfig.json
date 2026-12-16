@@ -23,10 +23,8 @@
     "allowSyntheticDefaultImports": true
   },
   "include": [
-    "src/**/*.ts",
     "vitest.config.ts",
-    "test/**/*.ts",
-    "tests/**/*.ts"
+    "test/**/*.ts"
   ],
   "exclude": [
     "dist",

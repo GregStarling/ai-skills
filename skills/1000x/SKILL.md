@@ -1,10 +1,13 @@
 ---
 name: 1000x
 description: >-
-  Creates a repository-specific Gauntlet Loop prompt, runs it on request, or
-  resumes a saved campaign. Use for "$1000x", "/1000x", or a request to design
-  a 1000x Gauntlet for a project. Do not use for ordinary feature work, repo
-  audits, prompt rewrites, or a passing mention of a multiplier.
+  Creates a repository-specific Gauntlet Loop prompt for repeated improvement
+  trials against a measured baseline. Use for "design a gauntlet for this
+  project", "start the improvement trials from the saved prompt", "resume our
+  gauntlet from the scoreboard", "/1000x" or "$1000x". Starts or resumes work
+  only on explicit request. Do not use for a routine feature, repository
+  audit, prompt rewrite, ordinary project update or passing mention of a
+  multiplier.
 ---
 
 # 1000x

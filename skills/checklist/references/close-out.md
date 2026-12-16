@@ -37,10 +37,10 @@ Withhold at first:
 
 Ask the reviewer to identify the necessary behaviors, important failure cases,
 integration requirements and acceptance criteria independently. It must record
-that inventory before it sees the checklist. Persist it in
-`.checklists/<task-id>.review.md` (or the reviewer's own durable file) so that a
-later session can inspect it; a reply that disappears with the session is not
-a record. Put that location in the Close-Out `Inventory` field.
+that inventory before it sees the checklist. Save it as `<task-id>.review.md`
+beside the checklist. For unrestricted edits the reviewer's own durable file
+also works. For a chat-only record, keep the inventory in chat too. Put that
+location in the Close-Out `Inventory` field.
 
 **Without independent review capability,** do a distinct adversarial
 self-review:
