@@ -28,7 +28,7 @@ Track the actual merged or published revision. Match required CI to the revision
 - For a **package or artifact**, confirm the registry, channel, version, and provenance or digest. Exercise the published artifact from an isolated consumer.
 - For a **repository release**, confirm integration at the requested remote ref and exercise the published change. An installable skill calls for a consumer install check, and rendered documentation calls for inspecting the delivered result.
 
-Reuse a valid check against the same inputs, environment, and affected behavior. Verify can supply a project-owned command. Delegate's required independent review still applies. Give CTO, Checklist, or the existing release record a reference to the same evidence. A passing local check alone cannot establish an external release.
+Reuse a valid check against the same inputs, environment, and affected behavior. Verify can supply a project-owned command. Preserve any required independent review. Give CTO, Checklist, or the existing release record a reference to the same evidence. A passing local check alone cannot establish an external release.
 
 ## Report from release evidence
 

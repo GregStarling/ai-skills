@@ -39,7 +39,7 @@ Once you have enough information to complete the task correctly and safely,
 stop investigating and execute. More context, a cleaner architecture, or an
 interesting uncertainty is not by itself a reason to keep searching.
 
-Run parallel investigations or delegate only when it shortens the path to the
+Run parallel investigations or assign work only when it shortens the path to the
 result or provides a necessary independent check. Keep each assignment within
 the same scope and stop it when its contribution is complete.
 

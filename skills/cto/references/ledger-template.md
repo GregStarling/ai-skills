@@ -7,7 +7,7 @@ Started:
 Last updated:
 Delivery destination and authorization:
 Companion skills / available capabilities:
-Routing assignment ID / origin / risk / review requirement:
+Risk / review requirement:
 
 ## Definition of Shipped
 - [ ] Observable acceptance criterion — verification method

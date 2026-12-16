@@ -98,4 +98,4 @@ Separate observations, recorded claims, and inferences. Do not call a build
 verified or shipped merely because a task record says so.
 
 Catchup works without other skills. It may read CTO's ledger but never resumes
-CTO, invokes Ship, or delegates write work as part of a briefing.
+CTO, invokes Ship, or assigns write work as part of a briefing.

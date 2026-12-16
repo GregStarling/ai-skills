@@ -62,6 +62,6 @@ Use the generated counts, IDs and status. Fill any remaining evidence or next-ac
 
 When CTO owns the build, use this checklist as its active item record. Keep the destination, dependencies, decisions and evidence alongside the requirements. CTO derives counts and completion state from the checklist validator. If adopting a checklist mid-build, reconcile outstanding items and earlier evidence once and link the prior ledger to the active record.
 
-One blind close-out can also satisfy CTO or Delegate review when its independent reviewer, artifact, scope and verdict meet every applicable requirement. Record that review once and reopen it when the applicable policy requires a fresh review. An explicitly required independent review remains open until performed.
+One blind close-out can also satisfy CTO review when its independent reviewer, artifact, scope and verdict meet every applicable requirement. Record that review once and reopen it when the applicable policy requires a fresh review. An explicitly required independent review remains open until performed.
 
 Use Verify's evidence for the exact flow and environment it exercised, Debug's before-and-after results for a repaired defect, and Ship's published-destination proof for authorized release items. Each can supply evidence without creating a second tracker.

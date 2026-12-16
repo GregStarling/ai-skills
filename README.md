@@ -20,15 +20,11 @@ CTO uses your answer to build the tool in the same chat. It can then call
 **Verify** to run it on sample orders and check that only fully paid orders
 waiting to ship appear in the list.
 
-In a fresh-repo test, Codex (GPT-6.2 Astra) and Claude Code (Opus 5.5) each used
-CTO, Delegate, Impact, and Verify to complete a build request that named no
-skills. [See the prompt, skill calls, and test results](docs/evidence/cto-fresh-repo-tests/RESULTS.md).
-
 [Install CTO](#install-one-skill-or-the-whole-collection)
 
 ## The skill collection
 
-Each of the sixteen skills can be installed on its own.
+Each of the fifteen skills can be installed on its own.
 
 | Skill | What you hand off | What you get back |
 | --- | --- | --- |
@@ -36,7 +32,6 @@ Each of the sixteen skills can be installed on its own.
 | [**Catchup**](skills/catchup/) | “Bring me up to speed.” | A concise briefing on current work, unfinished changes, and the next supported step. |
 | [**Checklist**](skills/checklist/) | “Prove this is actually done.” | A falsifiable checklist, evidence for every item, and a blind review that tries to prove the work incomplete. |
 | [**CTO**](skills/cto/) | “This is what I want to build…” or “Take this plan through completion.” | Implementation and evidence against the agreed outcome, with a durable record for longer work. |
-| [**Delegate**](skills/delegate/) | “Give this work the reasoning it needs.” | Economical coordination, stronger reasoning where warranted, and required independent review. |
 | [**Design Director**](skills/design-director/) | “Give this interface a direction.” | Design decisions grounded in product evidence, with explicit unknowns and verification criteria. |
 | [**Debug**](skills/debug/) | “Find the cause and prove the fix.” | A faithful reproduction, a scoped correction, and regression evidence. |
 | [**Focus**](skills/focus/) | “Complete this request and stop.” | Scoped execution, proportionate verification, and brief notes about material adjacent findings. |
@@ -50,7 +45,7 @@ Each of the sixteen skills can be installed on its own.
 | [**Skill Audit**](skills/skill-audit/) | “Check this new skill, or all of them.” | Lint and approved fixes, collisions and name clashes against every installed skill, and before/after trigger results. |
 
 With Node.js 22.20+ LTS or a newer LTS and npm, run this from your project root
-to install all sixteen skills for Codex and Claude Code. This also adds Verify’s
+to install all fifteen skills for Codex and Claude Code. This also adds Verify’s
 instruction to your personal `CLAUDE.md` if missing. See [paths and the exact instruction](docs/install.md#install-from-your-project).
 
 ```sh
@@ -150,38 +145,6 @@ Requested release steps remain part of completion when
 authorized; external blockers remain visible.
 
 [Explore CTO →](skills/cto/)
-
-## Delegate: Put Stronger Reasoning Where It Matters.
-
-A routine edit, an architecture decision, and an unexplained production failure
-need different kinds of attention. Delegate keeps a capable, economical
-coordinator on routine work and brings in frontier reasoning for plans,
-consequential decisions, and difficult diagnosis.
-
-Execution and review are separate decisions. Medium-risk and higher implemented
-behavior requires fresh independent review. Low-risk work gets direct checks and
-a stable audit sample. Hard-bug fixes and consequential decisions retain their
-review requirements through handoffs and repairs.
-
-For ordinary source research and specified low-risk edits, Codex can use a
-trusted hook or task runner to supply the 10% audit decision. An unsampled task
-then proceeds directly. Sampled work, missing assignment data, and Claude Code
-use the full intake check. Across 16 runs on two real repository tasks, both
-workflows produced correct results. Codex used 20 model tool calls versus 28
-with full intake. Claude needed an extra call on each research run.
-[Trial results](docs/evidence/delegate-light-intake/RESULTS.md) · [Codex hook setup](skills/delegate/hosts/codex.md#helper-inputs)
-
-**A review finding goes back into the work.** Reviewers return PASS, REPAIR, or
-BLOCKED, and corrections get verified before acceptance. Models and tools depend
-on what the host actually provides; the skill does not change saved settings or
-claim measured savings from the conversation.
-
-```text
-Use Delegate to implement this change. Route the consequential decisions and
-satisfy the required review before calling it complete.
-```
-
-[Explore Delegate →](skills/delegate/) · [Routing and architecture](docs/delegate.md)
 
 ## Design Director: Give Every Design Choice a Reason.
 
@@ -332,7 +295,7 @@ On Codex use `$skill-audit retro` or `$skill-audit outcomes`. Both modes are exp
 
 ## Choose the Job. Combine the Skills When It Helps.
 
-You do not need all sixteen for every task. Catchup can brief you without starting
+You do not need all fifteen for every task. Catchup can brief you without starting
 a build. Checklist can audit finished work without changing it. Debug can resolve
 a defect without releasing it. Ship can publish completed work without requiring
 a CTO plan.
@@ -345,7 +308,6 @@ For a larger project, their responsibilities fit together:
 | Establish the current state before resuming | Catchup |
 | Define what complete means and hold the work to evidence | Checklist |
 | Own scope, dependencies, integration, and final acceptance | CTO |
-| Route reasoning, escalation, and required review throughout the work | Delegate |
 | Ground interface decisions and design verification in product evidence | Design Director |
 | Investigate failures and prove scoped corrections | Debug |
 | Keep execution within the request and stop when it is complete | Focus |
@@ -382,10 +344,10 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 # A selection
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills catchup debug ship
 
-# All sixteen in this project
+# All fifteen in this project
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
 
-# All sixteen for your Codex and Claude Code sessions across projects
+# All fifteen for your Codex and Claude Code sessions across projects
 npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --global
 ```
 
@@ -395,7 +357,6 @@ npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.g
 | Catchup | `catchup` | `$catchup` | `/catchup` |
 | Checklist | `checklist` | `$checklist` | `/checklist` |
 | CTO | `cto` | `$cto` | `/cto` |
-| Delegate | `delegate` | `$delegate` | `/delegate` |
 | Design Director | `design-director` | `$design-director` | `/design-director` |
 | Debug | `debug` | `$debug` | `/debug` |
 | Focus | `focus` | `$focus` | `/focus` |
@@ -416,7 +377,7 @@ Installing Verify for Claude Code also adds its invocation instruction to your p
 To update, rerun the same command: earlier installs are overwritten with the new version,
 including any local edits, and identical copies are left in place. [Update details](docs/install.md#update-or-remove).
 
-Node.js runs the installer, the 1000x campaign record helper, Delegate's review helper, the Checklist, Design
+Node.js runs the installer, the 1000x campaign record helper, the Checklist, Design
 Director and CTO ledger validators, Catchup's read-only Git snapshot, Ship's
 release scan and receipt-based proof, and Skill Audit's lint, inventory and trigger tests.
 Debug, Focus, Orchestrator, Prompt Improve, Repo Audit, Verify, Spec, and Impact are instructions only. Consumer skills
@@ -430,6 +391,11 @@ after their host closes. Reinvoke
 CTO or Checklist in the same project to resume from its ledger or checklist.
 
 [Manual installation, updates, and removal →](docs/install.md)
+
+## Retired: Delegate and refresh-models
+
+The installer removes matching old copies in the selected hosts and scope,
+even when installing one skill. [Review old instructions and hooks](docs/install.md#update-or-remove).
 
 ## Bringing Your Existing Skills Across
 
@@ -459,12 +425,11 @@ checks.
 A 12-session pilot didn't establish a benefit from shortening Debug's
 instructions, so we kept them. [Debug pilot results](docs/evidence/agent-capabilities/outcomes/decision.md)
 
-These are bounded checks. Simulated provider cases and synthetic contract
-fixtures do not prove production behavior or design quality for every project.
+These are bounded checks. Historical exercises describe the versions tested.
 The records keep those limits explicit:
 
-- [Original collection installation and discovery report](docs/skills-collection.md)
-- [Delegate validation history](docs/validation-status.md)
+- [Collection installation and discovery checks](docs/skills-collection.md)
+- [Skill inventory and folder digests](docs/validation-status.md)
 - [Catchup and Debug exercises](docs/catchup-debug.md)
 - [Ship release exercise](docs/ship-skill.md)
 - [Design Director import and contract checks](docs/design-director-import.md)
@@ -479,19 +444,12 @@ Add `skills/<name>/SKILL.md` with `name` and `description` frontmatter and only
 the resources it needs. Include a short README if the skill needs an overview
 beyond the catalog. Keep consumer references inside the skill folder and
 installation paths out of portable behavior. Add the skill to the
-catalog and install table, then run `node scripts/verify/skills.mjs` after
-`npm ci`; it includes Skill Audit's lint. Consumer skills are checked from isolated copies; no central
-registration file is needed.
+catalog, install table, [install guide](docs/install.md) and
+[validation index](docs/validation-status.md). Keep the library checkout inert.
+Use disposable installations to exercise the skills.
 
-Keep this library checkout inert by installing into your own projects or
-personal directory. [refresh-models](skills/refresh-models/SKILL.md) is a maintainer
-workflow for Delegate's routing pack. Model Governor, policy, fixtures, and
-evaluation history remain maintainer tooling, separate from the sixteen consumer
-skills above.
-
-Repository checks: `npm test`, `npm run typecheck`, `npm run build`, and
-`node scripts/verify/skills.mjs`.
-
-[Maintainer activation and measurement notes](docs/delegate-install.md)
+After `npm ci`, run `npm test`, `npm run typecheck`, `npm run build` and
+`node scripts/verify/skills.mjs`. The build compiles the TypeScript tests.
+The verifier checks isolated copies and runs Skill Audit's lint.
 
 </details>

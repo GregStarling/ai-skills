@@ -42,6 +42,6 @@ probe result or proposed command, unverified consumers/environment behavior and
 any material finding. Feed this evidence into the existing review record when
 one exists; do not create another tracker. A narrow passing probe never proves
 all affected flows safe or substitutes for required fresh independent review.
-Delegate retains routing and required review, Debug owns demonstrated bug repair,
-and Verify can supply valid flow evidence when installed. All are optional;
-missing required independent review remains an explicit limit.
+Debug owns demonstrated bug repair,
+and Verify can supply valid flow evidence when installed. Both are optional.
+Missing required independent review remains an explicit limit.

@@ -88,7 +88,6 @@ Checklist needs no other skill. When they are installed:
 
 - **CTO** can use the checklist as its single item record and reuse a qualifying
   independent close-out.
-- **Delegate** routes the work and sets the required review.
 - **Debug** supplies the regression evidence for defect items.
 - **Ship** supplies the release proof for `[release]` items.
 

@@ -26,13 +26,13 @@ Keep each original requirement, its acceptance evidence, consequential correctio
 
 Use the installed skill that owns a needed result when its activation conditions fit. Spec can capture a settled handoff, Checklist can track requirements that might get lost, Debug can establish the cause of a failure, Impact can exercise old callers or data, and Verify can prove a flow at its real entrypoint. Use the relevant evidence already available. The build can proceed directly when a helper is absent.
 
-Apply Delegate's current routing and review policy when available, subject to the user's model choices and opt-outs. Preserve review obligations across handoffs and repairs. Without Delegate, use fresh independent review for material behavior changes when supported. A required reviewer who is unavailable leaves the work open. CTO owns integration and final acceptance.
+Respect the user's model choices and opt-outs. Preserve review obligations across handoffs and repairs. Use fresh independent review for material behavior changes when supported. A required reviewer who is unavailable leaves the work open. CTO owns integration and final acceptance.
 
 Exercise the behavior callers rely on, including the relevant failure path or compatibility boundary. During implementation review, ask “What could we remove, and which caller-visible behavior must still pass if we do?” Recheck that behavior after a simplification. On a repeated failure without new evidence, change the diagnostic approach or follow the [escalation guide](references/escalation.md) within the current model policy. Continue independent work while resolving a blocker.
 
 ## Acceptance and reporting
 
-Compare the delivered result and its evidence with the original request. For complex builds, use the [final review guide](references/final-review.md) to investigate material gaps. One current independent review covers CTO, Checklist, and Delegate when it meets all applicable conditions, including reviewer independence, blind discovery when required, artifact identity and scope. A subsequent material change reopens the affected verification and review under the applicable policy. Include Ship's verification at the released destination when publication is authorized.
+Compare the delivered result and its evidence with the original request. For complex builds, use the [final review guide](references/final-review.md) to investigate material gaps. One current independent review covers CTO and Checklist when it meets all applicable conditions, including reviewer independence, blind discovery when required, artifact identity and scope. A subsequent material change reopens the affected verification and review under the applicable policy. Include Ship's verification at the released destination when publication is authorized.
 
 For a standalone CTO ledger, run the existing completion check at handoff or delivery:
 

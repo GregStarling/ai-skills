@@ -28,8 +28,7 @@ ownership of acceptance. Do not invent production work for a local-only plan.
 
 A fresh reviewer receives original requirements, final artifact paths/diff,
 checks and results, and constraints, without the executor's persuasive transcript.
-Require evidence-backed findings and a verdict. Follow delegate's review tier
-when available. Inspect actual artifacts rather than trusting summaries.
+Require evidence-backed findings and a verdict. Inspect the actual artifacts.
 
 For material findings, reopen/create an item, fix, verify, and repeat the affected
 reviews. Confirm no technical blockers, incomplete criteria, required reviews,

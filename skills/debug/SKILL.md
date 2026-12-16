@@ -98,9 +98,6 @@ or capability, report the exact limit and preserve a usable handoff.
 
 Discover available companion skills and follow their actual instructions:
 
-- **Delegate** owns routing, escalation, and required independent review. Preserve
-  its assignment identity, origin, and review requirements through repairs;
-  renaming work as a routine fix does not remove hard-bug review.
 - **Verify**, when available, helps discover a suitable project-owned flow command.
   Reuse current command evidence for the same inputs, relevant source state and
   environment; retain Debug's faithful before/after cause proof and affected
