@@ -15,19 +15,21 @@ description: >-
 
 Define observable acceptance criteria from the request, preserve later corrections, and show which criteria the delivered work actually satisfies. The checklist is the task's item record and handoff.
 
-## Choose the requested mode
+## Default to BUILD
 
-- **BUILD** — implement within the user's scope and verify the required outcomes.
-- **AUDIT** — inspect the existing result. Record demonstrated gaps as open items with the failure evidence. The audit can finish with open items. Implementing fixes requires the user's authorization.
-- **PLAN** — deliver the acceptance checklist. Implementation stays open.
+A bare `/checklist` or `$checklist` after discussion is the go-ahead to BUILD and overrides an earlier "don't start yet".
 
-Give an explicitly read-only request its record in chat. When the user specifies which files or paths to change or forbids extra files or cleanup, leave no working-tree changes outside that scope. Keep the checklist at `$(git rev-parse --absolute-git-dir)/.checklists/<task-id>.md` with its history and review inventory alongside it. Use chat if that location is unavailable or disallowed. Never widen the scope or an acceptance criterion to allow your own artifacts.
+- **BUILD** — your first message, before any tool call, is the checklist in chat, even if you summarized a plan earlier: one compact line per item with ID, outcome and check, then each superseded requirement marked superseded. Save it to the record. Then implement within scope and verify in the same turn without waiting for approval. Ask only if a missing decision blocks progress.
+- **AUDIT** — only when asked to check existing work. Record gaps as open items with failure evidence. The audit can finish with open items. Fixes require authorization.
+- **PLAN** — only when the user asks for the checklist without implementation ("just the checklist", "plan only", "don't build").
+
+Give an explicitly read-only request its record in chat. When the user specifies which files or paths to change or forbids extra files or cleanup, leave no working-tree changes outside that scope. Keep the checklist at `$(git rev-parse --absolute-git-dir)/.checklists/<task-id>.md` with its history and review inventory alongside it. Use chat only if that location is unavailable or disallowed. Never widen the scope or an acceptance criterion to allow your own artifacts.
 
 For other requests, use the project's established record if it supports the checklist format. Otherwise use `.checklists/<task-id>.md`. Only the user can waive a required outcome, authorize publication, or widen the scope.
 
 ## Define and preserve requirements
 
-Trace each explicit requirement to its source. Add an implied item when leaving it out would make the requested result incomplete, defective, or unusable. Use the actual callers, users, delivery environment, and credible failure cases to decide what matters. The [discovery guide](references/discovery.md) offers questions for an unfamiliar or complex task. Record material failure scenarios and the checks that cover them. A straightforward task can have none.
+Trace each explicit requirement to its source. Mark superseded requirements as such in the Change Log or Exclusions and omit them from Items. Add an implied item when leaving it out would make the requested result incomplete, defective, or unusable. Use the actual callers, users, delivery environment, and credible failure cases to decide what matters. The [discovery guide](references/discovery.md) offers questions for an unfamiliar or complex task. Record material failure scenarios and the checks that cover them. A straightforward task can have none.
 
 For a small, straightforward BUILD, skip the references. Use these `##` headings in order — Request (quote the user, include constraints and revision), Definition of Complete, Items, Decisions, Pre-Mortem, Exclusions, Change Log, Verification, Close-Out, Resume. Under Items repeat this pattern with stable IDs.
 
@@ -71,7 +73,7 @@ Check your working-tree changes, including untracked files, against the original
 - **CHECKLIST OPEN** identifies actionable or unverified work.
 - **CHECKLIST BLOCKED** identifies the genuine external dependency that prevents all remaining progress.
 
-Use the generated status line. In the final report, put each check's exact command and observed result beside the item it proves. Fill remaining evidence or next-action fields. Keep findings, corrections and the next action in the record.
+End the final report with the validator's status line, copied verbatim. Without a passing close-out, the result is not VERIFIED COMPLETE. In the final report, put each check's exact command and observed result beside the item it proves. Fill remaining evidence or next-action fields. Keep findings, corrections and the next action in the record.
 
 ## Working with other skills
 
