@@ -220,10 +220,17 @@ verify the export, and stop when the requested result is complete.
 Ask explicitly to improve a draft you want to run later. Prompt Improve carries
 forward decisions from your conversation and, when needed, reads the relevant
 part of a project or document. It can add a concrete way to check success
-while preserving your voice and scope. If a consequential choice remains
-open, you get one focused question. A draft that already works comes back
-verbatim. Once the prompt is ready, you can copy it, ask for another edit,
-or reply `run` in the same chat to execute the latest version.
+while preserving your voice and scope. Describe what you want in plain words:
+where an established term, pattern or method from the relevant fields would
+say it more precisely, the rewrite uses it, without adding requirements you
+did not set. Start with `hilltop` (for example
+`/prompt-improve hilltop <draft>`) for the most ambitious prompt your goal and
+constraints allow: it questions assumptions, considers fundamentally different
+approaches and finds the practical limit, without widening scope, authority,
+spending, risk or resource use, and removals come back as proposals for you
+to approve. If a consequential choice remains open, you get one focused
+question. A draft that already works comes back verbatim. Once the prompt is ready, you can copy it, ask for
+another edit, or reply `run` in the same chat to execute the latest version.
 
 To use it across projects, install `prompt-improve` with `--global` or follow the [manual steps](docs/install.md#manual-install).
 Replace `<draft>` with your text in the agent's input.

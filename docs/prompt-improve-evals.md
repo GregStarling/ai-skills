@@ -79,6 +79,204 @@ excluded a cart trial that directed the executor to edit and Git trials with
 a local-path remote. The reported runs use the corrected fixtures and neutral
 downstream framing throughout.
 
+## Domain translation and Hilltop, December 15, 2026
+
+The skill now restates plain-language intent in the terms an experienced
+practitioner would use. The `hilltop` modifier asks for the most ambitious
+prompt the user's goal and constraints allow. An automatic version was
+measured and removed; see the results below. The Hilltop cases check that
+the modifier engages on an open improvement request and keeps an explicit
+resource constraint, that the same request without it gets no full-strength
+ambition, that an exact instruction under the modifier stays verbatim,
+that "Hilltop Bakery" stays a name, and that no multiple such as 10x or
+outside evidence is invented.
+[The translation cases](evidence/prompt-improve-translation/cases.json)
+cover missing vocabulary, multidisciplinary and subjective requests,
+ambitious targets, ambiguous terms, simple drafts that must come back
+verbatim, an expert draft that must survive intact within a word cap,
+explicit constraints, invented requirements, the user's voice, and two
+regression cases from the November fixtures. An optional `teach` mode that
+explained introduced terms was drafted and removed to keep every
+invocation's token cost down.
+
+[The grader](../scripts/verify/prompt-improve-translation.mjs) is deterministic.
+It checks exact verbatim returns, preserved user tokens, accepted term sets
+(any listed alternative passes), forbidden technologies and weakened targets,
+numbers absent from the draft or context, a word cap, an appended glossary
+or first-person commentary about the rewrite, the run invitation, a single
+clarification question, directed removals without approval wording, and
+read-only tool use. Shell commands pass only as pipelines of a short list of
+inspection programs and read-only Git metadata commands, with no output
+redirection, command or process substitution, or helper programs. `npm test` runs it against
+synthetic good and bad responses. That proves the grader's mechanics, not the
+skill's behavior.
+
+The grader has known blind spots. It misses spelled-out numbers and cannot
+tell whether a clarifying question keeps the task fixed. Term matches show
+that a concept appears, not that it is used well. The strong regression case
+runs without the November fixture's unrelated notes, so it does not retest
+that the rewrite skips them. Prompt-text-only, revision and `run` behavior
+are covered only by the same-chat sequences below.
+
+To measure behavior, run each skill version on the same cases in fresh,
+isolated sessions, then grade the saved responses:
+
+```sh
+node scripts/verify/prompt-improve-translation.mjs run --skill <skill-folder> --arm candidate --out candidate.json
+node scripts/verify/prompt-improve-translation.mjs run --host codex --skill <skill-folder> --arm codex_candidate --out codex.json
+node scripts/verify/prompt-improve-translation.mjs grade candidate.json
+```
+
+`run` starts one Claude Code session per case (two for context cases), or one
+ephemeral, read-only Codex session per case. A Codex session gets a temporary
+home that holds only the given skill and a temporary Codex home with an empty
+configuration and a link to your sign-in, so your personal instructions,
+skills, memories, hooks and MCP servers do not load. The read-only sandbox can
+still read the rest of the disk. If Codex refreshes the sign-in during a run
+by replacing the linked file, the new token is deleted with the temporary
+folder, and Codex may then need a fresh sign-in. An ephemeral Codex run
+cannot replay a prior turn, so it skips the two context cases. `run` rejects an unrecognized or
+repeated argument, an unknown case, an invalid effort and a missing Codex
+sign-in before starting a session. Either way it spends model usage. Run it
+only with approval. Term sets are evidence of translation, not proof of
+quality: also read the prompts for proportionality, voice, and whether an
+inferred pattern stayed a suggestion.
+
+### Results for December 15, 2026
+
+Claude Code 2.1.348 ran Claude Sonnet 5.5 at medium effort, one isolated
+session per case and arm. The baseline is the skill at commit 7aaa4c6.
+
+All arms were regraded with the final grader. Expectations changed after
+reading responses: read-only shell searches (including `echo`) are accepted,
+the invitation may quote `run` and text after it counts as a note, directed
+removals need approval wording while a removal word in a sentence that opens
+with a prohibition, or directly after a hedge such as "can be" or
+"consider", does not, and the expert case accepts the draft plus additions
+within 80 words. The coupling and real-time cases were briefly made to require
+a question, then restored to accept a question or a scoped,
+technology-neutral prompt, because the brief that introduced translation
+shows this coupling draft translated rather than questioned. Medians are
+true medians over prompts, not questions, with any surrounding code fence
+removed as the grader does.
+
+| Arm | All its cases | 15 shared cases | Median prompt words (shared) |
+| --- | ---: | ---: | ---: |
+| Baseline | 12/21 | 9/15 | 56.5 |
+| Translation only | 14/15 | 14/15 | 88 |
+| Automatic Hilltop, first draft | 8/18 | 7/15 | 123 |
+| Automatic Hilltop, tightened | 13/18 | 10/15 | 96.5 |
+| Automatic Hilltop, repaired | 15/19 | 11/15 | 103 |
+| `hilltop` modifier, before trims | 14/20 | 12/15 | 88.5 |
+| `hilltop` modifier, after trims (first PR version) | 18/21 | 14/15 | 94.5 |
+| Name terms even when the plain wording is clear | 15/21 | 12/15 | 109.5 |
+| Name terms in place of wording | 17/21 | 13/15 | 75.5 |
+| Current: as above, scoped to the wording the term names | 17/21 | 12/15 | 86.5 |
+
+A second full run of three texts, launched by mistake when a misquoted
+argument sent intended Codex runs to Claude Code, gave the baseline 12/21
+(9/15, median 59), the first PR version 15/21 (11/15, median 93) and the
+current text 16/21 (12/15, median 82). The first PR version and the current
+text are within run-to-run variation of each other on Claude Code.
+
+Translation named the established concept in plain-language cases where the
+baseline mostly restated the draft: perceived performance, visual hierarchy
+and whitespace, profiling, findability and information architecture. In the
+first runs every arm returned the simple and strong prompts verbatim, except
+the baseline on the `hilltop` exact-instruction case, which has no modifier
+and kept the word `hilltop`. In the second runs the baseline and the first PR
+version asked which page `#FFFFFF` was for, and the current text asked the
+same about the `hilltop` exact instruction. Every arm asked one question for
+the undecided migration and used only read-only tools; one second-run session
+of the first PR version used a `cd` the grader does not accept. Every arm
+added safeguards to the expert idempotency prompt; the baseline stayed within
+80 words in both runs, the first PR version in one of two, and the current
+text in neither. In their first runs, the first PR version and the current
+text each asked which page the slow-page case meant instead of translating
+it, and the first PR version's `hilltop-name` prompt (84 words) exceeded a
+70-word cap by adding an account-enumeration check.
+
+Translation also makes the skill less likely to ask before committing to a
+reading. Across five runs of each of the two ambiguous cases, the baseline
+asked 9 of 10 times (10 counting a question followed by a note); over four
+runs each, translation only asked 4 of 8 times and the modifier text before
+trims 1 of 8. Over two runs each, the first PR version asked 3 of 4 times and
+the current text 2 of 4. These counts treat a response ending in a question
+mark as a question; the grader's question check also requires exactly one
+question. The differences are within run-to-run variation at this sample
+size.
+
+Automatic Hilltop was tried in three versions. The first applied every
+ambition move, added the same generic call for ambition to most improvement
+prompts, put an unstated 10x into the test-suite prompt, and exceeded ten
+word caps. The tightened version directed removals without approval. The
+repaired version still lengthened prompts and did not beat translation only
+on the shared cases, so it was removed in favor of the `hilltop` modifier.
+With the modifier, the export prompt (161 words) asked for the practical
+limit on the two existing servers, offered incremental export as one option
+and asked approval before removing work. The signup prompt questioned each
+step and field but ran to 188 words against a 170-word cap. In the first
+runs an exact instruction under the modifier came back verbatim. The trims
+made the run invitation the last line: the text before them appended a note
+after it in two cases, and the first PR version in none in its first run and
+one in its second. The current text appended one in its second run.
+
+The 10x case first ran without context; the baseline and translation-only
+arms asked which interface was meant, so it was rerun with a prior message
+naming the screen. Those first runs are kept as superseded results.
+
+### Codex and naming terms, December 15, 2026
+
+Codex CLI 0.177.4 was asked to run `gpt-6.2-sol` at xhigh effort, one
+isolated, ephemeral, read-only session per case. Codex does not report the
+served model or effort in its exec output, so the request is recorded.
+Earlier Codex runs with the user's full Codex configuration showed the first
+PR version missing half of its term checks. The current text tells the skill to
+name the established term even when the plain description is clear, and to
+let it replace the descriptive wording it names rather than add to it.
+
+| Codex arm | 19 cases | Median prompt words |
+| --- | ---: | ---: |
+| Baseline | 7/19 | 33 |
+| First PR version | 13/19 | 40.5 |
+| Current: name terms in place of the wording they name | 16/19 | 37 |
+
+Each arm ran once, and the same texts moved by up to three cases between two
+Claude Code runs, so the term checks are the sturdier comparison. Isolated,
+the first PR version passed 8 of its 12 term checks, missing profiling,
+perceived performance at checkout, findability and tone; the current text
+passed all 12. Both kept the verbatim cases
+verbatim. Every Codex arm, the baseline included, reworded the expert
+idempotency draft instead of keeping it and adding to it, and every arm
+dropped "sleazy" from the bakery draft. The current text also paraphrased
+"Don't just tell me to buy bigger machines" as "on the machines we already
+have", which the first PR version kept.
+
+The naming rule trades some faithfulness for vocabulary. On Claude Code the
+current text failed the expert case in both runs, running past the 80-word
+cap each time: the first also added backticks around `POST /payments`, the
+second replaced "Store keys for 24 hours" with "a 24-hour TTL". The first PR
+version kept the draft in both of its runs, though one ran past the cap. The
+current text's first real-time prompt listed WebSockets, server-sent events
+and backend subscriptions as options to consider; the case forbids naming a
+technology the user did not choose, and the prompt ran past its word cap.
+Naming terms without the
+replacement clause lengthened Claude prompts (median 109.5 words on the
+shared cases) and broke five word caps.
+
+Codex runs made with the user's full Codex configuration, including
+thirteen-case runs from a scratch runner made before `--host codex` existed,
+are kept as superseded results with the home folder path redacted.
+
+[The responses and grades](evidence/prompt-improve-translation/results.json)
+are recorded with skill digests. A later change on main rewrote only the
+skill's description; the runs invoke the skill by name, and its body is the
+tested text. One run per case supports a comparison on
+these fixtures, not a release decision. The November 24
+results describe the previous skill text. This version rewrote the verbatim
+rule and the pre-send check, so the nine November cases and the same-chat
+sequences below must be rerun on both hosts before release.
+
 ## Same-chat execution handoff
 
 Verify these turn sequences in fresh Codex and Claude Code sessions using
