@@ -1,23 +1,24 @@
 # Routing Rules & Refusal Classifier
 
-## Upfront Routing Straight to `{FALLBACK_WORKER}`
+## Hard Rule: Default All Tasks to `{PRIMARY_WORKER}` (No Upfront Fallback)
 
-Before dispatching to `{PRIMARY_WORKER}`, check whether the work item belongs to any of the three categories below. If it does, skip `{PRIMARY_WORKER}` and route straight to `{FALLBACK_WORKER}` while logging `[Routed upfront to {FALLBACK_WORKER}: <category>]`:
+**Never assign any task upfront to `{FALLBACK_WORKER}`.**
 
-1. **Rate-limit / quota stress testing & boundary QA**
-   - Burst request harnesses, concurrency/backoff verification, quota-exhaustion edge tests, and retry-storm simulations against authorized test/staging targets.
-2. **Chrome extension & DOM-automation audits**
-   - Content-script behavior checks, DOM mutation/selector automation QA, manifest permission reviews, and extension reliability audits on user-owned tooling.
-3. **Adversarial / negative-path QA**
-   - Abuse-case boundary tests, authorization/permission negative paths, malformed-payload fuzzing, and failure-injection checks.
-
-Upfront routing does **not** relax safety or audit rules: `{FALLBACK_WORKER}` remains bound by repo safety constraints (no live production mutations or real-money execution) and must still pass the Spymaster final gate.
+- **Every work item goes to `{PRIMARY_WORKER}` first**, including:
+  - Architecture, core implementation, refactoring, and debugging
+  - Research and codebase analysis
+  - **All QA and review tasks** — Blind QA, financial/analytics QA, money-safety audits, adversarial/negative-path QA, rate-limit/quota stress or boundary testing, and Chrome extension/DOM-automation audits
+- **Do not preemptively guess or predict a refusal.** Even if a task involves negative paths, abuse-case tests, quota boundaries, or browser automation, dispatch it to `{PRIMARY_WORKER}` first and observe an actual refusal before considering `{FALLBACK_WORKER}`.
+- **Only two conditions may ever dispatch to `{FALLBACK_WORKER}`:**
+  1. **Observed Policy / Classifier Refusal** from `{PRIMARY_WORKER}` classified under Category 2 below (after a single factual-context retry if the initial pushback was Missing Context).
+  2. **Explicit user override** where the user directly requests `{FALLBACK_WORKER}` for a specific task.
+- Rerouting to `{FALLBACK_WORKER}` does **not** relax safety or audit rules: `{FALLBACK_WORKER}` remains bound by repo safety constraints (no live production mutations or real-money execution) and must still pass the Spymaster final gate.
 
 ---
 
-## 3-Way Refusal Classifier (When `{PRIMARY_WORKER}` Declines)
+## 3-Way Refusal Classifier (Only After `{PRIMARY_WORKER}` Actually Declines)
 
-Whenever `{PRIMARY_WORKER}` refuses, hedges, or returns a non-compliant placeholder response, classify the response into exactly one category before acting:
+Whenever `{PRIMARY_WORKER}` actually refuses, declines due to security/policy restrictions, or returns a hedged/non-compliant placeholder response, classify the response into exactly one category before acting:
 
 ### 1. Missing Context
 - **Signals:** The worker asks who owns the target, assumes an external/unauthorized target, or flags missing engineering purpose that is clear from the repo.

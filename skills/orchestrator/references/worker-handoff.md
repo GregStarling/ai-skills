@@ -2,7 +2,7 @@
 
 ## Reusable Handoff Template
 
-Prepend this template to every `{PRIMARY_WORKER}` dispatch (and adapt the role line if dispatching directly to `{FALLBACK_WORKER}`):
+Prepend this template to every `{PRIMARY_WORKER}` dispatch (and adapt the role line only when rerouting to `{FALLBACK_WORKER}` after a primary refusal or an explicit user override):
 
 ```markdown
 ### Task Assignment: <TASK_ID> — <TITLE>

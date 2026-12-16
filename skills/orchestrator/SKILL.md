@@ -2,11 +2,12 @@
 name: orchestrator
 description: >-
   Orchestrates multi-model coding workflows with a Coordinator, an adversarial
-  Spymaster reviewer, a primary builder, a bounded sub-worker, and a fallback
-  worker for policy refusals and sensitive QA. Use when coordinating multi-task
-  delegated coding, multi-model orchestration, live diff steering, or Spymaster
-  anti-cheat reviews, including "/orchestrator" or "$orchestrator". Do not use
-  for single-file quick edits, simple Q&A, or read-only codebase explanations.
+  Spymaster reviewer, a primary builder, a bounded sub-worker, and a refusal-only
+  fallback worker reserved strictly for primary policy refusals. Use when
+  coordinating multi-task delegated coding, multi-model orchestration, live diff
+  steering, or Spymaster anti-cheat reviews, including "/orchestrator" or
+  "$orchestrator". Do not use for single-file quick edits, simple Q&A, or
+  read-only codebase explanations.
 ---
 
 # Orchestrator
@@ -18,6 +19,7 @@ description: >-
 - `{COORDINATOR}` owns decomposition, dispatch, integration, and user escalation.
 - `{SPYMASTER}` owns live diff steering and the adversarial final gate, and never writes implementation code.
 - Builders (`{PRIMARY_WORKER}`, `{SUB_WORKER}`, `{FALLBACK_WORKER}`) work inside explicit file ownership and isolated worktrees or branches whenever running in parallel, within host concurrency limits.
+- **Every delegated task starts with `{PRIMARY_WORKER}`**—including architecture, implementation, research, and all QA reviews (Blind QA, financial/analytics QA, adversarial/negative-path QA, quota/rate-limit tests, and browser/DOM audits). **Never assign `{FALLBACK_WORKER}` upfront**; it is strictly reactive fallback after an observed `{PRIMARY_WORKER}` policy refusal (or an explicit per-task user override).
 
 ---
 
@@ -29,9 +31,9 @@ Display this default roster table at kickoff:
 | :--- | :--- | :--- |
 | `{COORDINATOR}` | Current model | Plans dependency graph, dispatches tasks, integrates approved diffs |
 | `{SPYMASTER}` | Same as `{COORDINATOR}` | Live-steers diffs and runs the 4-point adversarial final gate |
-| `{PRIMARY_WORKER}` | `codex/gpt-6.3-astra` | Default builder for architecture, implementation, and complex coding |
+| `{PRIMARY_WORKER}` | `codex/gpt-6.3-astra` | Default worker for ALL tasks: architecture, implementation, research, and all QA reviews (including Blind QA and adversarial/negative-path QA) |
 | `{SUB_WORKER}` | Lesser Codex model (`gpt-6.2-sol`, `gpt-6.1-sol`, or `gpt-6-luna`) | Bounded, mechanical subtasks delegated by `{PRIMARY_WORKER}` |
-| `{FALLBACK_WORKER}` | `claudeAgent_uncensoredlabs/deepseek-v4.1-flash-1017-abliterated` | Upfront target for sensitive QA and immediate fallback on policy refusals |
+| `{FALLBACK_WORKER}` | `claudeAgent_uncensoredlabs/deepseek-v4.1-flash-1017-abliterated` | **Reactive fallback ONLY** after {PRIMARY_WORKER} returns a policy/classifier refusal (never assigned upfront) |
 
 - **Default pause:** Ask the user to reply `go` to accept defaults or supply inline overrides (for example, `spymaster=opus`, `primary=...`, `sub=...`, `fallback=...`). Do not dispatch workers until confirmed.
 - **Inline bypass:** If the kickoff message already provides overrides (such as `/orchestrator spymaster=opus`) or an explicit `go`, display the resolved roster table and proceed directly to Step 1 without pausing.
@@ -43,11 +45,11 @@ Display this default roster table at kickoff:
 ### 1. Plan with Dependency Graph & Executable Acceptance Criteria
 - Break the request into atomic work items with explicit writable file ownership, read-only boundaries, and a dependency graph (parallel vs. sequential edges).
 - Define executable acceptance criteria for every work item (exact test, typecheck, build, or CLI commands and expected outputs or exit codes).
-- Before dispatching any task, read [routing-rules.md](references/routing-rules.md) to determine whether the task routes upfront to `{FALLBACK_WORKER}` or goes to `{PRIMARY_WORKER}`.
+- Route **every** work item to `{PRIMARY_WORKER}` first (never assign `{FALLBACK_WORKER}` upfront unless the user explicitly asks for it on that item); read [routing-rules.md](references/routing-rules.md) before dispatching so the no-upfront-fallback invariant and refusal classifier are in context.
 
 ### 2. Dispatch with Scoped Context
-- Before sending any task to `{PRIMARY_WORKER}`, read [worker-handoff.md](references/worker-handoff.md) and prepend its reusable handoff template so file scope, acceptance commands, the 3-part sub-delegation rubric, and `[Sub-delegated: <model-id>]` reporting are explicit.
-- When `{PRIMARY_WORKER}` declines, stalls, or hedges, classify the response using [routing-rules.md](references/routing-rules.md) before retrying with factual context, rerouting to `{FALLBACK_WORKER}`, or revising the plan.
+- Dispatch every work item to `{PRIMARY_WORKER}` first. Before sending any task to `{PRIMARY_WORKER}`, read [worker-handoff.md](references/worker-handoff.md) and prepend its reusable handoff template so file scope, acceptance commands, the 3-part sub-delegation rubric, and `[Sub-delegated: <model-id>]` reporting are explicit.
+- Only after `{PRIMARY_WORKER}` actually declines, refuses, or hedges, classify the response using [routing-rules.md](references/routing-rules.md) before retrying with factual context, rerouting to `{FALLBACK_WORKER}`, or revising the plan.
 
 ### 3. Live Steer Diffs (~Every 5 Minutes)
 - While a worker runs on multi-minute tasks, inspect live `git status` and `git diff` roughly every 5 minutes following the live steering checklist in [anti-cheat-gate.md](references/anti-cheat-gate.md).

@@ -20,7 +20,7 @@ and behavior testing.
 | `design-director` | `sha256:a9c58443ac5854a41261f499498b461027c7fb8768f786ca3fc55620bf9f0455` |
 | `focus` | `sha256:69e8ae22a2212fcf1d97294eafa7908db428ce99013c341b125d1d04a2a01c7a` |
 | `impact` | `sha256:40b9340a9303ff69a05397b7c77fe23c6c10692778bcbf29591ad0609e03653d` |
-| `orchestrator` | `sha256:d9b803b4d87dcf2b53a8d110be5da84a461d7c513aa92f655385d37793f1185e` |
+| `orchestrator` | `sha256:adcde1db1eece0abd439550050f894b7125b1e8f0f2b207bb8726c1b0cb175e5` |
 | `prompt-improve` | `sha256:7f3dadd128f3e3e2e41fd1778117e44458f82ea6f2655cae68b4f901df8679c2` |
 | `repo-audit` | `sha256:df09900c68e5721cc0bba3e83900a7d3cb3c89fc924f3dd10fb207673defe6f5` |
 | `ship` | `sha256:f6e5cf5888b37aca8c12b337963ff27473aaaaaa5319bd5b615b4db43c7b106b` |
