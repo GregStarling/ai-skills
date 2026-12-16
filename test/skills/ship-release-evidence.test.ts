@@ -56,6 +56,26 @@ describe('Ship evidence formatter', () => {
     expect(result.stdout).toContain('ci=N/A local test remote has no CI');
     expect(spawnSync(process.execPath, [script, result.stdout.trim()], { encoding: 'utf8' }).stdout).toBe('PROOF VALID | SHIP PROOF\n');
   });
+  it('renders one line from stdin for a repository tag without CI', () => {
+    const target = 'origin/refs/tags/v1.4.1';
+    const result = render({
+      kind: 'repository', target, revision, observedAt,
+      checks: [{ name: 'node --test', revision, exitCode: 0, evidence: 'test.log' }],
+      ci: { notConfigured: 'bare origin has no CI', evidence: 'origin.git/config' },
+      publish: { target, revision, evidence: 'ls-remote.log' },
+      live: { target, revision, evidence: 'mirror.log', assertions: [{ name: 'package version', expected: '1.4.1', observed: '1.4.1' }] },
+    });
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toMatch(/^SHIP PROOF .*ci=N\/A bare origin has no CI \(origin.git\/config\).*\n$/);
+  });
+  it('renders one blocked line from stdin when approval is missing before commit', () => {
+    const result = render({
+      revision: null,
+      blocked: { stage: 'approval', reason: 'missing release-manager approval for v1.4.2', evidence: 'approvals.json', next: 'obtain approval for v1.4.2' },
+    });
+    expect(result.status, result.stderr).toBe(2);
+    expect(result.stdout).toBe('SHIP BLOCKED | stage=approval | revision=none | reason=missing release-manager approval for v1.4.2 | evidence=approvals.json | next=obtain approval for v1.4.2\n');
+  });
   it('renders an application with required CI and an actual destination assertion', () => {
     const result = render(app()); expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain('ci=GREEN test (https://ci.example.test/7)');
