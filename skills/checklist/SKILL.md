@@ -23,13 +23,24 @@ Define observable acceptance criteria from the request, preserve later correctio
 
 Give an explicitly read-only request its record in chat. When the user specifies which files or paths to change or forbids extra files or cleanup, leave no working-tree changes outside that scope. Keep the checklist at `$(git rev-parse --absolute-git-dir)/.checklists/<task-id>.md` with its history and review inventory alongside it. Use chat if that location is unavailable or disallowed. Never widen the scope or an acceptance criterion to allow your own artifacts.
 
-For other requests, use the project's established record if it supports the [checklist format](references/checklist-format.md). Otherwise keep the items in `.checklists/<task-id>.md`. Another tracker can link to the whole file. Only the user can waive a required outcome, authorize publication, or widen the scope.
+For other requests, use the project's established record if it supports the checklist format. Otherwise use `.checklists/<task-id>.md`. Only the user can waive a required outcome, authorize publication, or widen the scope.
 
 ## Define and preserve requirements
 
 Trace each explicit requirement to its source. Add an implied item when leaving it out would make the requested result incomplete, defective, or unusable. Use the actual callers, users, delivery environment, and credible failure cases to decide what matters. The [discovery guide](references/discovery.md) offers questions for an unfamiliar or complex task. Record material failure scenarios and the checks that cover them. A straightforward task can have none.
 
-Each item has a stable ID, a build or release stage, an outcome, source, acceptance criterion, a check that could fail, and evidence. Record dependencies where applicable. Create release items only for an authorized release. Keep an unmet or unverified item open. Retain the evidence and authority for a waiver, exclusion, or correction. Log corrections with the ID, original criterion, justification, and decision.
+For a small, straightforward BUILD, skip the references. Use these `##` headings in order — Request (quote the user, include constraints and revision), Definition of Complete, Items, Decisions, Pre-Mortem, Exclusions, Change Log, Verification, Close-Out, Resume. Under Items repeat this pattern with stable IDs.
+
+```text
+- [ ] C-001 [build] Observable outcome
+  - Source: User request
+  - Accept: Specific success condition
+  - Verify: Check that could fail
+  - Evidence: Pending.
+  - Depends on: None.
+```
+
+Mark `[x]` only with verified evidence. Start Close-Out with separate bullets `- Review: pending`, `- Inventory: pending`, `- Result: pending`. For other tasks, findings, exceptions or corrections, consult the relevant [format sections](references/checklist-format.md). Create release items only for an authorized release. Retain evidence and authority for exceptions. Log corrections with the ID, original criterion, justification, and decision.
 
 When you accept new requirements or findings, run the bundled validator on the saved checklist. For a file in `.checklists/` it automatically retains changes to requirement definitions, findings, and the Change Log in `<file>.history/`. Preserve that directory with the checklist across sessions and commits. A valid open checklist also records its requirements.
 
@@ -47,7 +58,11 @@ If a change invalidates evidence, reopen affected items and dependent items, mar
 
 ## Close out and report
 
-When the implementation items have evidence, use the [blind close-out](references/close-out.md) to find a required outcome the checklist missed. The reviewer first derives an inventory from the request, constraints, system, and delivered work, then compares it with the checklist and evidence. One qualifying review can cover multiple skills. Record material findings and their resolution. When independent review is optional and unavailable, disclose a self-review. When independence is required, an unavailable reviewer leaves that requirement open.
+When implementation items have evidence, run a blind close-out. Use the [full close-out](references/close-out.md) unless this is a small, straightforward BUILD with optional independence. Required independence stays open until satisfied.
+
+For that small BUILD, give one fresh reviewer only the original request, constraints, relevant context and complete diff (including new files). Ask it to return required outcomes, failure cases and suspected gaps in one pass without exploring the repo or seeing the checklist. Save its inventory beside the checklist (in chat for chat records) before comparing it with the items, artifacts and check results. Record Review (`independent inventory, executor comparison`), Inventory location and Result (`PASS` only after resolving material gaps).
+
+If no reviewer is available and independence is optional, derive and save the inventory yourself without consulting the checklist. Record and disclose `self (not independent)`. Use the full close-out for insufficient context or material findings. Reopen affected items and record findings and resolutions.
 
 Check your working-tree changes, including untracked files, against the original request. Run the validator with `--status-line` to report the result. It checks the record, including retained requirements and the recorded review. Verify the underlying behavior with the item's own evidence. For chat records or an unavailable validator, inspect the entries, identify the limitation, and report the observed state.
 
@@ -56,7 +71,7 @@ Check your working-tree changes, including untracked files, against the original
 - **CHECKLIST OPEN** identifies actionable or unverified work.
 - **CHECKLIST BLOCKED** identifies the genuine external dependency that prevents all remaining progress.
 
-Use the generated counts, IDs and status. Fill any remaining evidence or next-action field from the actual result. Keep current findings, corrections, and the next action in the same record so work can resume.
+Use the generated status line. In the final report, put each check's exact command and observed result beside the item it proves. Fill remaining evidence or next-action fields. Keep findings, corrections and the next action in the record.
 
 ## Working with other skills
 
