@@ -21,7 +21,7 @@ and behavior testing.
 | `focus` | `sha256:69e8ae22a2212fcf1d97294eafa7908db428ce99013c341b125d1d04a2a01c7a` |
 | `impact` | `sha256:40b9340a9303ff69a05397b7c77fe23c6c10692778bcbf29591ad0609e03653d` |
 | `orchestrator` | `sha256:d9b803b4d87dcf2b53a8d110be5da84a461d7c513aa92f655385d37793f1185e` |
-| `prompt-improve` | `sha256:ed224144eadcf767ec48f28db6835958ce4c500b2a0a8960dcb07501542109ce` |
+| `prompt-improve` | `sha256:7f3dadd128f3e3e2e41fd1778117e44458f82ea6f2655cae68b4f901df8679c2` |
 | `repo-audit` | `sha256:df09900c68e5721cc0bba3e83900a7d3cb3c89fc924f3dd10fb207673defe6f5` |
 | `ship` | `sha256:f6e5cf5888b37aca8c12b337963ff27473aaaaaa5319bd5b615b4db43c7b106b` |
 | `skill-audit` | `sha256:370456c5d708cfe2bba6eabc2267e35660658ca7b15338678f49d51082d13a08` |

@@ -269,7 +269,9 @@ thirteen-case runs from a scratch runner made before `--host codex` existed,
 are kept as superseded results with the home folder path redacted.
 
 [The responses and grades](evidence/prompt-improve-translation/results.json)
-are recorded with skill digests. One run per case supports a comparison on
+are recorded with skill digests. A later change on main rewrote only the
+skill's description; the runs invoke the skill by name, and its body is the
+tested text. One run per case supports a comparison on
 these fixtures, not a release decision. The November 24
 results describe the previous skill text. This version rewrote the verbatim
 rule and the pre-send check, so the nine November cases and the same-chat
