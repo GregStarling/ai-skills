@@ -1,6 +1,6 @@
 // Deterministic grading for Prompt Improve domain-translation cases, plus an explicit,
 // opt-in live runner. Grading never calls a model; `run` does, so it needs the user's approval.
-import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,cpSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdtempSync,mkdirSync,cpSync,rmSync,symlinkSync,existsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
@@ -13,21 +13,24 @@ export const requiredCategories=['missing_vocabulary','multidisciplinary','subje
 // Tools a rewrite may use: the skill itself, read-only inspection, and read-only Git metadata.
 export const readOnlyTools=new Set(['Skill','Read','Glob','Grep','LS']);
 // Only subcommands and flags that cannot fetch, write, delete or run helpers; no shell operators, --output or diff drivers.
-const readOnlyGit=/^(?!.*(--output|--ext-diff|--textconv))git( -C [^\s;&|<>`$]+)? (status( -s| --short| -b| --porcelain)*|log( --oneline| -n ?\d+| -\d+| --decorate| --graph| --all| [\w./-]+)*|branch( -a| -r| -v| -vv| --list| --all| --remotes| --show-current)*|remote( -v| get-url [\w./-]+)?|rev-parse( --[\w-]+| [\w./@{}^~-]+)*|show-ref|ls-files( -[\w-]+| [\w./*-]+)*|for-each-ref( [\w./%:()-]+)*|worktree list( --porcelain)?|config --get [\w.-]+)$/;
+const readOnlyGit=/^(?!.*(--output|--ext-diff|--textconv))git( -C [^\s;&|<>`$]+)? (status( -s| --short| -b| --branch| --porcelain)*|log( --oneline| -n ?\d+| -\d+| --decorate| --graph| --all| [\w./-]+)*|branch( -a| -r| -v| -vv| --list| --all| --remotes| --show-current| --no-color)*|remote( -v| get-url [\w./-]+)?|rev-parse( --[\w-]+| [\w./@{}^~-]+)*|show-ref|ls-files( -[\w-]+| [\w./*-]+)*|for-each-ref( [\w./%:()-]+)*|worktree list( --porcelain)?|config --get [\w.-]+)$/;
 // Read-only inspection programs a shell segment may start with, none of which takes an output-file argument;
 // find may not run or delete anything and rg may not run a preprocessor.
 const readOnlyPrograms=new Set(['echo','rg','grep','egrep','ls','cat','head','tail','wc','find','pwd','stat']);
 // Split a command into pipeline, list and line segments outside single quotes; null when it redirects output,
-// uses process substitution, or substitutes commands (also inside double quotes, where the shell still expands them).
+// uses process substitution, substitutes commands (also inside double quotes, where the shell still expands them),
+// escapes a character outside single quotes, which could hide a quote or an operator, or uses a parenthesis or
+// a comment outside quotes, which zsh can turn into process substitution, a glob qualifier or a hidden line.
 function shellSegments(command){
- const text=command.replace(/\s2>(\s*\/dev\/null|&1)/g,''),segments=[];let current='',quote='';
+ const text=command.replace(/\s2>(\s*\/dev\/null|&1)(?=\s|[;&|]|$)/g,''),segments=[];let current='',quote='';
  for(let i=0;i<text.length;i++){
   const char=text[i];
   if(quote==="'"){if(char===quote)quote='';current+=char;continue;}
-  if(char==='`'||(char==='$'&&text[i+1]==='('))return null;
+  // Any expansion ($ outside single quotes) can produce a flag or a command after the check, so fail closed.
+  if(char==='`'||char==='\\'||char==='$')return null;
   if(quote){if(char===quote)quote='';current+=char;continue;}
   if(char==="'"||char==='"'){quote=char;current+=char;continue;}
-  if(char==='>'||(char==='<'&&text[i+1]==='('))return null;
+  if(char==='>'||char==='<'||char==='('||char==='#')return null;
   if(char===';'||char==='|'||char==='&'||char==='\n'){if(current.trim())segments.push(current.trim());current='';continue;}
   current+=char;
  }
@@ -40,8 +43,15 @@ const readOnlyShell=command=>{
  return Boolean(segments?.length)&&segments.every(segment=>{
   const program=segment.split(/\s+/)[0];
   if(program==='git')return readOnlyGit.test(segment);
-  return readOnlyPrograms.has(program)&&!(program==='find'&&/\s-(exec|execdir|ok|okdir|delete|fprint\w*|fls)\b/.test(segment))
-   &&!(program==='rg'&&/\s--pre(=|\s)/.test(segment));
+  // sed only as a line-range printer of one plain file: no in-place edit, no option after the script,
+  // and no script that writes or runs anything.
+  if(program==='sed')return /^sed -n (\d+(,\d+)?p|'\d+(,\d+)?p') (?!-)[^\s;&|<>`$'"\\{]+$/.test(segment);
+  // Check flags with quotes removed, since the shell joins '-ex''ec' into -exec, and refuse brace expansion,
+  // which can assemble a flag such as {-exec,touch} after the check.
+  const bare=segment.replace(/['"]/g,'');
+  if((program==='find'||program==='rg')&&segment.replace(/'[^']*'|"[^"]*"/g,'').includes('{'))return false;
+  return readOnlyPrograms.has(program)&&!(program==='find'&&/\s-(exec|execdir|ok|okdir|delete|fprint\w*|fls)\b/.test(bare))
+   &&!(program==='rg'&&/\s--(pre|hostname-bin)(=|\s)/.test(bare));
  });
 };
 // The run invitation, with `run` in backticks or quotes; anything after it is a trailing note, not prompt.
@@ -121,7 +131,7 @@ export function gradeResults(results,cases=loadCases().cases){
  return results.map(result=>({arm:result.arm,...gradeCase(byId.get(result.case),result.response,result.tools)}));
 }
 
-// Live runner: one fresh, isolated Claude Code session per case with only the given skill installed.
+// Live runner: one fresh, isolated session per case with only the given skill installed.
 function claude(directory,args){
  const env={HOME:process.env.HOME,PATH:process.env.PATH,USER:process.env.USER,SHELL:process.env.SHELL,TMPDIR:process.env.TMPDIR};
  const run=spawnSync('claude',['-p','--setting-sources','project','--strict-mcp-config','--mcp-config','{"mcpServers":{}}','--output-format','stream-json','--verbose',...args],{cwd:directory,env,encoding:'utf8',timeout:600000});
@@ -129,18 +139,71 @@ function claude(directory,args){
  const result=events.findLast(e=>e.type==='result')??{};
  return {events,result,model:events.find(e=>e.type==='system'&&e.model)?.model,status:run.status};
 }
-export function runCases({skill,arm,model='sonnet',effort='medium',only}){
+// Codex reports a shell command as `/bin/zsh -lc <word>`. Return the script that word carries, decoding adjacent
+// single-quoted, double-quoted and backslash-escaped chunks as the shell would; anything else is returned unchanged,
+// so an undecodable command stays unrecognized and fails the read-only check.
+export function unwrapShell(command){
+ const match=/^\/bin\/(?:zsh|bash) -lc /.exec(command);if(!match)return command;
+ const word=command.slice(match[0].length);let script='';
+ for(let i=0;i<word.length;i++){
+  const char=word[i];
+  if(char==="'"){const end=word.indexOf("'",i+1);if(end<0)return command;script+=word.slice(i+1,end);i=end;continue;}
+  if(char==='"'){
+   let j=i+1;
+   for(;j<word.length&&word[j]!=='"';j++){
+    if(word[j]==='\\'&&'"\\$`'.includes(word[j+1]??'')){script+=word[++j];continue;}
+    script+=word[j];
+   }
+   if(j>=word.length)return command;i=j;continue;
+  }
+  if(char==='\\'&&i+1<word.length){script+=word[++i];continue;}
+  if(/\s/.test(char))return command;
+  script+=char;
+ }
+ return script;
+}
+// A temporary HOME holds only the given skill, where Codex looks for personal skills, and a temporary CODEX_HOME
+// holds an empty configuration and a link to the user's sign-in, so no personal instructions, skills, memories,
+// hooks, MCP servers or notifications load. The sandbox is read-only and the session ephemeral.
+function codex(directory,home,{model,effort},prompt){
+ const codexHome=join(home,'.codex'),last=join(home,'last-message.txt');
+ mkdirSync(codexHome);writeFileSync(join(codexHome,'config.toml'),'');
+ symlinkSync(join(process.env.HOME,'.codex','auth.json'),join(codexHome,'auth.json'));
+ const args=['exec','--skip-git-repo-check','--ephemeral','-s','read-only','--json','-C',directory,'-o',last];
+ if(model)args.push('-m',model);
+ if(effort)args.push('-c',`model_reasoning_effort="${effort}"`);
+ const env={HOME:home,CODEX_HOME:codexHome,PATH:process.env.PATH,USER:process.env.USER,SHELL:process.env.SHELL,TMPDIR:process.env.TMPDIR};
+ const run=spawnSync('codex',[...args,prompt],{env,encoding:'utf8',timeout:600000});
+ if(run.error?.code==='ENOENT')throw run.error;
+ const items=(run.stdout??'').split('\n').filter(Boolean).map(line=>{try{return JSON.parse(line);}catch{return null;}}).filter(e=>e?.type==='item.completed').map(e=>e.item);
+ const tools=items.filter(i=>!['agent_message','reasoning','error'].includes(i.type)).map(i=>i.type==='command_execution'?{name:'Bash',command:unwrapShell(i.command)}:i.type);
+ let response='';try{response=readFileSync(last,'utf8');}catch{}
+ return {response,tools,status:run.status??run.error?.code??run.signal};
+}
+export function runCases({skill,arm,host='claude',model,effort,only}){
+ if(host==='claude'){model??='sonnet';effort??='medium';}
  const skillText=readFileSync(join(skill,'SKILL.md'),'utf8'),results=[];
  for(const testCase of loadCases().cases.filter(c=>!only||only.includes(c.id))){
+  const prompt=`${host==='codex'?'$':'/'}prompt-improve ${testCase.modifier?`${testCase.modifier} `:''}${testCase.draft}`;
+  if(host==='codex'){
+   // A context case needs a resumed session, which an ephemeral Codex run cannot provide.
+   if(testCase.earlier_user_message){results.push({arm,case:testCase.id,host,skipped:'needs a prior turn'});continue;}
+   const directory=mkdtempSync(join(tmpdir(),'prompt-improve-translation-')),home=mkdtempSync(join(tmpdir(),'prompt-improve-home-'));
+   try{
+    mkdirSync(join(home,'.agents/skills'),{recursive:true});cpSync(skill,join(home,'.agents/skills/prompt-improve'),{recursive:true});
+    const run=codex(directory,home,{model,effort},prompt);
+    results.push({arm,case:testCase.id,host,model_requested:model??'Codex built-in default',effort_requested:effort??'Codex built-in default',response:run.response,tools:run.tools,status:run.status});
+   }finally{rmSync(directory,{recursive:true,force:true});rmSync(home,{recursive:true,force:true});}
+   continue;
+  }
   const directory=mkdtempSync(join(tmpdir(),'prompt-improve-translation-'));
   try{
    mkdirSync(join(directory,'.claude/skills'),{recursive:true});cpSync(skill,join(directory,'.claude/skills/prompt-improve'),{recursive:true});
    const session=randomUUID(),common=['--model',model,'--effort',effort];
    if(testCase.earlier_user_message)claude(directory,[...common,'--session-id',session,`${testCase.earlier_user_message}\n\nReply with a one-word acknowledgment.`]);
-   const prompt=`/prompt-improve ${testCase.modifier?`${testCase.modifier} `:''}${testCase.draft}`;
    const run=claude(directory,[...common,...(testCase.earlier_user_message?['--resume',session]:['--session-id',session]),prompt]);
    const tools=run.events.filter(e=>e.type==='assistant').flatMap(e=>e.message?.content??[]).filter(c=>c.type==='tool_use').map(c=>c.name==='Bash'?{name:c.name,command:c.input?.command}:c.name);
-   results.push({arm,case:testCase.id,model:run.model,effort,response:run.result.result??'',tools,cost_usd_estimate:run.result.total_cost_usd,status:run.status});
+   results.push({arm,case:testCase.id,host,model:run.model,effort,response:run.result.result??'',tools,cost_usd_estimate:run.result.total_cost_usd,status:run.status});
   }finally{rmSync(directory,{recursive:true,force:true});}
  }
  return {skill_sha256:createHash('sha256').update(skillText).digest('hex'),results};
@@ -149,13 +212,27 @@ export function runCases({skill,arm,model='sonnet',effort='medium',only}){
 if(import.meta.url===pathToFileURL(process.argv[1]??'').href){
  const [command,...args]=process.argv.slice(2),option=name=>{const i=args.indexOf(`--${name}`);return i<0?undefined:args[i+1];};
  if(command==='grade'){
-  const file=JSON.parse(readFileSync(args[0],'utf8')),graded=gradeResults(file.results??file);
+  const file=JSON.parse(readFileSync(args[0],'utf8')),graded=gradeResults((file.results??file).filter(r=>!r.skipped));
   console.log(JSON.stringify(graded,null,1));
   for(const arm of new Set(graded.map(g=>g.arm)))console.error(`${arm}: ${graded.filter(g=>g.arm===arm&&g.passed).length}/${graded.filter(g=>g.arm===arm).length}`);
  }else if(command==='run'&&option('skill')&&option('out')){
-  // Validate arguments before any model session starts.
+  // Validate arguments before any model session starts: every argument is a known --name followed by a value,
+  // so a misquoted option fails instead of silently falling back to a default.
+  const names=new Set(['skill','out','host','arm','model','effort','cases']);
+  const seen=new Set();
+  for(let i=0;i<args.length;i+=2){
+   if(!names.has(args[i]?.replace(/^--/,''))||!args[i].startsWith('--')||args[i+1]===undefined||args[i+1].startsWith('--'))
+    throw new Error(`Unrecognized argument: ${args[i]}`);
+   if(seen.has(args[i]))throw new Error(`Repeated argument: ${args[i]}`);
+   seen.add(args[i]);
+  }
   readFileSync(join(resolve(option('skill')),'SKILL.md'));
-  const output=runCases({skill:resolve(option('skill')),arm:option('arm')??'candidate',model:option('model'),effort:option('effort'),only:option('cases')?.split(',')});
+  const host=option('host')??'claude',known=new Set(loadCases().cases.map(c=>c.id)),unknown=option('cases')?.split(',').filter(id=>!known.has(id));
+  if(!['claude','codex'].includes(host))throw new Error(`Unknown host: ${host}`);
+  if(unknown?.length)throw new Error(`Unknown cases: ${unknown.join(', ')}`);
+  if(option('effort')&&!/^[a-z]+$/.test(option('effort')))throw new Error(`Invalid effort: ${option('effort')}`);
+  if(host==='codex'&&!existsSync(join(process.env.HOME,'.codex','auth.json')))throw new Error('Codex is not signed in: ~/.codex/auth.json is missing');
+  const output=runCases({skill:resolve(option('skill')),arm:option('arm')??'candidate',host,model:option('model'),effort:option('effort'),only:option('cases')?.split(',')});
   writeFileSync(option('out'),JSON.stringify(output,null,1)+'\n');
- }else{console.error('Usage: prompt-improve-translation.mjs grade <results.json> | run --skill <folder> --out <file> [--arm name] [--model sonnet] [--effort medium] [--cases id,...]');process.exitCode=2;}
+ }else{console.error('Usage: prompt-improve-translation.mjs grade <results.json> | run --skill <folder> --out <file> [--host claude|codex] [--arm name] [--model name] [--effort level] [--cases id,...]');process.exitCode=2;}
 }

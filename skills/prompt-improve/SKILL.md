@@ -48,9 +48,12 @@ Separate the outcome the user wants from any method they named, and keep a
 named method, value, or tool as stated. Where their words describe something
 with an established name, such as a design pattern, a failure class, or a
 method, use the term an experienced practitioner in that field would use.
-Draw on every field the request involves. Use a term only when it makes the
-request more precise or points the executor at relevant knowledge. Keep the
-user's own phrase beside a term the executor could misread.
+Draw on every field the request involves. In a rewrite, name the established
+term even when the plain description is already clear, since the name points
+the executor at relevant knowledge, and let it replace the descriptive wording
+it names rather than add to it; leave a term out only when it is less precise
+or merely decorative. Keep the user's
+own phrase beside a term the executor could misread.
 
 A pattern you infer is a lead, not a requirement: offer it as something to
 consider and keep the user's outcome as the goal. When readings differ only

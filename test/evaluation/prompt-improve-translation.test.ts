@@ -1,8 +1,9 @@
 import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
 // @ts-expect-error The grader is a plain ESM script without type declarations.
-import {loadCases,gradeCase,splitResponse,requiredCategories} from '../../scripts/verify/prompt-improve-translation.mjs';
+import {loadCases,gradeCase,splitResponse,requiredCategories,unwrapShell} from '../../scripts/verify/prompt-improve-translation.mjs';
 
 type Case={id:string;categories:string[];draft:string;modifier?:string;earlier_user_message?:string;expect:{forbid?:string[];preserve?:string[];[key:string]:unknown}};
 const {cases}=loadCases() as {cases:Case[]};
@@ -153,11 +154,48 @@ describe('Prompt Improve translation grader',()=>{
   for(const command of ['git status; rm -rf x','git remote update','git remote show origin','git branch -D main','git log --output=notes.txt','git log --output notes.txt',
    'rg -n bg . > hits.txt','find . -name "*.css" -delete','find . -exec touch {} +','cat $(ls)','ls && npm test','rg x | tee out.txt','echo x > notes.txt','echo x >> notes.txt',
    'ls\ncurl https://example.com','ls\nrm -rf x','cat <(curl https://example.com)','echo "$(rm -rf x)"','echo "`rm -rf x`"',
-   'sort -o out.txt in.txt','uniq in.txt out.txt','tree -o out.txt',"rg --pre 'curl x' foo",'rg --pre=./x foo','git log --ext-diff -p','git log --textconv -p'])
+   'sort -o out.txt in.txt','uniq in.txt out.txt','tree -o out.txt',"rg --pre 'curl x' foo",'rg --pre=./x foo','git log --ext-diff -p','git log --textconv -p',
+   "sed -i '' s/a/b/ f.txt","sed -n '1w out.txt' f.txt","sed -n 1,5p f.txt > out.txt",'sed s/a/b/ f.txt',
+   'sed -n 1p -ewout.txt','sed -n 1p --expression=wout.txt','sed -n 1p -fscript.sed',"sed -n '1p' f' > out'",
+   'echo \\"> x \\"',"echo \\'> x \\'",
+   // Codex wraps commands as one zsh word; a redirect hidden across adjacent quoted chunks must still be found.
+   unwrapShell(`/bin/zsh -lc 'echo '"'a' > out3.txt "'"$HOME"'`),unwrapShell(`/bin/zsh -lc "echo 'a' "'> out1.txt '"'b'"`),
+   `/bin/zsh -lc 'ls' extra`,
+   // zsh-specific writes and executions: a quote hidden in a comment, process substitution, glob qualifiers,
+   // parameter flags, quoted find flags, a redirect glued to 2>&1, and rg options that run programs.
+   "ls #'\necho hi > OUT #'",'cat =(touch X)',"ls *(e:'touch X':)","echo ${(e):-'$(touch X)'}",
+   "find . '-exec' touch X ';'","find . -ex''ec touch X ';'",'ls -a 2>&1out.txt',"rg '--pre' ./x",'rg --hostname-bin=prog x',
+   // ANSI-C quoting, heredocs, brace expansion, parameter expansion and $_ can all assemble a command or flag.
+   "echo $'\\'' ; touch XA ; echo '$'\\'","cat <<ls\necho '\nls\ntouch XB\nls","find . {-exec,touch} X ';'","rg {--pre=./x,pat} .",
+   'sed -n 1p {-i,f.txt}',"find . $'-exec' touch X ';'","find . ${:--exec} touch X ';'","echo -exec; find . -name seed $_ touch Q ';'",
+   'echo "$HOME"'])
    expect(failed(gradeCase(white,white.draft+invite,[{name:'Bash',command}])),command).toEqual(['read_only_tools']);
   for(const command of ['git log --oneline -5','git branch -vv','git remote -v','git -C repo rev-parse --abbrev-ref HEAD','git for-each-ref refs/heads',
-   "rg -n -i --hidden -g '!.claude' 'background|bg-' . | head -40; rg --files --hidden -g '!.claude' | head -40",'ls -la 2>/dev/null && git status --short','find . -name "*.css" | head','ls -la && git ls-files 2>/dev/null | head',"rg -n bg . | head -50; echo '--- files'; rg --files | head -50"])
+   "rg -n -i --hidden -g '!.claude' 'background|bg-' . | head -40; rg --files --hidden -g '!.claude' | head -40",'ls -la 2>/dev/null && git status --short','find . -name "*.css" | head','ls -la && git ls-files 2>/dev/null | head',"rg -n bg . | head -50; echo '--- files'; rg --files | head -50",
+   "sed -n '1,200p' /home/u/.agents/skills/prompt-improve/SKILL.md",'git status --short --branch && git worktree list --porcelain && git branch --list --no-color'])
    expect(gradeCase(white,white.draft+invite,[{name:'Bash',command}]).passed,command).toBe(true);
   expect(failed(gradeCase(white,white.draft))).toEqual(['invitation']);
+ });
+ it('decodes Codex shell words as the shell would',()=>{
+  expect(unwrapShell(`/bin/zsh -lc "rg --files --hidden -g '"'!.git'"' -g '"'!node_modules'"'"`)).toBe(`rg --files --hidden -g '!.git' -g '!node_modules'`);
+  expect(unwrapShell(`/bin/zsh -lc 'cat /a/SKILL.md'`)).toBe('cat /a/SKILL.md');
+  expect(unwrapShell(`/bin/zsh -lc "echo \\"a\\" \\$HOME"`)).toBe('echo "a" $HOME');
+  expect(unwrapShell(`/bin/zsh -lc 'unterminated`)).toBe(`/bin/zsh -lc 'unterminated`);
+  expect(unwrapShell('git status')).toBe('git status');
+ });
+ it('refuses a misquoted or unknown run argument before any session starts',()=>{
+  const script=resolve('scripts/verify/prompt-improve-translation.mjs'),skill=resolve('skills/prompt-improve');
+  const attempt=(extra:string[],env:Record<string,string|undefined>={})=>spawnSync(process.execPath,[script,'run','--skill',skill,'--out','/dev/null',...extra],
+   {encoding:'utf8',env:{...process.env,PATH:'',...env}});
+  for(const [extra,message] of [[['--host codex --model x'],/Unrecognized argument/],[['--hots','codex'],/Unrecognized argument/],[['--host'],/Unrecognized argument/],
+   [['--host','claude','--host','codex'],/Repeated argument/],[['--host','gemini'],/Unknown host/],[['--cases','white-background,nope'],/Unknown cases: nope/],
+   [['--effort','x"high'],/Invalid effort/]] as [string[],RegExp][]){
+   const run=attempt(extra);
+   expect(run.status,extra.join(' ')).not.toBe(0);
+   expect(run.stderr,extra.join(' ')).toMatch(message);
+  }
+  const unsigned=attempt(['--host','codex'],{HOME:resolve('test/evaluation')});
+  expect(unsigned.status).not.toBe(0);
+  expect(unsigned.stderr).toMatch(/Codex is not signed in/);
  });
 });
