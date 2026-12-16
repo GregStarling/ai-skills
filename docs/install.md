@@ -81,6 +81,7 @@ Start a fresh session. Use `$1000x`, `$catchup`, `$checklist`, `$cto`, `$delegat
 `$debug`, `$focus`, `$orchestrator`, `$prompt-improve`, `$repo-audit`, `$ship`, `$skill-audit`, `$spec`, `$impact`, or `$verify` in Codex.
 Use the corresponding `/name` invocation in Claude Code.
 For Prompt Improve, follow the name with your draft or explicitly ask to improve it.
+Put `hilltop` before the draft to ask for the most ambitious prompt your goal and constraints allow.
 Reply `run` to the finished prompt's invitation to execute it in the same chat.
 Skill Audit runs only when invoked by name. Install `skill-audit` to use its `retro` and `outcomes` modes (for example, `$skill-audit retro` or `/skill-audit outcomes`).
 Codex also exposes skills through its skill selector. Keep Claude

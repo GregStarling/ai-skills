@@ -79,6 +79,129 @@ excluded a cart trial that directed the executor to edit and Git trials with
 a local-path remote. The reported runs use the corrected fixtures and neutral
 downstream framing throughout.
 
+## Domain translation and Hilltop, December 15, 2026
+
+The skill now restates plain-language intent in the terms an experienced
+practitioner would use. The `hilltop` modifier asks for the most ambitious
+prompt the user's goal and constraints allow. An automatic version was
+measured and removed; see the results below. The Hilltop cases check that
+the modifier engages on an open improvement request and keeps an explicit
+resource constraint, that the same request without it gets no full-strength
+ambition, that an exact instruction under the modifier stays verbatim,
+that "Hilltop Bakery" stays a name, and that no multiple such as 10x or
+outside evidence is invented.
+[The translation cases](evidence/prompt-improve-translation/cases.json)
+cover missing vocabulary, multidisciplinary and subjective requests,
+ambitious targets, ambiguous terms, simple drafts that must come back
+verbatim, an expert draft that must survive intact within a word cap,
+explicit constraints, invented requirements, the user's voice, and two
+regression cases from the November fixtures. An optional `teach` mode that
+explained introduced terms was drafted and removed to keep every
+invocation's token cost down.
+
+[The grader](../scripts/verify/prompt-improve-translation.mjs) is deterministic.
+It checks exact verbatim returns, preserved user tokens, accepted term sets
+(any listed alternative passes), forbidden technologies and weakened targets,
+numbers absent from the draft or context, a word cap, an appended glossary
+or first-person commentary about the rewrite, the run invitation, a single
+clarification question, directed removals without approval wording, and
+read-only tool use. Shell commands pass only as pipelines of a short list of
+inspection programs and read-only Git metadata commands, with no output
+redirection, command or process substitution, or helper programs. `npm test` runs it against
+synthetic good and bad responses. That proves the grader's mechanics, not the
+skill's behavior.
+
+The grader has known blind spots. It misses spelled-out numbers and cannot
+tell whether a clarifying question keeps the task fixed. Term matches show
+that a concept appears, not that it is used well. The strong regression case
+runs without the November fixture's unrelated notes, so it does not retest
+that the rewrite skips them. Prompt-text-only, revision and `run` behavior
+are covered only by the same-chat sequences below.
+
+To measure behavior, run each skill version on the same cases in fresh,
+isolated sessions, then grade the saved responses:
+
+```sh
+node scripts/verify/prompt-improve-translation.mjs run --skill <skill-folder> --arm candidate --out candidate.json
+node scripts/verify/prompt-improve-translation.mjs grade candidate.json
+```
+
+`run` starts one Claude Code session per case (two for context cases), so it
+spends model usage. Run it only with approval. Term sets are evidence of
+translation, not proof of quality: also read the prompts for proportionality,
+voice, and whether an inferred pattern stayed a suggestion.
+
+### Results for December 15, 2026
+
+Claude Code 2.1.348 ran Claude Sonnet 5.5 at medium effort, one isolated
+session per case and arm. The baseline is the skill at commit 7aaa4c6.
+
+All arms were regraded with the final grader. Expectations changed after
+reading responses: read-only shell searches (including `echo`) are accepted,
+the invitation may quote `run` and text after it counts as a note, directed
+removals need approval wording while a removal word in a sentence that opens
+with a prohibition, or directly after a hedge such as "can be" or
+"consider", does not, and the expert case accepts the draft plus additions
+within 80 words. The coupling and real-time cases were briefly made to require
+a question, then restored to accept a question or a scoped,
+technology-neutral prompt, because the brief that introduced translation
+shows this coupling draft translated rather than questioned. Medians are
+true medians over prompts, not questions, with any surrounding code fence
+removed as the grader does.
+
+| Arm | All its cases | 15 shared cases | Median prompt words (shared) |
+| --- | ---: | ---: | ---: |
+| Baseline | 12/21 | 9/15 | 56.5 |
+| Translation only | 14/15 | 14/15 | 88 |
+| Automatic Hilltop, first draft | 8/18 | 7/15 | 123 |
+| Automatic Hilltop, tightened | 13/18 | 10/15 | 96.5 |
+| Automatic Hilltop, repaired | 15/19 | 11/15 | 103 |
+| `hilltop` modifier, before trims | 14/20 | 12/15 | 88.5 |
+| Current: translation and `hilltop` modifier | 18/21 | 14/15 | 94.5 |
+
+Translation named the established concept in plain-language cases where the
+baseline mostly restated the draft: perceived performance, visual hierarchy
+and whitespace, profiling, findability and information architecture. Every
+arm that ran them returned the simple and strong prompts verbatim, except the
+baseline on the `hilltop` exact-instruction case, which has no modifier and
+kept the word `hilltop`. Every arm asked one
+question for the undecided migration, and used only read-only tools. Every
+arm added safeguards to the expert idempotency prompt; the current text and
+the baseline stayed within 80 words. The current text asked which page the
+slow-page case meant instead of translating it, and its `hilltop-name` prompt
+(84 words) exceeded a 70-word cap by adding an account-enumeration check.
+
+Translation also makes the skill less likely to ask before committing to a
+reading. Across four runs of each of the two ambiguous cases, the baseline
+asked 7 of 8 times (8 counting a question followed by a note), translation
+only 4 of 8, and the modifier text before trims 1 of 8. The current text
+asked the coupling question and not the real-time one in its single run.
+These differences are within run-to-run variation at this sample size.
+
+Automatic Hilltop was tried in three versions. The first applied every
+ambition move, added the same generic call for ambition to most improvement
+prompts, put an unstated 10x into the test-suite prompt, and exceeded ten
+word caps. The tightened version directed removals without approval. The
+repaired version still lengthened prompts and did not beat translation only
+on the shared cases, so it was removed in favor of the `hilltop` modifier.
+With the modifier, the export prompt (161 words) asked for the practical
+limit on the two existing servers, offered incremental export as one option
+and asked approval before removing work. The signup prompt questioned each
+step and field but ran to 188 words against a 170-word cap. An exact
+instruction under the modifier came back verbatim. The trims made the run
+invitation the last line; the text before them appended a note after it in
+two cases, and the current text in none.
+
+The 10x case first ran without context; the baseline and translation-only
+arms asked which interface was meant, so it was rerun with a prior message
+naming the screen. Those first runs are kept as superseded results.
+[The responses and grades](evidence/prompt-improve-translation/results.json)
+are recorded with skill digests. One run per case supports a comparison on
+these fixtures, not a release decision. Codex was not run. The November 24
+results describe the previous skill text. This version rewrote the verbatim
+rule and the pre-send check, so the nine November cases and the same-chat
+sequences below must be rerun on both hosts before release.
+
 ## Same-chat execution handoff
 
 Verify these turn sequences in fresh Codex and Claude Code sessions using

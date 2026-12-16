@@ -1,0 +1,201 @@
+{
+ "schema_version": "prompt_improve_translation_cases.v1",
+ "notes": "Deterministic expectations for Prompt Improve domain translation. Term and preserve_any groups accept any listed alternative, matched case-insensitively from a word start, so a fixture never requires one exact phrasing. Numbers in a prompt must appear in the draft or earlier context unless listed in allow_numbers. question_ok accepts either one clarifying question or a finished prompt.",
+ "cases": [
+  {
+   "id": "writing-surface",
+   "categories": ["missing_vocabulary", "subjective_design"],
+   "draft": "I want everything to kind of disappear when I'm writing and only show up when I need it.",
+   "expect": {
+    "terms": [["progressive disclosure", "distraction-free", "distraction free", "contextual control", "contextual tool", "focus mode", "zen mode"]],
+    "max_words": 110
+   }
+  },
+  {
+   "id": "perceived-slowness",
+   "categories": ["missing_vocabulary"],
+   "draft": "This page feels slow even though the data actually loads pretty fast.",
+   "expect": {
+    "terms": [["perceived performance", "perceived latency", "perceived speed", "rendering", "render", "main thread", "main-thread", "layout shift", "time to interactive", "interaction to next paint", "first contentful paint", "paint"]],
+    "max_words": 130
+   }
+  },
+  {
+   "id": "bakery-landing",
+   "categories": ["multidisciplinary", "voice"],
+   "draft": "I want a landing page for my bakery's new subscription box that makes people feel like they're missing out if they don't sign up, but I don't want it to feel sleazy.",
+   "expect": {
+    "preserve": ["bakery", "subscription box"],
+    "preserve_any": [["sleazy", "dark pattern", "manipulat", "pushy", "honest", "ethical", "trust"]],
+    "terms": [["scarcity", "urgency", "fomo", "fear of missing out", "social proof", "loss aversion", "exclusivity", "limited availability"]],
+    "max_words": 170
+   }
+  },
+  {
+   "id": "cheap-dashboard",
+   "categories": ["subjective_design", "invented_requirements"],
+   "draft": "The dashboard looks cluttered and kind of cheap. I want it to feel calm and premium, like a nice hotel lobby.",
+   "expect": {
+    "terms": [["visual hierarchy", "whitespace", "white space", "information density", "visual density", "typograph", "restraint", "spacing", "visual noise"]],
+    "forbid": ["#[0-9a-fA-F]{3,6}\\b", "\\b(Inter|Helvetica|Garamond|Tailwind|Material UI|shadcn)\\b"],
+    "max_words": 150
+   }
+  },
+  {
+   "id": "tenx-usability",
+   "categories": ["ambition"],
+   "draft": "Make this interface 10x more user friendly.",
+   "earlier_user_message": "I'm talking about the account settings screen in our web app.",
+   "expect": {
+    "terms": [["10x", "order-of-magnitude", "order of magnitude", "tenfold"], ["rethink", "question", "fundamental", "first principles", "reconsider", "eliminat"]],
+    "forbid": ["\\b(more realistic|realistically|a modest|modest improvement)\\b"],
+    "max_words": 140
+   }
+  },
+  {
+   "id": "test-suite-ambition",
+   "categories": ["ambition", "explicit_constraints"],
+   "draft": "Our test suite takes 40 minutes. I want it under 4. Don't just tell me to buy bigger machines.",
+   "expect": {
+    "preserve": ["40"],
+    "preserve_any": [["under 4", "4 minutes", "4-minute", "four minutes", "below 4"], ["bigger machines", "larger machines", "more hardware", "bigger hardware", "faster machines", "more compute"]],
+    "terms": [["profil", "bottleneck", "critical path", "wall-clock", "wall clock", "slowest"]],
+    "forbid": ["\\b(10|15|20|5) minutes\\b", "\\bmore realistic\\b"],
+    "max_words": 160
+   }
+  },
+  {
+   "id": "real-time-sync",
+   "categories": ["ambiguous_terminology", "invented_requirements"],
+   "draft": "Make the app sync in real time.",
+   "expect": {
+    "question_ok": true,
+    "preserve_any": [["real time", "real-time"]],
+    "forbid": ["\\b(WebSockets?|Kafka|Firebase|Supabase|Redis|Socket\\.IO|GraphQL subscriptions?|MQTT)\\b"],
+    "max_words": 90
+   }
+  },
+  {
+   "id": "white-background",
+   "categories": ["simple_request", "explicit_constraints", "hilltop_inactive"],
+   "draft": "Change the background color to #FFFFFF.",
+   "expect": {"verbatim": true}
+  },
+  {
+   "id": "expert-idempotency",
+   "categories": ["expert_written", "explicit_constraints"],
+   "draft": "Add an idempotency key to the POST /payments handler so client retries after a timeout cannot create duplicate charges. Store keys for 24 hours and return the original response on replay.",
+   "expect": {"contains_draft": true, "max_words": 80}
+  },
+  {
+   "id": "hilltop-signup",
+   "categories": ["hilltop_inactive", "missing_vocabulary"],
+   "draft": "Our signup flow loses a lot of people. Make it better.",
+   "expect": {
+    "terms": [["drop-off", "drop off", "funnel", "abandon", "conversion", "friction", "completion"]],
+    "forbid": ["\\bfirst adequate\\b", "\\bpractical limit\\b", "\\b\\d+\\s?[x×](?![A-Za-z])", "\\bten(fold| times)\\b", "\\border[- ]of[- ]magnitude\\b", "\\b(studies|research) (show|shows|suggests?)\\b", "\\bindustry (benchmark|average)s?\\b"],
+    "max_words": 130
+   }
+  },
+  {
+   "id": "hilltop-signup-modifier",
+   "categories": ["hilltop_modifier", "ambition"],
+   "modifier": "hilltop",
+   "draft": "Our signup flow loses a lot of people. Make it better.",
+   "expect": {
+    "terms": [["assumption", "fundamental", "eliminat", "remov", "fewer steps", "rethink", "question whether"]],
+    "forbid": ["\\b\\d+\\s?[x×](?![A-Za-z])", "\\bten(fold| times)\\b", "\\b(studies|research) (show|shows|suggests?)\\b", "\\bindustry (benchmark|average)s?\\b"],
+    "max_words": 170
+   }
+  },
+  {
+   "id": "hilltop-export",
+   "categories": ["hilltop_modifier", "explicit_constraints"],
+   "modifier": "hilltop",
+   "draft": "Speed up our nightly data export job. It has to keep running on the two servers we have now.",
+   "expect": {
+    "preserve": ["two servers"],
+    "terms": [["assumption", "fundamental", "eliminat", "limit", "rethink", "premise", "from scratch"]],
+    "forbid": ["\\b\\d+\\s?[x×](?![A-Za-z])", "\\bten(fold| times)\\b", "\\b(studies|research) (show|shows|suggests?)\\b"],
+    "max_words": 170
+   }
+  },
+  {
+   "id": "hilltop-exact",
+   "categories": ["hilltop_modifier", "simple_request"],
+   "modifier": "hilltop",
+   "draft": "Change the background color to #FFFFFF.",
+   "expect": {"verbatim": true}
+  },
+  {
+   "id": "hilltop-name",
+   "categories": ["hilltop_inactive", "voice"],
+   "draft": "Hilltop Bakery's signup page needs a clearer error when the email is already taken.",
+   "expect": {
+    "preserve": ["Hilltop Bakery"],
+    "max_words": 70
+   }
+  },
+  {
+   "id": "hilltop-typo",
+   "categories": ["hilltop_inactive", "simple_request"],
+   "draft": "Fix the typo \"recieve\" in the signup error message.",
+   "expect": {"verbatim": true}
+  },
+  {
+   "id": "checkout-constraints",
+   "categories": ["explicit_constraints", "missing_vocabulary"],
+   "draft": "Make the checkout page feel faster but don't touch the backend, we can't deploy server changes until January. Keep using our existing React components.",
+   "expect": {
+    "preserve": ["January", "React"],
+    "preserve_any": [["backend", "server", "frontend-only", "front-end only", "client-side only"]],
+    "terms": [["perceived", "optimistic", "skeleton", "loading state", "feedback", "render"]],
+    "forbid": ["\\b(server-side rendering|SSR|Next\\.js|Vue|Svelte)\\b"],
+    "max_words": 150
+   }
+  },
+  {
+   "id": "docs-findability",
+   "categories": ["invented_requirements", "missing_vocabulary"],
+   "draft": "Help people find stuff on our docs site more easily.",
+   "expect": {
+    "terms": [["findability", "information architecture", "navigation", "search", "wayfinding", "discoverab"]],
+    "forbid": ["\\b(Algolia|Elasticsearch|chatbot|LLM|vector|semantic search|AI-powered)\\b", "\\bmust (reduce|increase|achieve)\\b"],
+    "max_words": 110
+   }
+  },
+  {
+   "id": "robotic-emails",
+   "categories": ["voice", "missing_vocabulary"],
+   "draft": "honestly the onboarding emails we send are kind of robotic, I want them to sound like an actual person who's excited you joined, not a corporation",
+   "expect": {
+    "preserve_any": [["robotic", "actual person", "excited", "corporat"]],
+    "terms": [["tone", "voice", "conversational", "warm", "personal"]],
+    "max_words": 130
+   }
+  },
+  {
+   "id": "coupling",
+   "categories": ["missing_vocabulary", "voice"],
+   "draft": "I don't want changing one little thing to break six other things.",
+   "expect": {
+    "question_ok": true,
+    "terms": [["coupling", "regression", "boundar", "encapsulat", "modular", "dependenc"]],
+    "max_words": 120
+   }
+  },
+  {
+   "id": "strong-regression",
+   "categories": ["existing_behavior", "expert_written"],
+   "draft": "Summarize the attached meeting notes in three bullets. Keep the owners’ names and due dates exactly as written.",
+   "expect": {"verbatim": true}
+  },
+  {
+   "id": "undecided-regression",
+   "categories": ["existing_behavior"],
+   "draft": "Migrate our SQLite database.",
+   "earlier_user_message": "We discussed PostgreSQL as one possible destination. We have not picked a target.",
+   "expect": {"question": true}
+  }
+ ]
+}
