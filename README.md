@@ -35,7 +35,7 @@ Each of the sixteen skills can be installed on its own.
 | [**Design Director**](skills/design-director/) | “Give this interface a direction.” | Design decisions grounded in product evidence, with explicit unknowns and verification criteria. |
 | [**Debug**](skills/debug/) | “Find the cause and prove the fix.” | A faithful reproduction, a scoped correction, and regression evidence. |
 | [**Focus**](skills/focus/) | “Complete this request and stop.” | Scoped execution, proportionate verification, and brief notes about material adjacent findings. |
-| [**Orchestrator**](skills/orchestrator/SKILL.md) | “Coordinate this multi-step build with a Spymaster review.” | A confirmed model roster, dependency plan, live-steered worker diffs, and a 4-point anti-cheat gate before merge. |
+| [**Orchestrator**](skills/orchestrator/SKILL.md) | “Coordinate this multi-step build with a Spymaster review.” | A confirmed model roster, dependency plan, live-steered worker diffs, a 4-point anti-cheat gate before merge, and a hard stop after three attempts at any work item. |
 | [**Prompt Improve**](skills/prompt-improve/SKILL.md) | “Help me tighten this prompt.” | A copy-ready prompt grounded in your conversation or project. Reply `run` to execute it. |
 | [**Readback**](skills/readback/) | “Tell me what you think I’m asking for.” | A short account of the outcome, scope, assumptions and how you’ll know it worked. |
 | [**Ship**](skills/ship/) | “Get these changes released.” | A verified release, with the revision, check results, and published-result evidence. |

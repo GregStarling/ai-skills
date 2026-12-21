@@ -45,5 +45,5 @@ When a worker reports completion, `{SPYMASTER}` runs all four checks independent
 ## Verdict & Bounce Format
 
 - **`PASS`**: All 4 points verified clean; include exact commands run and observed results. Ready for `{COORDINATOR}` merge.
-- **`BOUNCE (Cycle 1/2 | 2/2)`**: List each defect with `file:line`, audit point violated (1–4), and exact failing command output. Return to the worker.
-- **`ESCALATE (Max 2 bounces reached)`**: After Cycle 2 fails, stop retrying and present the exact requested-vs-returned delta to the user.
+- **`BOUNCE (attempt N/3)`**: Use only when the attempt counter has a retry left. List each defect with `file:line`, audit point violated (1–4), and exact failing command output. Return to the worker.
+- **`ESCALATE (3 attempts used)`**: After the third attempt fails, for any mix of bounces, redirects, holds, stalls and repairs, stop retrying and present the exact requested-vs-returned delta to the user.

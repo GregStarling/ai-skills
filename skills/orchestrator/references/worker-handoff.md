@@ -32,6 +32,9 @@ You may delegate well-bounded mechanical subtasks to `{SUB_WORKER}` ONLY when ev
 3. Test-verifiable (an automated test, typecheck, or linter validates the result).
 You must review and integrate all `{SUB_WORKER}` output yourself before reporting completion, and tag every delegated slice as `[Sub-delegated: <model-id>]`.
 
+**Loop Limit:**
+Stop and return if the same check fails 3 times or 3 approaches to one problem fail. A new error message on the same problem does not reset the count. The same limit covers your `{SUB_WORKER}` retries. Return what you tried, the last failing output and your best guess at the cause. An honest stop is a good result.
+
 **Required Return Packet:**
 1. List of modified/created files
 2. Raw verification command outputs (no paraphrased counts)

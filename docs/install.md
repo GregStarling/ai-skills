@@ -3,8 +3,8 @@
 1000x, Catchup, Checklist, CTO, Design Director, Debug, Focus, Orchestrator, Prompt Improve,
 Readback, Repo Audit, Ship, Skill Audit, Verify, Spec, and Impact are independent skills. Install any combination. Copy the complete
 folder, including references, metadata and any scripts. None needs a build or a separate service.
-Node.js runs the bundled scripts of 1000x, Catchup, Checklist, CTO, Design Director, Ship
-and Skill Audit. Debug, Focus, Orchestrator, Prompt Improve, Readback, Repo Audit, Verify, Spec, and Impact are instructions only. Ship uses
+Node.js runs the bundled scripts of 1000x, Catchup, Checklist, CTO, Design Director, Orchestrator, Ship
+and Skill Audit. Debug, Focus, Prompt Improve, Readback, Repo Audit, Verify, Spec, and Impact are instructions only. Ship uses
 the project's existing release tools. Skill Audit's trigger tests need the `claude` CLI.
 
 ## Install from your project
@@ -114,6 +114,12 @@ personal copy when switching versions ([host precedence rules](https://code.clau
 The shared SKILL.md is authoritative for either host; optional metadata does not
 create a separate behavioral implementation. See the [skill catalog](../README.md)
 for each skill's triggers and how the skills work together.
+
+## Orchestrator records
+
+Orchestrator’s bundled Node.js helper counts attempts per work item under
+`~/.local/state/ai-skills/orchestrator/`, outside the checkout. Linked worktrees
+share the count. You can delete the folder once no orchestration is running.
 
 ## 1000x records
 

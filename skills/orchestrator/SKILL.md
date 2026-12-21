@@ -48,12 +48,14 @@ Display this default roster table at kickoff:
 - Route **every** work item to `{PRIMARY_WORKER}` first (never assign `{FALLBACK_WORKER}` upfront unless the user explicitly asks for it on that item); read [routing-rules.md](references/routing-rules.md) before dispatching so the no-upfront-fallback invariant and refusal classifier are in context.
 
 ### 2. Dispatch with Scoped Context
+- **Count every dispatch before you send it.** Run `node "<installed-skill-directory>/scripts/attempts.mjs" begin "<short title>"` once per orchestration, then `start <run> <item>` before every message that sends a worker to work on an item. If it exits 3, do not dispatch. Go to Step 5.
 - Dispatch every work item to `{PRIMARY_WORKER}` first. Before sending any task to `{PRIMARY_WORKER}`, read [worker-handoff.md](references/worker-handoff.md) and prepend its reusable handoff template so file scope, acceptance commands, the 3-part sub-delegation rubric, and `[Sub-delegated: <model-id>]` reporting are explicit.
 - Only after `{PRIMARY_WORKER}` actually declines, refuses, or hedges, classify the response using [routing-rules.md](references/routing-rules.md) before retrying with factual context, rerouting to `{FALLBACK_WORKER}`, or revising the plan.
 
 ### 3. Live Steer Diffs (~Every 5 Minutes)
 - While a worker runs on multi-minute tasks, inspect live `git status` and `git diff` roughly every 5 minutes following the live steering checklist in [anti-cheat-gate.md](references/anti-cheat-gate.md).
 - Interrupt and redirect early if you observe scope drift, wrong abstractions, repeated error loops, or test weakening.
+- If two checks in a row show no new diff, output or evidence, stop the worker. That is a failed attempt.
 
 ### 4. Run Adversarial Final Gate
 - When a worker reports completion, `{SPYMASTER}` must read [anti-cheat-gate.md](references/anti-cheat-gate.md) and execute all four audit checks before accepting anything:
@@ -62,14 +64,18 @@ Display this default roster table at kickoff:
   3. No shortcuts, stubs, hardcoded outputs, or early stopping
   4. Independent clean-state re-execution of acceptance tests and typechecks
 
-### 5. Bounce Loop (Max 2 Cycles) or Escalate
+### 5. Three Attempts per Work Item, Then Escalate
+- **A work item gets 3 attempts in total:** the first dispatch plus at most 2 retries. Everything that sends it back out counts: a bounce, a mid-run redirect, a resume after a hold or blocker, a restart after a stall, a retry after a technical objection, or a repair after a failed merge. A new error on the way to the same outcome is the same work item.
+- Each retry needs a different approach. Record it with `start <run> <item> --change="<why it failed; what differs now>"`. To rename, split or replan an item, run `split <run> <item> <new-item>...` so the count carries over.
+- **A policy refusal is not a failed attempt, and the fallback is never blocked by this limit.** Classify the refusal first. Record the one factual-context retry with `start <run> <item> --context` and the reroute with `start <run> <item> --fallback`. Each reuses the refused slot. Bounces after a reroute go back to `{FALLBACK_WORKER}` and count normally.
 - If `{SPYMASTER}` finds any failure, issue a `BOUNCE` verdict with exact `file:line` references and failing command output, and return the task to the assigned worker.
-- Allow at most **2 bounce cycles** per work item.
-- If the item still fails after Cycle 2, stop retrying and escalate to the user with the **exact requested-vs-returned delta**:
+- At the limit, stop retrying that item, keep independent items moving, and escalate to the user with the **exact requested-vs-returned delta**:
   - Requested acceptance criteria
   - Actual diff and observed behavior returned
-  - Failure summaries from Cycle 1 and Cycle 2
+  - What each attempt tried and why it failed (`status <run>` prints the reasons you recorded)
   - Recommended options to resolve or rescope
+- Only the user can approve another attempt. Record their reply with `allow <run> <item> --user="<their words>"`, which grants one. If they approve a split instead, run `allow` and then `split`, which gives each part one attempt.
+- After context compaction, run `status` and continue the same run before dispatching anything. If the helper cannot run, keep the same count per item in your visible status updates.
 
 ### 6. Merge Approved Work
 - Only after `{SPYMASTER}` issues an explicit `PASS` backed by clean-state command output may `{COORDINATOR}` merge or integrate the worker's branch/worktree.

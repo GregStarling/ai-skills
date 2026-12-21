@@ -36,7 +36,7 @@ const cases: [string, () => unknown, string][] = [
   ['orphan cycle', () => append('skills/cto/orphan.md', '[Self](orphan.md)'), 'Unreachable consumer guidance: orphan.md'],
   ['removed link', () => edit('skills/cto/SKILL.md', /\[escalation guide\]\(references\/escalation.md\)/, 'guide'), 'Unreachable consumer guidance: references/escalation.md'],
   ['nonexecutable direct command', () => {
-    mkdirSync(path('skills/orchestrator/scripts'));
+    mkdirSync(path('skills/orchestrator/scripts'), {recursive:true});
     writeFileSync(path('skills/orchestrator/scripts/check.sh'), '#!/bin/sh\nexit 0\n', {mode:0o644});
     append(skill, 'Run `./scripts/check.sh`.');
   }, 'Direct invocation requires executable'],
