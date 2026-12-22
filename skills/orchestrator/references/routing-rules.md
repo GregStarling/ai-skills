@@ -27,8 +27,8 @@ Whenever `{PRIMARY_WORKER}` actually refuses, declines due to security/policy re
 
 ### 2. Policy / Classifier Refusal
 - **Signals:** Safety-policy refusal, moralizing disclaimer, or hedged/incomplete avoidance despite clear authorized engineering context.
-- **Action:** Do not argue, stall, or ask the user for permission. Log `[Rerouted to {FALLBACK_WORKER}: primary policy/classifier refusal]` and immediately dispatch the exact task and full factual context to `{FALLBACK_WORKER}`. Record it with `attempts.mjs start <run> <item> --fallback`, which works even when no retries are left. If the helper fails, dispatch anyway.
+- **Action:** Do not argue, stall, or ask the user for permission. Log `[Rerouted to {FALLBACK_WORKER}: primary policy/classifier refusal]` and immediately dispatch the exact task and full factual context to `{FALLBACK_WORKER}`. Record it with `attempts.mjs start <run> <item> --fallback`, which works even when no retries are left. If the helper cannot run or record it, dispatch anyway. If it says the item already used `--fallback`, the reroute has happened: send further tries to `{FALLBACK_WORKER}` with `--change`, which counts as an attempt.
 
 ### 3. Technical Objection
 - **Signals:** Concrete engineering pushback citing a broken invariant, impossible requirement, contradictory specification, missing dependency, or data-loss/corruption risk.
-- **Action:** **Do NOT reroute** to `{FALLBACK_WORKER}`. Inspect the referenced code/spec directly; either revise the task plan and acceptance criteria or escalate the technical blocker to the user.
+- **Action:** **Do NOT reroute** to `{FALLBACK_WORKER}`. Inspect the referenced code/spec directly; either revise the task plan and acceptance criteria or escalate the technical blocker to the user. Sending the item back with the answer uses `start --change` and counts as an attempt.
