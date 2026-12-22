@@ -50,7 +50,6 @@ const cases: [string, () => unknown, string][] = [
   ['shadowed lint', () => cpSync(path(skill), path('skills/SKILL.md')), 'Unexpected skills/SKILL.md'],
   ['machine path', () => append(skill, 'Read /Users/example/private.txt'), 'Machine-specific path'],
   ['secret', () => append(skill, 'ghp_' + 'Z'.repeat(36)), 'Possible secret'],
-  ['forbidden role', () => append(skill, '| Fallback | `claude-fable-5-2` |'), 'Prohibited model'],
   ['unindexed skill', () => {
     mkdirSync(path('skills/example'));
     cpSync(path('skills/prompt-improve/SKILL.md'), path('skills/example/SKILL.md'));

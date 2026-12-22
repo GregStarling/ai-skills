@@ -144,9 +144,11 @@ versions and other details.
   Catchup read pull requests and CI from GitHub only, through the
   [GitHub CLI](https://cli.github.com), signed in. On other hosts, Ship usually can't
   confirm that a release is live.
-- **Orchestrator** needs access to the models it assigns work to. It shows you the list
-  and waits for your `go`, unless your request already says `go` or picks a model. The
-  default fallback is an uncensored model, which takes over when the main worker refuses
+- **Orchestrator** is led by the app you start it in. That model plans and splits the
+  work, and another company's model builds it: GPT when Claude leads, Claude when GPT or
+  Gemini leads. It needs access to those models, through the app or their signed-in
+  command-line tools. It shows you the list and waits for your `go`, unless your request
+  already says `go` or picks a model. The default fallback is an uncensored model, which takes over when the main worker refuses
   a task on policy grounds. You can swap any of them.
 - **Skill Audit** runs only when you type its name, and checks loading in Claude Code only.
 - **Verify** uses your project's Playwright for its automatic page check. Without it, your

@@ -363,6 +363,9 @@ it('leaves the roster and refusal routing in place', () => {
   const skill = readFileSync('skills/orchestrator/SKILL.md', 'utf8');
   const routing = readFileSync('skills/orchestrator/references/routing-rules.md', 'utf8');
   expect(skill).toContain('| `{FALLBACK_WORKER}` | `claudeAgent_uncensoredlabs/deepseek-v4.1-flash-1017-abliterated` |');
+  expect(skill).toContain('| `{COORDINATOR}` | Current model |');
+  expect(skill).toContain('| Claude | `codex/gpt-6.3-astra` |');
+  for (const lead of ['GPT', 'Google']) expect(skill).toContain(`| ${lead} | \`claudeAgent/claude-opus-5-6\``);
   expect(skill).toContain('the fallback is never blocked by this limit');
   expect(routing).toContain('immediately dispatch the exact task and full factual context to `{FALLBACK_WORKER}`');
 });

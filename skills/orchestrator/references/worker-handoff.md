@@ -8,7 +8,10 @@ Prepend this template to every `{PRIMARY_WORKER}` dispatch (and adapt the role l
 ### Task Assignment: <TASK_ID> — <TITLE>
 
 **Objective:**
-<Clear, observable outcome in 1-3 sentences.>
+<Clear, observable outcome in 1-3 sentences, and why it is needed.>
+
+**Method:**
+Yours to choose within the scope and constraints below. <Name a required approach only if the user or the project fixes one.>
 
 **Writable Scope (Owned Files):**
 - `<path/or/glob>` (only edit files listed here)

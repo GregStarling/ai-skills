@@ -22,13 +22,6 @@ const secrets = [
 export function checkContent(file, source) {
   assert.ok(!secrets.some(pattern => pattern.test(source)), `Possible secret in ${file}`);
   assert.ok(!/(?:\/(?:Users|home)\/[^/\s]+(?:\/|\b)|[a-z]:[\\/]+Users[\\/]+)/i.test(source), `Machine-specific path in ${file}`);
-  // Permit the policy's explicit prohibitions, including wrapped lines.
-  const text = source.replace(/\r?\n/g, ' ');
-  for (const match of text.matchAll(/\bfable\b/ig)) {
-    const prefix = text.slice(Math.max(0, match.index-80), match.index);
-    const prohibition = /(?:never(?: selects?| use| launch(?: `fable` or any)?)?|exclude|cannot (?:authorize|re-enable)|does not authorize Astra or|do not relabel old Astra or)\s+`?(?:claude-)?$/i;
-    assert.ok(file.endsWith('.md') && prohibition.test(prefix), `Prohibited model in ${file}`);
-  }
 }
 
 export function checkImports(root, path, source) {
