@@ -2,17 +2,18 @@
 
 ## Complete the Request. Then Stop.
 
-An agent can turn a small task into a refactor, a bug hunt, and a list of new
-decisions. Focus keeps execution within the user's request while preserving the
-quality and checks needed to make the result correct, safe, and usable.
+An agent can turn a small task into a refactor, a bug hunt and a list of new
+decisions. Focus holds it to what you asked for. It still runs the required
+checks, and it adds something you did not ask for only when the result would be
+wrong, unsafe or unusable without it.
 
-Adjacent findings stay brief notes for the user to consider. Necessary scope
-expansions get a one-line explanation. Reasonable assumptions keep work moving;
-material uncertainty gets a focused question or a clear blocker.
+Other problems it notices are not fixed and not buried in a closing remark. You
+get up to three as proposals, each with the file, what was seen, a check and
+what done looks like. Where the host has a tool for proposing tasks, such as the
+Claude desktop app, each should appear as a card you can start. Elsewhere they
+are numbered, and you can reply "do 1". Nothing starts until you say so.
 
-Plan requests produce plans. Analysis and recommendations retain depth,
-relevant alternatives, and thoughtful pushback. Verification follows risk,
-and valid checks are reused when the work they cover has not changed.
+If you ask for a plan, you get a plan. If you ask for analysis, you get all of it.
 
 ## Install and use
 
@@ -29,20 +30,7 @@ and needs no build or runtime helper.
 - Plan only: “Use Focus to plan the migration. Do not start implementing it.”
 - Natural language: “Stay on task. Complete this edit and stop.”
 
-Focus loads when you ask for it. To apply it to every execution task, add this
-line to your global `CLAUDE.md` or `AGENTS.md`, since a skill description
-cannot make a skill load on every request:
-
-```text
-For execution work (code, documents, edits, tasks), follow the Focus skill: keep to the requested scope, note adjacent findings instead of acting on them, and stop when the deliverable and its necessary checks are done.
-```
-
-## Composition
-
-Focus bounds the work while other skills provide their relevant procedures.
-Debug can prove a correction. CTO or Checklist can track the requested outcome.
-Ship can complete an authorized release. Their checks still apply within that
-outcome. No companion skill is required, and Focus adds no tracking files or
-permissions.
+Focus applies when you ask for it. It works alone or beside other skills, whose
+required checks still apply, and it adds no tracking files or permissions.
 
 [Canonical instructions](SKILL.md)

@@ -4,9 +4,9 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import lockfile from 'proper-lockfile';
-import { isMap, parseDocument } from 'yaml';
+import { isPublishedCopy, retired } from './retired.mjs';
 
-const retired = ['delegate', 'refresh-models'];
+const impactMoved = 'Impact is retired. Its old-data check now lives in Ship.';
 
 const instruction = 'When I ask you to check how existing software behaves, invoke the installed `verify` skill with the Skill tool before running the check.';
 
@@ -53,28 +53,14 @@ async function checkDirectory(path) {
   return entry;
 }
 
-async function matchesRetiredSkill(target, name) {
-  const file = join(target, 'SKILL.md');
-  if (!(await inspect(file))?.isFile()) return false;
-  const source = await readFile(file, 'utf8');
-  const header = /^---[ \t]*\r?\n([\s\S]*?)^---[ \t]*\r?$/m.exec(source);
-  if (!header || header.index !== 0) return false;
-  const doc = parseDocument(header[1]);
-  return !doc.errors.length && !doc.warnings.length && isMap(doc.contents) && doc.get('name') === name;
-}
-
 async function removeRetired(agent, directory) {
   for (const name of retired) {
     const target = join(directory, name);
-    try {
-      const entry = await inspect(target);
-      if (!entry) continue;
-      if (!entry.isDirectory() || !await matchesRetiredSkill(target, name)) {
-        console.warn(`Warning: kept ${target}. Expected a real directory with a regular SKILL.md named ${name} in frontmatter.`);
-        continue;
-      }
-    } catch (error) {
-      console.warn(`Warning: kept ${target}. Could not verify the retired skill (${error.code ?? 'invalid frontmatter'}).`);
+    const entry = await inspect(target);
+    if (!entry) continue;
+    // Only an exact published copy is ours to delete. The name alone proves nothing.
+    if (!entry.isDirectory() || !await isPublishedCopy(name, target)) {
+      console.warn(`Warning: kept ${target}. This collection's ${name} is retired, but this is not an unedited copy of it. If you do not want it, delete it yourself.`);
       continue;
     }
     await rm(target, { recursive: true });
@@ -82,7 +68,46 @@ async function removeRetired(agent, directory) {
     if (name === 'delegate') {
       console.log('If configured, remove the “Delegate routing (test period)” block from CLAUDE.md, Codex UserPromptSubmit hooks running scripts/audit-context.mjs, and any Delegate helper references in AGENTS.md or other instructions.');
     }
+    if (name === 'impact') console.log(impactMoved);
   }
+}
+
+const turnsOff = value => /^(1|true)$/i.test(value);
+
+// Claude Code's built-in /ship stops a custom one from loading unless it is turned off:
+// https://code.claude.com/docs/en/ship-command-troubleshooting
+// Later files win, as in Claude Code. Settings are only read, never written.
+async function noteBuiltInShip(files) {
+  let [fix] = files;
+  let off = false;
+  let disabled = turnsOff(process.env.CLAUDE_CODE_DISABLE_SHIP);
+  for (const file of files) {
+    let settings;
+    try {
+      settings = JSON.parse(await readFile(file, 'utf8'));
+    } catch {
+      continue; // Missing or unreadable settings cannot show that it is off.
+    }
+    const override = settings?.skillOverrides?.['ship-local'];
+    if (override !== undefined) {
+      off = override === 'off';
+      fix = file;
+    }
+    const variable = settings?.env?.CLAUDE_CODE_DISABLE_SHIP;
+    if (variable !== undefined) disabled = turnsOff(variable);
+  }
+  if (off || disabled) return;
+  console.log(`Note: some Claude Code versions replace /ship with a built-in command and do not load this skill. To use this skill, merge { "skillOverrides": { "ship-local": "off" } } into ${fix} (Claude Code 2.1.333 or later) and restart Claude Code. This installer does not change settings.`);
+}
+
+async function noteCodexPrompt() {
+  const file = join(resolve(process.env.CODEX_HOME?.trim() || join(homedir(), '.codex')), 'prompts', 'ship.md');
+  try {
+    if (!await inspect(file)) return;
+  } catch {
+    return; // An unreadable prompts folder must not fail a finished install.
+  }
+  console.log(`Note: the older Codex prompt ${file} also runs on /ship, so two sets of instructions can apply. Move it out of that folder to use only this skill. This installer does not remove it.`);
 }
 
 // Compare the whole tree, including extra files, without following installed links.
@@ -144,8 +169,9 @@ Defaults to all skills for both codex and claude-code in the current project.
   --agent        Select codex or claude-code. Repeat to select both.
   -h, --help     Show this help.
 Rerun to update: installed skills are overwritten with this version.
-Even a named install removes matching retired delegate and refresh-models copies
-for the selected agents and scope. Review old hooks and instructions manually.
+Even a named install removes unedited copies of this collection's retired delegate,
+refresh-models and impact skills for the selected agents and scope. Edited copies and
+your own skills with those names are kept. Review old hooks and instructions manually.
 Verify for Claude Code also adds an instruction to your personal CLAUDE.md.
 Available: ${catalog.join(', ')}`);
     return;
@@ -153,6 +179,7 @@ Available: ${catalog.join(', ')}`);
 
   const skills = new Set(positionals.length ? positionals : catalog);
   for (const name of skills) {
+    if (name === 'impact') throw new Error(`Unknown skill "impact". ${impactMoved} Install ship instead.`);
     if (!catalog.includes(name)) throw new Error(`Unknown skill "${name}". Available: ${catalog.join(', ')}`);
     const file = join(source, 'skills', name, 'SKILL.md');
     if (!(await inspect(file))?.isFile()) throw new Error(`Incomplete package: missing ${file}`);
@@ -208,4 +235,12 @@ Available: ${catalog.join(', ')}`);
   }
   if (configure) await configureClaude(claude);
   for (const [agent, directory] of destinations) await removeRetired(agent, directory);
+  if (skills.has('ship')) {
+    if (agents.has('claude-code')) {
+      const files = [join(claude, 'settings.json')];
+      if (!values.global) files.push(join(cwd, '.claude/settings.json'), join(cwd, '.claude/settings.local.json'));
+      await noteBuiltInShip(files);
+    }
+    if (agents.has('codex')) await noteCodexPrompt();
+  }
 }

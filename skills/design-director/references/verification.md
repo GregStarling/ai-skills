@@ -1,7 +1,8 @@
 # Verification and correction
 
-Match proof to risk. Every visual change needs a real rendered capture and a
-fresh independent critic. Interaction, uncertainty, and high-risk work add the
+Match proof to risk. Every visual change needs a real rendered capture that the
+agent opened. An independent critic can look for faults, but never picks the look
+or delays showing the options. Interaction, uncertainty, and high-risk work add the
 relevant states, viewports, keyboard/focus, reduced motion, errors/recovery, and
 interaction evidence.
 
@@ -23,8 +24,8 @@ Categorize each finding:
 
 Emit `preserve` for the first two and correct the implementation or content.
 When a host runtime provides a remediation channel, route those findings
-through it. In standalone use, apply the corrections directly and keep the
-resolution advisory. Route the third to an `amend` proposal; never force code to conform to
+through it. In standalone use, apply the corrections if the user asked for changes,
+otherwise report them. Keep the resolution advisory. Route the third to an `amend` proposal; never force code to conform to
 a disproved principle. There is intentionally no fifth “correction”
 constitution resolution.
 

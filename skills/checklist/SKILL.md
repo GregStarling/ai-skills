@@ -1,8 +1,8 @@
 ---
 name: checklist
 description: >-
-  Defines what counts as done and checks each requirement against evidence,
-  with a blind review before close-out. Use when the user asks for an
+  Defines what counts as done, builds it, re-runs each check and has an
+  independent reviewer try to break the result. Use when the user asks for an
   acceptance checklist, a completion audit or proof that the whole task is
   finished, e.g. "prove it's done", "what's still missing from the delivery?",
   "make sure this is actually complete", "/checklist" or "$checklist". Do not
@@ -13,72 +13,83 @@ description: >-
 
 # Checklist
 
-Define observable acceptance criteria from the request, preserve later corrections, and show which criteria the delivered work actually satisfies. The checklist is the task's item record and handoff.
+- **BUILD** is the default. A bare `/checklist` or `$checklist` after a discussion means go, even after an earlier "don't start yet".
+- **AUDIT** only when asked to check existing work. Do every step except fixing: gaps stay open.
+- **PLAN** only when asked for the list alone ("just the checklist", "plan only", "don't build"). Do step 1 and stop.
 
-## Default to BUILD
+## 1. Show the checklist first
 
-A bare `/checklist` or `$checklist` after discussion is the go-ahead to BUILD and overrides an earlier "don't start yet".
-
-- **BUILD** — your first message, before any tool call, is the checklist in chat, even if you summarized a plan earlier: one compact line per item with ID, outcome and check, then each superseded requirement marked superseded. Save it to the record. Then implement within scope and verify in the same turn without waiting for approval. Ask only if a missing decision blocks progress.
-- **AUDIT** — only when asked to check existing work. Record gaps as open items with failure evidence. The audit can finish with open items. Fixes require authorization.
-- **PLAN** — only when the user asks for the checklist without implementation ("just the checklist", "plan only", "don't build").
-
-Give an explicitly read-only request its record in chat. When the user specifies which files or paths to change or forbids extra files or cleanup, leave no working-tree changes outside that scope. Keep the checklist at `$(git rev-parse --absolute-git-dir)/.checklists/<task-id>.md` with its history and review inventory alongside it. Use chat only if that location is unavailable or disallowed. Never widen the scope or an acceptance criterion to allow your own artifacts.
-
-For other requests, use the project's established record if it supports the checklist format. Otherwise use `.checklists/<task-id>.md`. Only the user can waive a required outcome, authorize publication, or widen the scope.
-
-## Define and preserve requirements
-
-Trace each explicit requirement to its source. Mark superseded requirements as such in the Change Log or Exclusions and omit them from Items. Add an implied item when leaving it out would make the requested result incomplete, defective, or unusable. Use the actual callers, users, delivery environment, and credible failure cases to decide what matters. The [discovery guide](references/discovery.md) offers questions for an unfamiliar or complex task. Record material failure scenarios and the checks that cover them. A straightforward task can have none.
-
-For a small, straightforward BUILD, skip the references. Use these `##` headings in order — Request (quote the user, include constraints and revision), Definition of Complete, Items, Decisions, Pre-Mortem, Exclusions, Change Log, Verification, Close-Out, Resume. Under Items repeat this pattern with stable IDs.
+In BUILD, your first message, before any tool call, is the checklist in chat, even if you summarized a plan earlier. Aim for one screen:
 
 ```text
-- [ ] C-001 [build] Observable outcome
-  - Source: User request
-  - Accept: Specific success condition
-  - Verify: Check that could fail
-  - Evidence: Pending.
-  - Depends on: None.
+| Who | Workspace | Report |
+| --- | --- | --- |
+| Owner, signs in as super admin | see, change; add ?; remove, hand over: no | see; everything else: no |
+| Member | see; everything else: no | add, see, change, remove; hand over: no |
+
+- [ ] C-1 The owner can rename any workspace | check: `npm test -- rename-workspace`
+- [ ] C-2 A member cannot rename one | check: `npm test -- rename-denied`
+- [ ] C-3 The weekly email is readable on a phone | check: open it 390px wide
+
+Superseded: daily email. You changed it to weekly.
+Later, as you asked: billing.
+Only you can do: add the email provider's key.
+Costly to change later: one database for all customers.
 ```
 
-Mark `[x]` only with verified evidence. Start Close-Out with separate bullets `- Review: pending`, `- Inventory: pending`, `- Result: pending`. For other tasks, findings, exceptions or corrections, consult the relevant [format sections](references/checklist-format.md). Create release items only for an authorized release. Retain evidence and authority for exceptions. Log corrections with the ID, original criterion, justification, and decision.
+- **Grid**, required for a product with users: real people by the things they work with, with a row for the user in the role they will actually sign in with. Every cell covers add, see, change, remove and hand over. Write "no" explicitly and `?` for a guess. For a library or command-line tool, list install, first run, configure, upgrade and remove instead.
+- **Items**, one line each: an outcome someone could observe and a check that could fail. Cover every stated requirement and later correction, each grid cell that matters, and the failure, empty and permission cases without which the result is unusable. Leave out extras.
+- **Superseded** requirements and, under **Later**, work the user put off. Neither goes in the items.
+- What only the user can do, and at most three costly choices with the option you are taking.
 
-When you accept new requirements or findings, run the bundled validator on the saved checklist. For a file in `.checklists/` it automatically retains changes to requirement definitions, findings, and the Change Log in `<file>.history/`. Preserve that directory with the checklist across sessions and commits. A valid open checklist also records its requirements.
+Then build and verify in the same turn without waiting for approval. Ask only if a missing decision blocks the work. Settle each `?` from the project and report any surprise.
+
+## 2. Save it and keep it honest
+
+Save the user's requests, quoted, and then the list in `.checklists/<task-id>.md`. When resuming, start from that file. If the user limits which files may change or forbids extra files, use `$(git rev-parse --absolute-git-dir)/.checklists/<task-id>.md`. For a read-only request, or if that is not writable, keep it in chat.
+
+Fit the check commands to the project, then save. **Required:** run this as soon as the list is saved, when items are added and before reporting. It runs no checks; it shows items later dropped or reworded:
 
 ```sh
-node "<installed-skill-directory>/scripts/validate-checklist.mjs" "<checklist-path>"
+node "<installed-skill-directory>/scripts/compare.mjs" .checklists/<task-id>.md
 ```
 
-For an existing checklist, supply an earlier copy with `--baseline <path>` when available. The original `--init-baseline` command still saves the first version and enables tracking for a checklist outside `.checklists/`. History starts at the first observed version. For read-only checks, add `--read-only` to compare against existing history without recording a revision.
+- Tick an item only after seeing it work, and add `| saw: <what you ran or did, and the result>`.
+- Never delete or renumber an item, or remove its box. Only the user can drop one: add `| dropped: <their words>`. Mark `| yours: <action>` only for what the user alone can do. Hard work is neither.
+- If later work could affect a ticked item, untick it and check again.
 
-## Verify the work
+Read the [record guide](references/record.md) when the script's output is unclear or the record is in an older format.
 
-Work in dependency order where it matters. Store the command or observation, inputs, target revision or environment, and the result with the item. Existing valid evidence can cover several items. A defect needs a check that distinguishes the original failure from the correction. For a release, exercise the changed behavior at the authorized destination. Preserve the applicable project checks, approval boundaries, and unrelated user work.
+## 3. Build and check
 
-If a change invalidates evidence, reopen affected items and dependent items, mark the old evidence stale, and recheck the relevant behavior. Record new scope, evidence, and meaningful discoveries as they arise. Give a genuine external blocker its dependency and the action needed. Continue independent work within scope.
+Checks must be safe to repeat and use test data. Check behavior, not that some text or file exists. Read the output, not just the exit code: no tests, only skipped tests or a hidden failure (`|| true`) shows nothing. For a bug, see the check fail before the fix. Never loosen a test, lint rule or CI setting to get a pass.
 
-## Close out and report
+The second failure of one kind gets one fix for the whole kind. After three failed attempts at a problem, stop on it, say so and continue with the rest.
 
-When implementation items have evidence, run a blind close-out. Use the [full close-out](references/close-out.md) unless this is a small, straightforward BUILD with optional independence. Required independence stays open until satisfied.
+This skill does not authorize publishing, spending, destructive actions, or using real credentials or real user data. Add release items only for a release the user authorized. Leave unrelated and uncommitted user work alone, keep the project's approval steps, and ask before fixing anything outside the request.
 
-For that small BUILD, give one fresh reviewer only the original request, constraints, relevant context and complete diff (including new files). Ask it to return required outcomes, failure cases and suspected gaps in one pass without exploring the repo or seeing the checklist. Save its inventory beside the checklist (in chat for chat records) before comparing it with the items, artifacts and check results. Record Review (`independent inventory, executor comparison`), Inventory location and Result (`PASS` only after resolving material gaps).
+## 4. Have it attacked: required
 
-If no reviewer is available and independence is optional, derive and save the inventory yourself without consulting the checklist. Record and disclose `self (not independent)`. Use the full close-out for insufficient context or material findings. Reopen affected items and record findings and resolutions.
+Do this before reporting, however small the build. Give one fresh agent the user's requests, the constraints and the complete change, including new files. Withhold the checklist, your summary and your ideas for what to test. Ask it to:
 
-Check your working-tree changes, including untracked files, against the original request. Run the validator with `--status-line` to report the result. It checks the record, including retained requirements and the recorded review. Verify the underlying behavior with the item's own evidence. For chat records or an unavailable validator, inspect the entries, identify the limitation, and report the observed state.
+- choose its own three to five ways to break the riskiest behavior, apply each in a throwaway copy and report which of the project's checks still pass;
+- try failure paths, permissions, repeated or simultaneous use and missing data;
+- name anything the request needs that is absent, including things a user can add but not change or remove.
 
-- **CHECKLIST VERIFIED COMPLETE** requires verified evidence for every required item and a passing close-out.
-- **CHECKLIST ACCEPTED WITH EXCEPTIONS** identifies explicitly waived requirements.
-- **CHECKLIST OPEN** identifies actionable or unverified work.
-- **CHECKLIST BLOCKED** identifies the genuine external dependency that prevents all remaining progress.
+For a product with users, also have a fresh agent use it as the first real user, starting from empty and through the screens only, and list what the product can do that no screen reaches. If CTO is leading, it runs this pass, so do not repeat it.
 
-End the final report with the validator's status line, copied verbatim. Without a passing close-out, the result is not VERIFIED COMPLETE. In the final report, put each check's exact command and observed result beside the item it proves. Fill remaining evidence or next-action fields. Keep findings, corrections and the next action in the record.
+Add each real gap in the request as a new item, fix it, and have the repairs rechecked once. Replace any check that still passed while the feature was broken.
 
-## Working with other skills
+If no fresh agent is available, attack it yourself from the request before rereading the list, and report "not independent". An independent review the user required stays open.
 
-When CTO owns the build, use this checklist as its active item record. Keep the destination, dependencies, decisions and evidence alongside the requirements. CTO derives counts and completion state from the checklist validator. If adopting a checklist mid-build, reconcile outstanding items and earlier evidence once and link the prior ledger to the active record.
+## 5. Re-run and report
 
-One blind close-out can also satisfy CTO review when its independent reviewer, artifact, scope and verdict meet every applicable requirement. Record that review once and reopen it when the applicable policy requires a fresh review. An explicitly required independent review remains open until performed.
+After the last change, repeat every check yourself, update each `saw:` and run the script again.
 
-Use Verify's evidence for the exact flow and environment it exercised, Debug's before-and-after results for a repaired defect, and Ship's published-destination proof for authorized release items. Each can supply evidence without creating a second tracker.
+Report each item with its command and result, everything the script lists, and each break the attack tried with the checks that still passed. End with:
+
+- `Checklist: <n> of <total> items shown working`, naming the rest. Count only behavior seen working in this round
+- `You need to do: <X, or nothing>`
+- `Not proven: <what, or nothing>`
+
+Say "complete" only if every item was shown working and the attack left nothing open. If CTO is leading, hand it these lines and the record's path.

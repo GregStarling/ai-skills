@@ -177,3 +177,144 @@ process.exit(prompt === 'limit' ? 1 : 0);
   }
  });
 });
+
+describe('skill-audit load check', () => {
+ const SECRET = 'PRIVATE-MESSAGE-TEXT';
+ const soon = (seconds = 60) => new Date(Date.now() + seconds * 1000).toISOString();
+ const long = 'Releases finished repository changes through the authorized path and proves delivery at the destination.';
+ type Entry = Record<string, unknown>;
+ const base = (extra: Entry): Entry => ({entrypoint: 'claude-desktop', version: '2.1.345', cwd: '/work/app', timestamp: soon(), uuid: Math.random().toString(36), ...extra});
+ const list = (names: string[], extra: Entry = {}, attachment: Entry = {}) => base({type: 'attachment', attachment: {type: 'skill_listing', isInitial: true, names, content: names.map((n) => `- ${n}: ${long}`).join('\n'), ...attachment}, ...extra});
+ const user = (text: string, extra: Entry = {}) => base({type: 'user', message: {content: [{type: 'text', text}]}, ...extra});
+ const agent = (text: string, extra: Entry = {}) => base({type: 'assistant', message: {content: [{type: 'text', text}]}, ...extra});
+ const load = (name: string, extra: Entry = {}) => user(`Base directory for this skill: /home/x y/.claude/skills/${name}\n\n${SECRET}`, {isMeta: true, ...extra});
+ const refuse = (name: string) => user(`Tell the user this, in these words, and do nothing else:\n\nNothing started. A custom /${name} isn't loaded, because Claude Code has a built-in command of that name.`, {isMeta: true});
+ function home(skills: Record<string, string>, sessions: Record<string, (Entry | string)[]>, settings?: Entry) {
+  const root = mkdtempSync(join(tmpdir(), 'load-check-')); temporary.push(root);
+  const config = join(root, 'home/.claude'), project = join(root, 'project');
+  mkdirSync(join(config, 'projects/-work-app/subagents'), {recursive: true}); mkdirSync(project);
+  for (const [name, extra] of Object.entries(skills)) { mkdirSync(join(config, 'skills', name), {recursive: true}); writeFileSync(join(config, 'skills', name, 'SKILL.md'), `---\nname: ${name}\ndescription: ${long}\n${extra}---\nBody.\n`); }
+  for (const [name, entries] of Object.entries(sessions)) writeFileSync(join(config, 'projects/-work-app', name), entries.map((e) => typeof e === 'string' ? e : JSON.stringify(e)).join('\n'));
+  if (settings) writeFileSync(join(config, 'settings.json'), JSON.stringify(settings));
+  const env: NodeJS.ProcessEnv = {...process.env, HOME: join(root, 'home')}; delete env['CLAUDE_CONFIG_DIR'];
+  const run = (cwd = project) => { const r = spawnSync(process.execPath, [script('skill-audit', 'load-check.mjs')], {cwd, encoding: 'utf8', env}); expect(r.stderr).toBe(''); expect(r.stdout).not.toContain(SECRET); return r; };
+  return {config, project, run};
+ }
+ it('says the checked skills loaded only when every one was offered', () => {
+  const r = home({ship: '', notes: ''}, {'a.jsonl': [list(['ship', 'notes', 'other'])]}).run();
+  expect(r.stdout).toContain('| claude-desktop 2.1.345 |'); expect(r.stdout).toContain('loaded=2 | problems=0 | cannot tell=0');
+  expect(r.stdout).toContain('RESULT | ALL 2 CHECKED SKILLS LOADED'); expect(r.stdout).toContain('| not checked=0'); expect(r.status).toBe(0);
+ });
+ it('names a skill replaced by a built-in, with the fix, and remembers it after recovery', () => {
+  const lost = list(['notes', 'ship-local']);
+  const now = home({ship: '', notes: ''}, {'a.jsonl': [lost]}).run();
+  expect(now.stdout).toMatch(/^ {2}ship \| REPLACED BY BUILT-IN .*"skillOverrides": \{"ship-local": "off"\}/m);
+  expect(now.stdout).toContain('RESULT | PROBLEMS in Claude Code | problems=1'); expect(now.status).toBe(1);
+  const later = home({ship: '', notes: ''}, {'a.jsonl': [lost], 'b.jsonl': [list(['ship', 'notes'], {timestamp: soon(120)})]}).run();
+  expect(later.stdout).toContain('RESULT | ALL 2 CHECKED SKILLS LOADED');
+  expect(later.stdout).toContain('earlier: ship was replaced by a built-in in 1 skill lists');
+  // The fix was written after the last session, so nothing yet shows that it worked.
+  const old = list(['notes', 'ship-local'], {timestamp: new Date(Date.now() - 6e4).toISOString()});
+  const fixed = home({ship: '', notes: ''}, {'a.jsonl': [old]}, {skillOverrides: {'ship-local': 'off'}}).run();
+  expect(fixed.stdout).toMatch(/ship \| CANNOT TELL \| a built-in had replaced it; the fix has been set since/); expect(fixed.status).toBe(2);
+  // Still replaced in a session newer than the fix: the fix did not work.
+  expect(home({ship: '', notes: ''}, {'a.jsonl': [lost]}, {skillOverrides: {'ship-local': 'off'}}).run().stdout).toContain('ship | REPLACED BY BUILT-IN');
+ });
+ it('separates missing, hidden, manual-only, newly installed and same-named skills', () => {
+  const r = home({gone: '', off: '', typed: 'disable-model-invocation: true\n', taken: '', kept: '', 'kept-local': ''}, {'a.jsonl': [list(['taken', 'kept-local'], {}, {content: '- taken: An unrelated tool that formats spreadsheets.\n- kept-local: ' + long})]}, {skillOverrides: {off: 'off'}}).run();
+  expect(r.stdout).toMatch(/^ {2}gone kept \| MISSING \|/m); // The user owns kept-local, so it is no sign of a built-in.
+  expect(r.stdout).toMatch(/^ {2}off \| HIDDEN BY A SETTING \|/m);
+  expect(r.stdout).toMatch(/^ {2}typed \| CANNOT TELL \| it runs only when typed/m);
+  expect(r.stdout).toMatch(/^ {2}taken \| DIFFERENT SKILL LISTED \|/m);
+  expect(r.stdout).toContain('RESULT | PROBLEMS in Claude Code | problems=4 | cannot tell=1');
+  const fresh = home({fresh: ''}, {'a.jsonl': [list(['other'], {timestamp: '2026-01-02T00:00:00.000Z'})]}).run();
+  expect(fresh.stdout).toMatch(/fresh \| CANNOT TELL \| installed or changed after that session/); expect(fresh.status).toBe(2);
+ });
+ it('says CANNOT TELL for absent, changed, corrupt, future or temporary-folder records', () => {
+  const cases: Record<string, (Entry | string)[]> = {
+   absent: [user('hello'), agent('hi')],
+   changed: [list([], {}, {names: undefined, skills: ['ship']})],
+   corrupt: ['{"attachment":{"type":"skill_listing","isInitial":true,"names":["ship"', 'null', '[]', '"skill_listing"', '{"type":"user"}', '{"type":"assistant","message":null}'],
+   future: [list(['ship'], {timestamp: '9999-01-01T00:00:00Z'})],
+   undated: [list(['ship'], {timestamp: 'soon'})],
+   sidechain: [list(['ship'], {isSidechain: true})],
+   temporary: [list(['ship'], {cwd: '/private/tmp/trial'})],
+   quoted: [user(`{"type":"skill_listing","isInitial":true,"names":["ship"]}`)],
+  };
+  for (const [name, entries] of Object.entries(cases)) {
+   const r = home({ship: ''}, {'a.jsonl': entries}).run();
+   expect(r.stdout, name).toContain('RESULT | CANNOT TELL'); expect(r.status, name).toBe(2);
+  }
+  const none = home({}, {}).run();
+  expect(none.stdout).toContain('RESULT | CANNOT TELL'); expect(none.status).toBe(2);
+  // One good record does not excuse a damaged one that may be newer.
+  const damaged = home({ship: ''}, {'a.jsonl': [list(['ship']), '{"attachment":{"type":"skill_listing","names":["notes"']}).run();
+  expect(damaged.stdout).toContain('1 records could not be read'); expect(damaged.status).toBe(2);
+  // A later version that stops writing the record must not leave the old answer standing.
+  const stale = home({ship: ''}, {'a.jsonl': [list(['ship'])], 'b.jsonl': [user('hi', {timestamp: soon(600), version: '3.0.0'}), agent('hi')]}).run();
+  expect(stale.stdout).toContain('a newer session in this app kept no skill list'); expect(stale.status).toBe(2);
+  // Nor must one that changes the record so its lists are no longer recognised.
+  const altered = home({ship: ''}, {'a.jsonl': [list(['ship'])], 'b.jsonl': [list(['ship-local'], {timestamp: soon(600)}, {isInitial: undefined}), user('hi', {timestamp: soon(601)}), agent('hi')]}).run();
+  expect(altered.stdout).toContain('a newer session in this app kept no skill list'); expect(altered.status).toBe(2);
+ });
+ it('names everything in a skills folder that it could not check', () => {
+  const fixture = home({ship: ''}, {'a.jsonl': [list(['ship'])]}), skills = join(fixture.config, 'skills');
+  mkdirSync(join(skills, 'synced/account/deck'), {recursive: true}); writeFileSync(join(skills, 'synced/account/deck/SKILL.md'), '');
+  mkdirSync(join(skills, 'synced/account/.staging/x'), {recursive: true}); writeFileSync(join(skills, 'synced/account/.staging/x/SKILL.md'), '');
+  mkdirSync(join(skills, 'empty')); writeFileSync(join(skills, 'notes.txt'), '');
+  const partial = fixture.run();
+  expect(partial.stdout).toContain('NOT CHECKED | empty (no SKILL.md), 1 skills in synced\n');
+  expect(partial.stdout).toContain('RESULT | ALL 1 CHECKED SKILLS LOADED in Claude Code | problems=0 | cannot tell=0 | not checked=2'); expect(partial.status).toBe(0);
+  symlinkSync(join(fixture.project, 'gone'), join(skills, 'moved'));
+  mkdirSync(join(skills, 'inner')); symlinkSync(join(fixture.project, 'gone.md'), join(skills, 'inner/SKILL.md'));
+  const dangling = fixture.run();
+  expect(dangling.stdout).toMatch(/^ {2}inner moved \| UNREADABLE \|/m); expect(dangling.status).toBe(1);
+  // A project skills folder that is itself a dead link.
+  const linked = home({ship: ''}, {'a.jsonl': [list(['ship'])]});
+  mkdirSync(join(linked.project, '.claude')); symlinkSync(join(linked.project, 'gone'), join(linked.project, '.claude/skills'));
+  expect(linked.run().stdout).toContain('CANNOT TELL | a skills folder cannot be read'); expect(linked.run().status).toBe(2);
+ });
+ it('finds project skills from a subfolder, up to the repository root', () => {
+  const fixture = home({ship: ''}, {'a.jsonl': [list(['ship'])]}), sub = join(fixture.project, 'sub/deep');
+  const put = (folder: string, name: string) => { mkdirSync(join(folder, '.claude/skills', name), {recursive: true}); writeFileSync(join(folder, '.claude/skills', name, 'SKILL.md'), `---\nname: ${name}\ndescription: ${long}\n---\n`); };
+  mkdirSync(sub, {recursive: true}); mkdirSync(join(fixture.project, '.git'));
+  put(fixture.project, 'local'); put(join(fixture.project, 'sub'), 'nearer'); put(join(fixture.project, '..'), 'outside');
+  const r = fixture.run(sub);
+  expect(r.stdout).toContain('no session record lists skills for this project: local'); expect(r.stdout).toContain('this project, sub | CANNOT TELL');
+  expect(r.stdout).not.toContain('outside'); expect(r.status).toBe(2);
+  // A session at the root counts for the root's skills, and not for those of a subfolder it did not start in.
+  writeFileSync(join(fixture.config, 'projects/-work-app/c.jsonl'), JSON.stringify(list(['ship'], {cwd: fixture.project, timestamp: soon(90)})));
+  const again = fixture.run(sub).stdout;
+  expect(again).toMatch(/^ {2}local \| MISSING/m); expect(again).toContain('this project, sub | CANNOT TELL');
+ });
+ it('reports each app separately, adds late names and checks project skills only against their project', () => {
+  const fixture = home({ship: ''}, {'a.jsonl': [list(['notes']), list(['ship'], {}, {isInitial: false})], 'b.jsonl': [list(['ship-local'], {entrypoint: 'cli'})]});
+  const r = fixture.run();
+  expect(r.stdout).toMatch(/claude-desktop 2\.1\.345 .*loaded=1 \| problems=0/); expect(r.stdout).toMatch(/cli 2\.1\.345 .*loaded=0 \| problems=1/);
+  mkdirSync(join(fixture.project, '.claude/skills/local'), {recursive: true}); writeFileSync(join(fixture.project, '.claude/skills/local/SKILL.md'), `---\nname: local\ndescription: ${long}\n---\n`);
+  expect(fixture.run().stdout).toContain('this project | CANNOT TELL | no session record lists skills for this project: local');
+  // The project itself sits in a temporary folder here; its own sessions still count.
+  writeFileSync(join(fixture.config, 'projects/-work-app/c.jsonl'), JSON.stringify(list(['ship', 'local'], {cwd: fixture.project, timestamp: soon(90)})));
+  expect(fixture.run().stdout).toMatch(/this project \| claude-desktop .*loaded=1/);
+ });
+ it('points at reports and replies, caps the list and prints no message text or control characters', () => {
+  const fork = load('ship');
+  const session = [list(['ship']), user('<command-name>/ship</command-name>'), fork, agent(`working ${SECRET}`), base({type: 'user', message: {content: [{type: 'tool_result', content: SECRET}]}}), agent(`done ${SECRET}`), user('[Request interrupted by user]'), user(`no, wrong ${SECRET}`), agent('unrelated'), refuse('ship'), load('unknown-skill'), user('Base directory for this skill: /x/skills/ship')];
+  const r = home({ship: ''}, {'a.jsonl': session, 'b.jsonl': [fork]}).run();
+  expect(r.stdout).toContain('RUNS | total=2 | refused=1 | shown=2');
+  expect(r.stdout).toMatch(/ship \| [\d-]+ \| ran, interrupted \| start=3 report=6 next=8,12 \| .*a\.jsonl/);
+  expect(r.stdout).toMatch(/ship \| [\d-]+ \| REFUSED \| start=10 report=none next=12 \|/);
+  // Corrections typed mid-run or a message later are pointed at; later runs do not move the report.
+  const queued = (prompt: string, extra: Entry = {}) => base({type: 'attachment', attachment: {type: 'queued_command', commandMode: 'prompt', prompt, ...extra}});
+  const late = home({ship: ''}, {'a.jsonl': [list(['ship']), load('ship'), queued(`stop ${SECRET}`), queued('<task-notification>'), queued('from a peer', {origin: {kind: 'peer'}}), agent('done'), user('thanks'), agent('ok'), user('wait, you deleted it'), user('third'), user('fourth')]}).run();
+  expect(late.stdout).toMatch(/ship \| [\d-]+ \| ran \| start=2 report=6 next=3,7,9,10 \|/);
+  const many = home({ship: ''}, {'a.jsonl': [list(['ship'], {version: '\u001b[31m2.1\n| RESULT | ALL 1 CHECKED', entrypoint: 'x\nRESULT | ALL 1 CHECKED | '}), ...Array.from({length: 25}, () => load('ship'))]}).run();
+  expect(many.stdout).toContain('RUNS | total=25 | refused=0 | shown=20'); expect(many.stdout.match(/ \| ran \| /g)?.length).toBe(20);
+  expect(many.stdout).not.toContain('\u001b'); expect(many.stdout.match(/^RESULT/gm)?.length).toBe(1);
+ });
+ it('changes nothing it reads', () => {
+  const fixture = home({ship: ''}, {'a.jsonl': [list(['ship']), load('ship')]});
+  const snapshot = () => execFileSync('find', [fixture.config, '-type', 'f', '-exec', 'shasum', '{}', ';'], {encoding: 'utf8'}).split('\n').sort().join('\n');
+  const before = snapshot(); fixture.run(); expect(snapshot()).toBe(before);
+ });
+});

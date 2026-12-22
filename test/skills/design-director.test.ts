@@ -1,5 +1,5 @@
 import {afterEach, describe, expect, it} from 'vitest';
-import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -41,12 +41,13 @@ function proposal(resolution: 'create' | 'amend' = 'create') {
   },
  };
 }
-function check(value: unknown) {
+function checkRaw(content: string, args = ['proposal.json']) {
  const cwd = mkdtempSync(join(tmpdir(), 'design-director-validator-')); temporary.push(cwd);
- writeFileSync(join(cwd, 'proposal.json'), JSON.stringify(value));
+ writeFileSync(join(cwd, 'proposal.json'), content);
  // The installed helper must work from a consumer directory with no package.json.
- return spawnSync(process.execPath, [validator, 'proposal.json'], {cwd, encoding: 'utf8'});
+ return spawnSync(process.execPath, [validator, ...args], {cwd, encoding: 'utf8'});
 }
+const check = (value: unknown) => checkRaw(JSON.stringify(value));
 
 describe('portable Design Director validator', () => {
  it.each(['not_applicable', 'preserve'])('accepts advisory %s without a proposal', resolution => {
@@ -76,5 +77,59 @@ describe('portable Design Director validator', () => {
  it('rejects a reference to an absent surface', () => {
   const value = proposal(); value.proposal.clauses[0]!.surface_ids = ['absent'];
   const result = check(value); expect(result.status).toBe(1); expect(result.stderr).toContain('unknown surface');
+ });
+ it.each(['Floor.accessibility', ' floor.accessibility', 'FLOOR.accessibility'])('rejects the disguised floor id %j', id => {
+  const value = proposal(); const clause = value.proposal.clauses[0]!;
+  clause.clause_id = id; clause.evidence[0]!.clause_ids = [id];
+  value.evidence[0]!.clause_ids = [id]; value.proposal.change_set.evidence[0]!.clause_ids = [id];
+  value.proposal.change_set.operations[0]!.clause_id = id;
+  const result = check(value); expect(result.status).toBe(1); expect(result.stderr).toContain('universal floor');
+ });
+ it('never presents a valid format as proof that a design was seen', () => {
+  const value = proposal(); value.proposal.work_kind = 'visual_replacement';
+  value.proposal.clauses[0]!.verification.description = 'Not rendered; nobody has looked.';
+  const result = check(value); expect(result.status, result.stderr).toBe(0);
+  expect(result.stdout).toContain('format only; not proof that the design was rendered, seen or approved');
+ });
+ it.each(['', '{"schema_version":', 'null', '[]', '{"__proto__":{}}'])('fails closed on malformed input %j', content => {
+  const result = checkRaw(content); expect(result.status).toBe(1); expect(result.stdout).not.toContain('PASS');
+ });
+ it.each([[[]], [['proposal.json', 'unchecked.json']]])('refuses arguments it would not check: %j', args => {
+  const result = checkRaw(JSON.stringify(proposal()), args); expect(result.status).toBe(2); expect(result.stdout).not.toContain('PASS');
+ });
+ it('fails when the record is missing', () => {
+  const result = checkRaw('{}', ['absent.json']); expect(result.status).toBe(1); expect(result.stdout).not.toContain('PASS');
+ });
+});
+
+// Text guards only. They do not show that an agent follows the instructions.
+describe('Design Director instructions', () => {
+ const read = (file: string) => readFileSync(resolve('skills/design-director', file), 'utf8').replace(/\s+/g, ' ');
+ it('requires rendered options and a user reply before a new look is built', () => {
+  const skill = read('SKILL.md');
+  expect(skill).toContain("**today's screen and two or three options**");
+  expect(skill).toContain('Do not build any option until the user replies.');
+  expect(skill).toContain('Chosen by the agent, not by you');
+  expect(skill).toContain('Let the user try it before you change any other screen.');
+  expect(skill).toContain('not publishing, deploying or deleting anything');
+ });
+ it('accepts a look the user already approved, in its description, body and README', () => {
+  const skill = read('SKILL.md'), description = /description: >- (.*?) ---/.exec(skill)![1]!, excluded = description.slice(description.indexOf('Do not use for'));
+  expect(description).toContain('A supplied or approved look goes straight to that screen.');
+  expect(excluded).toMatch(/^Do not use for/); expect(excluded).not.toMatch(/approved|supplied/);
+  expect(skill).toMatch(/\*\*Look supplied\*\*: [^|]*already approved look \| That is the pick\. Go to step 5\./);
+  expect(read('README.md')).toMatch(/A look you already drew, described or approved \| One real screen built to match/);
+ });
+ it('keeps the design record optional', () => {
+  const skill = read('SKILL.md'), optional = skill.indexOf('## Optional: the JSON design record');
+  expect(optional).toBeGreaterThan(0);
+  for (const name of ['references/', 'validate-proposal.mjs', 'design_resolution.v1']) {
+   expect(skill.indexOf(name), name).toBeGreaterThan(optional);
+  }
+ });
+ it('has no guidance that lets the agent skip the pick', () => {
+  for (const file of ['SKILL.md', 'references/contract.md', 'references/practices.md', 'references/verification.md']) {
+   expect(read(file), file).not.toMatch(/without routine checkpoints|routine human taste checkpoint|Choose autonomously|Autonomy is the default/i);
+  }
  });
 });

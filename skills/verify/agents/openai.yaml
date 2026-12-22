@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify"
+  short_description: "Run one flow and list everything it changed"
+  default_prompt: "Use $verify to run this flow, starting by opening it and touching nothing, and report what changed, including anything I did not ask for."

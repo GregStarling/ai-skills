@@ -11,7 +11,7 @@ const entries=readdirSync(resolve(root,'skills'),{withFileTypes:true});
 for(const entry of entries)assert.ok(!entry.isSymbolicLink(),`Symlink in skills: ${entry.name}`);
 assert.ok(!entries.some(entry=>entry.name==='SKILL.md'),'Unexpected skills/SKILL.md would shadow the skill collection');
 const skillNames=entries.filter(entry=>entry.isDirectory()).map(entry=>entry.name).sort();
-for (const retired of ['delegate', 'refresh-models']) {
+for (const retired of ['delegate', 'refresh-models', 'impact']) {
   assert.ok(!entries.some(entry => entry.name === retired), `Retired skill must be absent: ${retired}`);
 }
 for(const name of skillNames){

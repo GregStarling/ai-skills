@@ -1,6 +1,6 @@
 # Skill collection
 
-The collection now has 16 independently installable skills. The
+The collection now has 15 independently installable skills. The
 [catalog](../README.md#the-skill-collection) lists each one. See the
 [update guide](install.md#update-or-remove) for cleanup of retired copies.
 

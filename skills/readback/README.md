@@ -1,8 +1,9 @@
 # Readback
 
-Check what your agent thinks you asked for before work begins. Readback separates
-the result you want from the way you suggested getting there. You can correct
-a detail without restating the whole request.
+See what you're about to get before the work starts. Readback walks through what
+the first real user does and sees on day one, shows one sample result and lists
+what your agent guessed. You fix the wrong line instead of finding it after the
+build.
 
 ## Install
 
@@ -15,16 +16,28 @@ this complete folder into your agent's skill directory. No build is needed.
 
 ## Use
 
-- Codex — `$readback Let editors preview a newsletter without sending it.`
+- Codex — `$readback Let members book a room.`
 - Claude Code — `/readback` after discussing a change
-- Natural language — “Before we start, explain what you understand.”
+- Natural language — “Before we start, explain what you understand.” Codex may
+  not load the skill from a phrase, so type `$readback` there.
 
-Readback might say that editors should see the final layout while the mailing
-list stays untouched. If you need a test message delivered to the editor too,
-say so. The agent updates the affected scope and checks.
+An illustrative reply:
 
-A standalone readback stops there. Say “proceed” to start the authorized work.
-During a substantial build, CTO can use the same check and keep going when
-there's no material decision left to make.
+> **Day one.** Dana, a new member, signs in and sees “No bookings yet”. She picks
+> a room and a time and sees it on her list. To cancel, there is no screen. Only
+> an administrator can do it.
+>
+> **Example.** Two people pick Room A at 2:00. The first gets it. The second
+> sees “Just taken” and the next free time.
+>
+> **My guess.** Members can't book for someone else.
+>
+> **Should members cancel their own bookings?**
+> 1. Yes, with a Cancel button on each booking (recommended)
+> 2. No, they see “Ask an administrator”
+
+Correct any line, or say “go” to start. Until then nothing is changed. A small,
+clear request gets one sentence. Readback can't show a problem your agent
+didn't think of.
 
 [Canonical instructions](SKILL.md)

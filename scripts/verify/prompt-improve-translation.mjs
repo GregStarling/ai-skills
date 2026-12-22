@@ -106,6 +106,8 @@ export function gradeCase(testCase,response,tools=[]){
  // A case marked question_ok accepts either one clarifying question or a finished prompt.
  if(expect.question||(expect.question_ok&&isQuestion(text))){
   check('question_only',isQuestion(text),text.slice(0,200));
+  // A required question may still raise a side issue in the text before it; only a question case's own patterns apply.
+  if(expect.question)for(const pattern of expect.forbid??[]){const match=new RegExp(pattern,'i').exec(text);check(`forbid:${pattern}`,!match,match?.[0]);}
   return {id:testCase.id,passed:checks.every(c=>c.passed),checks};
  }
  const {prompt:raw,notes,hasInvitation}=splitResponse(response),prompt=unfence(raw);

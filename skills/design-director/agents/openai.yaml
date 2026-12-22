@@ -1,4 +1,4 @@
 interface:
   display_name: "Design Director"
-  short_description: "Direct autonomous product design work"
-  default_prompt: "Use $design-director to derive and verify a product-specific design direction from evidence."
+  short_description: "See rendered design options, then pick one"
+  default_prompt: "Use $design-director to show today's screen beside two or three rendered options, recommend one and wait for my pick."

@@ -1,4 +1,4 @@
 interface:
   display_name: "Checklist"
-  short_description: "Define done, verify every item, and prove the work is complete"
-  default_prompt: "Use $checklist to define what complete means for this task, verify every item with evidence, and run a blind close-out before declaring it complete."
+  short_description: "Agree what done means, re-run every check and have it attacked"
+  default_prompt: "Use $checklist to show what finished means for this task, build it, re-run each check and have an independent reviewer try to break the result."

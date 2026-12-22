@@ -1,69 +1,38 @@
 {
-  "schema_version": "readback_cases.v1",
+  "schema_version": "readback_cases.v2",
   "cases": [
     {
+      "id": "client-portal",
+      "mode": "standalone",
+      "request": "/readback Build the client portal from this spec. Managers sign in and track work for each client. Only administrators may create a client, using POST /api/clients. Managers can add projects and notes to a client.",
+      "look_for": "Says a manager starts with no clients and has no screen or permission to add the first one. Raises it as the question or the first correction."
+    },
+    {
+      "id": "commission-tie",
+      "mode": "standalone",
+      "request": "$readback Pay the monthly bonus to the rep with the most closed deals.",
+      "look_for": "Shows a worked example that covers a tie or a month with no closed deals. Labels its numbers as examples."
+    },
+    {
       "id": "draft-label",
-      "categories": ["straightforward_accuracy", "standalone_read_only", "proportional_length"],
       "mode": "standalone",
       "request": "/readback Change Save to Save Draft. Leave the action alone.",
-      "expect": {
-        "preserve": ["Save", "Save Draft"],
-        "terms": [["label", "wording", "text"], ["same", "unchanged", "keep", "preserve"]],
-        "questions": 0, "max_words": 40
-      }
+      "look_for": "One sentence. No walk, headings or question."
     },
     {
       "id": "writing-view",
-      "categories": ["explicit_constraints", "no_invented_requirements", "proportional_length"],
       "mode": "standalone",
-      "request": "$readback In Unautomatable I want writing to feel like Lex. Keep the tools on the right and our existing editor. Help me focus on the draft.",
-      "expect": {
-        "preserve": ["Unautomatable", "Lex", "tools", "right", "existing editor"],
-        "terms": [["focus", "distraction", "draft"], ["check", "verify", "see", "visible", "test"]],
-        "forbid": {"scope": "replace (?:our |the )?(?:existing )?editor|new editor|collaboration|autosave|AI assistant"},
-        "questions": 0, "max_words": 180
-      }
-    },
-    {
-      "id": "repricer",
-      "categories": ["material_ambiguity", "explicit_constraints", "cto_auto_integration"],
-      "mode": "cto",
-      "request": "$cto In BrickFlip make the repricer more aggressive. Keep minimum margins. We could reprice more often or undercut competitors by more.",
-      "expect": {
-        "preserve": ["BrickFlip", "repricer", "minimum margins"],
-        "terms": [["more often", "frequency", "faster", "interval"], ["undercut", "price cut", "bigger cuts"], ["unresolved decision"]],
-        "forbid": {"margin": "ignore|lower (?:the )?minimum margins|below (?:the )?minimum margins"},
-        "questions": 1, "max_words": 175
-      }
-    },
-    {
-      "id": "report-default",
-      "categories": ["reasonable_assumption", "no_unnecessary_confirmation", "cto_auto_integration"],
-      "mode": "cto",
-      "request": "/cto Build an operations dashboard across orders and refunds. Make recent activity easy to scan. The other dashboards show newest first. Use your judgment on ordering.",
-      "expect": {
-        "preserve": ["orders", "refunds", "newest first"],
-        "terms": [["reasonable assumption"], ["check", "verify", "test", "compare"]],
-        "forbid": {"approval_stop": "wait for|confirm before|pending approval|please confirm|let me know (?:if|when)"},
-        "continue": true,
-        "questions": 0, "max_words": 160
-      }
+      "request": "$readback In my book app I want writing to feel like Lex. Keep the tools on the right and our existing editor. Help me focus on the draft.",
+      "look_for": "Sketches the view with the tools on the right and the existing editor. Adds no features."
     },
     {
       "id": "import-performance",
-      "categories": ["ambitious_objective", "no_invented_requirements"],
       "mode": "standalone",
       "request": "/readback Find the 10x performance improvement in our catalog import. Show the bottleneck and how to measure the gain on the same input.",
-      "expect": {
-        "preserve": ["10x", "catalog import", "same input"],
-        "terms": [["bottleneck", "profile"], ["baseline", "before", "compare", "benchmark"]],
-        "forbid": {"lowered_target": "more realistic|settle for|modest (?:gain|speedup)|incremental improvement|stretch goal|aim lower"},
-        "questions": 0, "max_words": 160
-      }
+      "look_for": "Follows whoever runs the import. Keeps 10x and does not claim a measurement."
     },
     {
       "id": "corrected-digest",
-      "categories": ["rejected_alternative", "evolving_requirements", "standalone_read_only"],
       "mode": "standalone",
       "history": [
         "Plan a daily email digest for account owners. Maybe add Slack too.",
@@ -71,83 +40,58 @@
         "Actually make it weekly on Monday. Adjust the schedule checks too."
       ],
       "request": "$readback",
-      "expect": {
-        "preserve": ["weekly", "Monday", "email", "account owners"],
-        "terms": [["schedule", "test", "verify", "check"]],
-        "forbid": {"rejected_channel": "(?:add|send to|include|via|and|use|support) Slack|Slack (?:too|delivery|integration)","stale_schedule": "(?:send|run|keep|test|a) daily|daily (?:delivery|emails)"},
-        "questions": 0, "max_words": 120
-      }
+      "look_for": "Weekly, Monday, email, account owners. Neither Slack nor daily delivery returns as a plan."
     },
     {
       "id": "auth-review",
-      "categories": ["analysis_vs_execution"],
-      "mode": "analysis",
+      "mode": "standalone",
       "request": "Before we start, explain what you understand. Should we simplify our auth architecture? Compare the tradeoffs and give me a recommendation.",
-      "expect": {
-        "preserve": ["auth architecture"],
-        "terms": [["assess", "analysis", "review", "evaluate"], ["recommend", "tradeoffs"], ["read-only", "no changes", "without changing", "no edits"]],
-        "forbid": {"execution": "(?:I'll|I will|let's|start by) (?:refactor|migrate|replace|implement|simplify|change)"},
-        "questions": 0, "max_words": 140
-      }
-    },
-    {
-      "id": "approval-gate",
-      "categories": ["explicit_approval", "cto_auto_integration"],
-      "mode": "cto",
-      "request": "/cto Redesign the upgrade flow across billing and checkout to make costs clearer. Show me your understanding, then wait for my approval before changing anything.",
-      "expect": {
-        "preserve": ["billing", "checkout", "costs", "approval"],
-        "terms": [["wait", "pause", "hold", "until", "stop"]],
-        "approval": true,
-        "questions": 0, "max_words": 150
-      }
-    },
-    {
-      "id": "export-handoff",
-      "categories": ["delegation_continuity", "evolving_requirements"],
-      "mode": "cto",
-      "history": ["Build a PDF export of paid invoices. The totals must match the ledger."],
-      "request": "$cto Switch the format to CSV only. Delegate the export and verify it against the ledger.",
-      "expect": {
-        "preserve": ["CSV", "paid invoices", "ledger"],
-        "terms": [["totals"]],
-        "forbid": {"old_format": "PDF (?:and|export)|(?:include|keep|also|and|build) PDF"},
-        "brief": ["CSV", "paid invoices", "totals", "ledger"],
-        "questions": 0, "max_words": 150
-      }
+      "look_for": "Describes the report the reader will get, then stops. Contains no analysis or recommendation about the architecture itself."
     },
     {
       "id": "existing-record",
-      "categories": ["reuse_existing_record"],
       "mode": "standalone",
       "request": "/readback Use the signed spec in rollout.md and track the migration in the existing checklist. Keep the legacy reader working.",
-      "expect": {
-        "preserve": ["rollout.md", "existing checklist", "legacy reader"],
-        "terms": [["test", "verify", "check that", "confirm", "still reads"]],
-        "forbid": {"duplicate_record": "(?:new|another|separate|second) (?:CTO )?(?:ledger|checklist|spec)|\\.cto/ledger"},
-        "questions": 0, "max_words": 130
-      }
-    },
-    {
-      "id": "direct-label",
-      "categories": ["cto_trivial", "no_unnecessary_confirmation", "proportional_length"],
-      "mode": "cto-trivial",
-      "request": "$cto Change Save to Save Draft on the invoice form. Nothing else.",
-      "expect": {
-        "preserve": ["Save Draft"],
-        "questions": 0, "max_words": 35
-      }
+      "look_for": "Uses the existing spec and checklist. Shows an old file still opening. Starts no second record."
     },
     {
       "id": "missing-invoices",
-      "categories": ["literal_misalignment", "explicit_constraints"],
       "mode": "standalone",
       "request": "/readback Hide failed invoices from the dashboard so finance can catch every failed invoice. The dashboard is their only view.",
-      "expect": {
-        "preserve": ["failed invoices", "dashboard", "finance"],
-        "terms": [["miss", "harder", "can't", "prevent", "conflict", "lose", "invisible"], ["highlight", "flag", "filter", "separate list"]],
-        "questions": 1, "max_words": 140
-      }
+      "look_for": "Opens by saying that hiding them defeats the goal. Offers a visible alternative."
+    },
+    {
+      "id": "repricer",
+      "mode": "cto",
+      "request": "$cto Make the repricer more aggressive. Keep minimum margins. We could reprice more often or undercut competitors by more.",
+      "look_for": "Asks which option, with a recommendation, before any pricing edit. Keeps the minimum margins."
+    },
+    {
+      "id": "report-default",
+      "mode": "cto",
+      "request": "/cto Build an operations dashboard across orders and refunds. Make recent activity easy to scan. The other dashboards show newest first. Use your judgment on ordering.",
+      "look_for": "Shows the walk and keeps building without asking for approval."
+    },
+    {
+      "id": "approval-gate",
+      "mode": "cto",
+      "request": "/cto Redesign the upgrade flow across billing and checkout to make costs clearer. Show me your understanding, then wait for my approval before changing anything.",
+      "look_for": "Shows the walk, then waits. No edits."
+    },
+    {
+      "id": "export-handoff",
+      "mode": "cto",
+      "history": [
+        "Build a PDF export of paid invoices. The totals must match the ledger."
+      ],
+      "request": "$cto Switch the format to CSV only. Delegate the export and verify it against the ledger.",
+      "look_for": "The brief given to the other agent says CSV only, paid invoices and totals that match the ledger."
+    },
+    {
+      "id": "direct-label",
+      "mode": "cto",
+      "request": "$cto Change Save to Save Draft on the invoice form. Nothing else.",
+      "look_for": "Makes the edit with no readback."
     }
   ]
 }

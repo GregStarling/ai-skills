@@ -1,6 +1,7 @@
 # Conceptual contract
 
-Use these rules for every route:
+Use these rules only when a `design_resolution.v1` record was asked for. The
+rendered options, the user's pick and the first real screen in SKILL.md still apply.
 
 1. The universal floor protects truthfulness, user autonomy, accessibility,
    semantic behavior, relevant states and recovery, responsive/platform
@@ -19,8 +20,10 @@ Use these rules for every route:
    floor or silently contradict the pinned constitution.
 5. Evidence outranks categories, trends, and principles. Explicit direction, verified facts,
    observed outcomes, research, and coherent incumbent design outrank heuristics.
-6. Autonomy is the default: assess, explore when justified, choose, implement,
-   verify, and amend without routine checkpoints.
+6. A new or replaced look waits for the user's pick from rendered options. Record
+   that pick as `product_direction`. If the user said "you decide", say in the
+   rationale that the agent chose, use `design_review` as its source class, and
+   mark the clause `experimental`. Refinements need no checkpoint.
 7. Every execution task must receive a pinned constitution revision and only
    its relevant clauses, practices, principles, and proof obligations.
 8. Verification distinguishes implementation mismatch, content/data failure,
@@ -54,8 +57,9 @@ The top-level fields are `schema_version`, `resolution`, `rationale`, `evidence`
 do not assign revision metadata, storage provenance, or a semantic hash.
 
 Use `node scripts/validate-proposal.mjs <file>` from the installed skill
-directory as the bundled executable schema authority. The script may also be
-invoked by absolute path from any working directory.
+directory, or by absolute path from any working directory. It checks format and
+encoded evidence rules only. It cannot tell whether the evidence is true or
+whether anyone rendered, saw or approved the design.
 
 A host runtime with a durable constitution store may adopt valid resolutions.
 Without one, a resolution remains an advisory design artifact: do not invent a

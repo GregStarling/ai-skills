@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Improve"
+  short_description: "Tighten a prompt or brief the next session"
+  default_prompt: "Use $prompt-improve to rewrite my draft in my own voice or, if I gave none, turn this discussion into a brief for a fresh session. Show me the prompt and wait for my reply before running it."

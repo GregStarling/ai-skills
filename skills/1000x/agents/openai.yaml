@@ -1,0 +1,4 @@
+interface:
+  display_name: "1000x"
+  short_description: "Test one bold idea on your running product"
+  default_prompt: "Use $1000x to run this project in a disposable copy, test the one change that would let it do something it cannot do today, and answer on one screen. Do not edit the project until I say go."

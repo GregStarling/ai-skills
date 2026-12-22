@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec"
+  short_description: "Draft a build-ready spec or find the holes in one"
+  default_prompt: "Use $spec to turn this conversation into a draft spec: the main person's first job, a jobs table, what your own attack on the draft changed, up to three questions and one line that starts the build. Do not start building."

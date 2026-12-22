@@ -1,69 +1,44 @@
 ---
 name: readback
 description: >-
-  Shows how the agent understands a request before work begins, including
-  scope, assumptions and evidence of success. Use when the user asks to check
-  understanding, e.g. "read that back to me", "tell me what you think I'm
-  asking for", "make sure we're on the same page", "before we start, explain
-  what you understand", "/readback" or "$readback". Do not use for rewriting
-  a prompt (Prompt Improve), writing a specification (Spec), tracking
-  acceptance or proving completion (Checklist), testing a flow (Verify) or
-  giving a project briefing (Catchup).
+  Shows what the first real user will do and see on day one, one sample
+  result and what the agent guessed, before work begins. Use when the user
+  asks to check understanding, e.g. "read that back to me", "tell me what you
+  think I'm asking for", "make sure we're on the same page", "before we
+  start, explain what you understand", "/readback" or "$readback". Do not use
+  for rewriting a prompt, writing a specification, tracking or proving
+  completion, testing a flow or giving a project briefing.
 ---
 
 # Readback
 
-Give the user a chance to catch a misunderstanding while it is still cheap to
-correct. Start with the request attached to the invocation. If there is none,
-use the most recent actionable request in the conversation. If you have
-neither, ask what to read back.
+Show the user what they are about to get while it is cheap to change. Do not
+summarize the request back to them.
 
-## Recover the current request
+Use the request given with the command, otherwise the latest one, with later
+corrections applied and rejected ideas left out. If there is none, ask for it.
+Check the project and its spec, read-only, just enough to make the walk true.
 
-Read earlier decisions in light of later corrections. Keep accepted requirements
-and drop superseded assumptions. Never bring back a rejected option as a
-requirement. Reuse the active checklist, spec, CTO ledger or project record.
-Create no competing record. Inspect only the minimum relevant context, read-only
-and within the user's permissions. Avoid broad exploration. Spawn no agents
-and make no extra model calls for this check.
+Reply in this order, under 200 words plus any sketch:
 
-## Show what matters
+1. **Wrong premise**, if the request relies on something untrue or its wording
+   would miss the goal.
+2. **Day one.** Name the first real user. In 3 to 5 lines of "does X, sees Y",
+   cover getting in, starting from empty, the main job, and changing or undoing
+   it. Say where a step has no screen or permission. If nothing has a screen,
+   follow whoever runs it or reads the report.
+3. **One result.** A sketch, sample output or worked example, labeled as an
+   example. With rules or numbers, include the zero or tie case.
+4. **My guesses** that would change the result. Keep stated limits exact.
+5. **One question at most.** Ask when a choice is theirs, such as a price,
+   threshold or option left open. Number 2 or 3 visibly different results and
+   recommend one. List others like it as unanswered, not as guesses.
 
-- Describe the intended outcome in the user's terms. Distinguish what they
-  want to achieve from the deliverable, their proposed method and the constraints.
-  Keep explicit implementation decisions. Never invent a motive.
-- Identify the work requested (analysis, plan, implement, verify or deploy).
-  Say what would change, what must stay intact and any meaningful exclusions.
-  An assessment authorizes no modification.
-- Label only consequential premises. **Established** means the user or evidence
-  settled it. A **reasonable assumption** is a reversible default worth making
-  visible. An **unresolved decision** needs the user's choice because different
-  answers materially change the result or authority to act.
-- Flag a real gap if following the wording literally could miss the outcome.
-  Explain why and recommend a better approach. Leave the user's decision in
-  force unless they change it.
-- Describe what the user could observe to know the work succeeded. Match the
-  evidence to the task. Keep ambitious targets intact without inventing numbers
-  or claiming checks have already passed.
+A small, clear request gets one sentence instead.
 
-Use one or two sentences for a trivial request. Keep most readbacks under
-150 words. Never exceed 200 words unless the user asks for detail. Optional
-headings: **My understanding**, **What I'll change**, **What I'll preserve**,
-**Assumptions**, **How I'll verify it**, **Open questions**. Omit empty
-sections. Ask only consequential questions. Prefer one question with a
-recommended answer over a list.
+A readback the user asked for is your whole reply. Stop there, even if they
+also asked for an answer or the work. Change nothing and start no agents. A
+later "go" starts that work and adds no permission.
 
-## Hand back control
-
-When the user requests a readback by name or in conversation (e.g. “before we
-start, explain what you understand”), **the readback is the whole reply**.
-Stop even if the same message asks a question or requests analysis. Wait for
-confirmation before answering, analyzing or doing the requested work. Make no
-file edits, branches, builds, installs or external changes. A later “go” starts
-work within existing authorization. Readback never expands it. When CTO
-initiates this check during an authorized build, CTO owns continuation.
-
-Apply corrections immediately. Update only the affected parts and explain
-what changes downstream. Carry the corrected understanding through implementation,
-delegation briefs and verification. Downstream agents use that understanding
-without repeating the readback to the user.
+After a correction, show only the changed lines. Carry it into the work, its
+checks and any brief to another agent.

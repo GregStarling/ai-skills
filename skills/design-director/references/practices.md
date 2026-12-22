@@ -51,7 +51,8 @@ blocking perceptual/decision failures before downstream polish.
 ## Exploration
 
 Skip alternatives for refinements and ordinary extensions unless evidence
-exposes a real direction conflict. Otherwise explore at most three materially
-different directions. Name each divergence axis and use truthful product
-content. Choose autonomously; if evidence ties, choose reversibility and mark
-the affected clause experimental.
+exposes a real direction conflict. For a new or replaced look, show today's screen
+and two or three materially different rendered directions. Name what differs, use
+realistic content, recommend one and wait for the user's pick. If the user said
+"you decide" and evidence ties, choose the most reversible and mark the affected
+clause experimental.

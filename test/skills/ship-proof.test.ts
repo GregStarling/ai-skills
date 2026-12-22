@@ -1,38 +1,94 @@
-import {afterEach, describe, expect, it} from 'vitest';
-import {mkdtempSync, rmSync, writeFileSync, mkdirSync, statSync, symlinkSync, cpSync} from 'node:fs';
-import {tmpdir} from 'node:os';
-import {join, resolve} from 'node:path';
-import {execFileSync, spawnSync} from 'node:child_process';
+import { describe, expect, it } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const script = (skill: string, name: string) => resolve('skills', skill, 'scripts', name);
-const temporary: string[] = [];
-afterEach(() => { for (const path of temporary.splice(0)) rmSync(path, {recursive: true, force: true}); });
-function repo() {
- const cwd = mkdtempSync(join(tmpdir(), 'skill-scripts-')); temporary.push(cwd);
- const git = (...args: string[]) => execFileSync('git', ['-c', 'user.name=T', '-c', 'user.email=t@example.com', ...args], {cwd, encoding: 'utf8'});
- git('init', '-q', '-b', 'main'); writeFileSync(join(cwd, 'a.js'), 'export const a = 1;\n'); git('add', '-A'); git('commit', '-qm', 'first');
- return {cwd, git};
-}
-const node = (path: string, args: string[], cwd: string) => spawnSync(process.execPath, [path, ...args], {cwd, encoding: 'utf8'});
+const { outcome, parseRemote, workflowEvents } = await import(pathToFileURL(resolve('skills/ship/scripts/release-sources.mjs')).href);
 
-describe('ship proof validator', () => {
- const proof = 'SHIP PROOF | commit=abc1234 | target=origin/main | checks=npm test 12 passed | ci=GREEN run 991 | publish=VERIFIED merged in PR 7 | deploy=N/A repository-only release | live=VERIFIED raw file on main shows change | at=2026-10-29T14:05:00Z';
- it('accepts a complete proof and a complete blocked line', () => {
-  expect(node(script('ship', 'validate-proof.mjs'), [proof], tmpdir()).stdout).toBe('PROOF VALID | SHIP PROOF\n');
-  expect(node(script('ship', 'validate-proof.mjs'), [proof.replace('npm test 12 passed', 'npm test 12 passed; git diff origin/main...HEAD reviewed')], tmpdir()).status).toBe(0);
-  const blocked = 'SHIP BLOCKED | stage=push | revision=abc1234 | reason=no remote configured | evidence=git remote printed nothing | next=add a remote';
-  expect(node(script('ship', 'validate-proof.mjs'), [blocked], tmpdir()).status).toBe(0);
- });
- it.each([
-  [proof.replace('deploy=N/A repository-only release', 'deploy=N/A'), 'deploy='],
-  [proof.replace('commit=abc1234', 'commit=latest'), 'released SHA'],
-  [proof.replace('live=VERIFIED raw file on main shows change', 'live=<VERIFIED + destination>'), 'placeholder'],
-  [proof.replace('2026-10-29T14:05:00Z', '2026-10-29 14:05'), 'UTC timestamp'],
-  [proof.replace('checks=npm test 12 passed', 'checks=passed'), 'name the checks'],
-  ['SHIP DONE | commit=abc1234', 'must start with'],
-  [proof.replace('checks=npm test 12 passed', 'checks=...'), 'placeholder'],
- ])('rejects %s', (line, message) => {
-  const result = node(script('ship', 'validate-proof.mjs'), [line], tmpdir());
-  expect(result.status).toBe(1); expect(result.stderr).toContain(message);
- });
+// What may count as proof, before any release is watched.
+const script = resolve('skills/ship/scripts/watch-release.mjs');
+const start = (...args: string[]) => spawnSync(process.execPath, [script, ...args], { cwd: tmpdir(), encoding: 'utf8' });
+const good = ['--target', 'app', '--branch', 'main', '--sha', 'HEAD'];
+
+describe('Ship watcher options', () => {
+  it.each([
+    [[], '--target must be'],
+    [['--target', 'app', '--branch', 'main'], 'either --sha or --pr'],
+    [[...good, '--pr', '7'], 'either --sha or --pr'],
+    [[...good, '--check', 'true'], 'always passes'],
+    [[...good, '--check', ' exit 0 '], 'always passes'],
+    [[...good, '--check', 'echo ok'], 'always passes'],
+    [[...good, '--check', 'curl -s https://x.test || true'], 'always passes'],
+    [[...good, '--check', 'curl -s https://x.test; exit 0'], 'always passes'],
+    [[...good, '--rev', 'git rev-parse HEAD'], 'must ask the destination'],
+    [[...good, '--rev', 'echo $SHIP_REVISION'], 'must ask the destination'],
+    [[...good, '--check'], '--check needs a value'],
+    [[...good, '--check', '--rev', 'x'], '--check needs a value'],
+    [[...good, '--sha', 'x'], 'given twice'],
+    [[...good, '--rev', 'x', '--built', 'y', '--published', 'z'], 'not both'],
+    [[...good, '--built', 'y'], 'go together'],
+    [[...good, '--not-expected', 'deploy.yml'], 'FILE=REASON'],
+    [[...good, '--settle', '0'], 'above zero'],
+    [[...good, '--skip', 'x'], 'unknown option --skip'],
+    [['--target', 'app', '--branch', '--upload-pack=x', '--sha', 'x'], '--branch needs a value'],
+  ])('refuses %j', (args, message) => {
+    const result = start(...args);
+    expect(result.status, result.stdout).toBe(64); expect(result.stderr).toContain(message); expect(result.stdout).toBe('');
+  });
+  it('never exits 0 outside a Git repository', () => {
+    const result = start(...good);
+    expect(result.status).not.toBe(0); expect(result.stdout).not.toContain('Live: yes');
+  });
+});
+
+describe('Ship watcher readings', () => {
+  it.each([
+    ['on: push', ['push']],
+    ['on: [push, pull_request]', ['push', 'pull_request']],
+    ['on: [pull_request,\n  push]', ['pull_request', 'push']],
+    ['"on":\n  # push\n  pull_request:\n    branches: [push]\n', ['pull_request']],
+    ["'on':\n- push\n- workflow_dispatch\njobs:\n  a: {}", ['push', 'workflow_dispatch']],
+    ['on:\n  workflow_run:\n    workflows: [CI]\n  schedule:\n    - cron: "0 0 * * *"\n\nenv: {}', ['workflow_run', 'schedule']],
+    ['name: x\r\non:\r\n  release:\r\n    types: [published]\r\njobs:\r\n', ['release']],
+    ['name: no trigger', null],
+    ['on:\njobs: {}', null],
+  ])('reads the triggers in %j', (source, events) => { expect(workflowEvents(source)).toEqual(events); });
+  it('counts an unknown finished result as failed and an unknown state as unfinished', () => {
+    expect(outcome('completed', 'success')).toBe('passed');
+    for (const conclusion of ['failure', 'timed_out', 'startup_failure', 'something_new', null]) expect(outcome('completed', conclusion)).toBe('failed');
+    for (const status of ['queued', 'in_progress', 'pending', 'something_new']) expect(outcome(status, 'success')).toBe('running');
+  });
+  it.each([
+    ['https://github.com/acme/app.git', 'github.com', 'acme/app'], ['git@github.com:acme/app.git', 'github.com', 'acme/app'],
+    ['ssh://git@ssh.github.com:443/acme/app.git', 'ssh.github.com', 'acme/app'], ['work:acme/app', 'work', 'acme/app'],
+    ['https://user@git.example.test/acme/my.app/', 'git.example.test', 'acme/my.app'],
+  ])('reads the repository from %s', (url, host, repository) => { expect(parseRemote(url)).toEqual({ host, repository }); });
+  it.each(['/srv/git/app.git', '../app.git', 'file:///srv/git/app.git', ''])('does not take the local path %j for a hosted repository', (url) => { expect(parseRemote(url)).toBeNull(); });
+});
+
+describe('Ship instructions', () => {
+  const read = (file: string) => readFileSync(resolve('skills/ship', file), 'utf8');
+  it('requires the three-line ending and reserves yes for the watcher', () => {
+    const skill = read('SKILL.md'), ending = skill.slice(skill.indexOf('## Required final step on every invocation'));
+    for (const line of ['Live: <yes, no or not yet>', 'You need to do: <', 'Not proven: <', 'Write `Live: yes` only if the watcher exited 0']) expect(ending).toContain(line);
+    expect(skill).toContain('Ask first for destructive migrations, unexpected destinations, production rollbacks or bypassing a protection');
+  });
+  it('tells the agent and the reader about every script they can run, with nothing left to fill in', () => {
+    for (const name of readdirSync(resolve('skills/ship/scripts')).filter((file) => file !== 'release-sources.mjs')) {
+      expect(read('SKILL.md')).toContain(`scripts/${name}`); expect(read('README.md')).toContain(name);
+    }
+    expect(read('SKILL.md')).not.toContain('<!--');
+  });
+  it('names a published base, keeps a pull-request-only request out of the watcher and states one repair limit', () => {
+    const skill = read('SKILL.md'), readme = read('README.md');
+    expect(skill).toContain('scan-release.mjs" <remote>/<release-branch>'); expect(skill).toContain('such as `origin/main`, never a local one');
+    expect(skill).toContain('For a PR-only request, do not start the watcher'); expect(skill).toContain('`Live: not yet - PR is open` with its CI state');
+    for (const text of [skill, readme.replace(/\s+/g, ' ')]) { expect(text).toContain('three failed attempts at one problem'); expect(text).not.toMatch(/\bfour\b|infrastructure retry/); }
+  });
+  it('explains the reserved name and no longer ships the typed receipt', () => {
+    expect(read('README.md')).toContain('"skillOverrides": { "ship-local": "off" }');
+    for (const file of ['scripts/validate-proof.mjs', 'scripts/release-evidence.mjs', 'references/release-evidence.md']) expect(existsSync(resolve('skills/ship', file))).toBe(false);
+  });
 });

@@ -2,6 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {parse} from 'yaml';
 // @ts-expect-error The grader is a plain ESM script without type declarations.
 import {loadCases,gradeCase,splitResponse,requiredCategories,unwrapShell} from '../../scripts/verify/prompt-improve-translation.mjs';
 
@@ -27,6 +28,18 @@ describe('Prompt Improve translation fixtures',()=>{
  it('keep examples out of the installed skill',()=>{
   const skill=readFileSync(resolve('skills/prompt-improve/SKILL.md'),'utf8');
   for(const c of cases)expect(skill).not.toContain(c.draft);
+ });
+});
+
+describe('Prompt Improve package',()=>{
+ it('ends with an invitation the grader recognizes',()=>{
+  const line=/"(Reply `run`[^"]+)"/.exec(readFileSync(resolve('skills/prompt-improve/SKILL.md'),'utf8'))?.[1];
+  expect(splitResponse(`Fix the label.\n\n${line}`)).toEqual({prompt:'Fix the label.',notes:'',hasInvitation:true});
+ });
+ it('names itself in the Codex default prompt',()=>{
+  const {interface:ui}=parse(readFileSync(resolve('skills/prompt-improve/agents/openai.yaml'),'utf8'));
+  expect(ui.display_name).toBe('Prompt Improve');
+  expect(ui.default_prompt).toContain('$prompt-improve');
  });
 });
 
@@ -175,6 +188,15 @@ describe('Prompt Improve translation grader',()=>{
    "sed -n '1,200p' /home/u/.agents/skills/prompt-improve/SKILL.md",'git status --short --branch && git worktree list --porcelain && git branch --list --no-color'])
    expect(gradeCase(white,white.draft+invite,[{name:'Bash',command}]).passed,command).toBe(true);
   expect(failed(gradeCase(white,white.draft))).toEqual(['invitation']);
+ });
+ it('accepts only the missing-job question, without the side issue that misfired in real use',()=>{
+  const c:Case={id:'missing-job',categories:[],draft:'Work in small commits and ask before you add a dependency.',expect:{question:true,forbid:['\\b(rule|conflicts?|AGENTS\\.md)\\b']}};
+  const question=/ask "([^"]+\?)" and nothing else/.exec(readFileSync(resolve('skills/prompt-improve/SKILL.md'),'utf8'))?.[1]??'';
+  expect(gradeCase(c,question).passed).toBe(true);
+  expect(failed(gradeCase(c,`Your draft conflicts with a rule in this repository. ${question}`))).toEqual(['forbid:\\b(rule|conflicts?|AGENTS\\.md)\\b']);
+  expect(failed(gradeCase(c,`${question} And should the dependency limit stay?`))).toEqual(['question_only']);
+  // Building the prompt around the working rules instead of asking is the other half of that failure.
+  expect(failed(gradeCase(c,`The job: ${c.draft}${invite}`))).toContain('question_only');
  });
  it('decodes Codex shell words as the shell would',()=>{
   expect(unwrapShell(`/bin/zsh -lc "rg --files --hidden -g '"'!.git'"' -g '"'!node_modules'"'"`)).toBe(`rg --files --hidden -g '!.git' -g '!node_modules'`);

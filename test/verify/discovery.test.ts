@@ -10,7 +10,7 @@ it.each([
  ['rejects missing references',example+'\n[Missing](missing.md)\n','Missing copied reference: missing.md'],
  ['rejects escaped references',example+'\n[Outside](../../docs/validation-status.md)\n','External consumer dependency: ../../docs/validation-status.md'],
  ['runs lint on new skills',example.replace(' Use when testing the packaging check.',''),'Skill lint failed:\nexample: [description-when]'],
- ['still checks existing packages',example,'Missing copied reference: references/escalation.md'],
+ ['still checks existing packages',example,'Missing copied reference: references/worker-handoff.md'],
 ])('packaging %s',async(label,entry,error)=>{
  const root=await mkdtemp(join(tmpdir(),'skill-collection-'));
  try{
@@ -27,7 +27,7 @@ it.each([
   await writeFile(join(root,'README.md'),readme);
   const added=join(root,'skills/example');await mkdir(added);
   await writeFile(join(added,'SKILL.md'),entry);
-  if(label==='still checks existing packages')await rm(join(root,'skills/cto/references/escalation.md'));
+  if(label==='still checks existing packages')await rm(join(root,'skills/orchestrator/references/worker-handoff.md'));
   const result=spawnSync(process.execPath,['scripts/verify/skills.mjs'],{cwd:resolve('.'),encoding:'utf8',env:{...process.env,SKILLS_ROOT:root}});
   if(error){
    expect(result.status).toBe(1);

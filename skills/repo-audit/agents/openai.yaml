@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repo Audit"
+  short_description: "Run it, break a copy, report what's proven"
+  default_prompt: "Use $repo-audit to test this project's main promises in a disposable copy, report proven bugs and missing tests, and stop before editing the project."

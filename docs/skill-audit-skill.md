@@ -1,4 +1,41 @@
-# Skill Audit skill — 2026-10-29
+# Skill Audit skill
+
+## Load check first — 2026-12-21
+
+Bare `/skill-audit` now answers "do my skills load, and what went wrong when I
+used them?". The collection audit described below still exists, but only on
+request: `/skill-audit <folder>` or `/skill-audit collection`.
+
+**Why.** The audit checked how skills were written, not whether they reached the
+agent. Claude Code added a built-in `/ship`, and custom `ship` skills stopped
+loading. The inventory and lint had nothing to say about it.
+
+**How.** `scripts/load-check.mjs` reads the skill list that Claude Code records
+in each local session. A skill that is absent while `<name>-local` is present was
+replaced by a built-in. The listed description is compared with the installed
+one, so a different skill under the same name does not count as loaded. Missing,
+unreadable or outdated records give CANNOT TELL. The script also prints where
+recent runs are, as file and line numbers, without message text. Anything in a
+skills folder that it cannot check, such as a dead link or the skills under
+`synced/`, is named, and a clean result covers only the skills it checked.
+
+**Checked.**
+- Replayed over one maintainer's saved Claude Code records, cut at six dates. It
+  named `ship` at each of the three dates when it was still replaced, found all
+  26 affected skill lists of 124, and raised no other problem. The replay used
+  fresh copies of the skills, so it answered CANNOT TELL for most others at the
+  older dates and says little about false MISSING reports. The rule was written
+  after seeing this history: it shows the known failure is caught, not how often
+  others will be.
+- `test/skills/skill-audit-scripts.test.ts` covers replaced, missing, hidden,
+  manual-only, newly installed and healthy skills, plus absent, changed, corrupt,
+  future-dated and out-of-date records, dead links, nested and project skills,
+  late corrections, and hostile text in names and versions.
+
+**Not checked.** No live session has run the new instructions. Codex records are
+not read. No case of a built-in other than `ship` replacing a skill was available.
+
+## Original design — 2026-10-29
 
 The October skill audit (PR 22, [results](skill-audit-results.md)) became a
 skill of its own. The maintainer asked for a manually run skill that does two
@@ -7,9 +44,9 @@ check on skills made by Anthropic's skill-creator, fixing what they get wrong.
 
 ## Design
 
-- **One pass, no modes.** Scope defaults to every installed skill plus the
-  repository's `skills/`. A skill fresh from skill-creator is checked because
-  it is in scope, by the same rules as everything else.
+- **Scope** (until 2026-12-21, see above). One pass covered every installed skill
+  plus the repository's `skills/`. A skill fresh from skill-creator is checked
+  because it is in scope, by the same rules as everything else.
 - **Manual only, on both hosts.** `disable-model-invocation: true` in the
   frontmatter (Claude Code) and `policy.allow_implicit_invocation: false` in
   `agents/openai.yaml` (Codex). The packaging check now accepts that one extra
@@ -158,7 +195,7 @@ An earlier attempt was run with a Bash allowlist that rejected the agent's first
 compound command. The agent then had no Bash, checked the lint rules by
 reading, marked the script results NOT RUN, and still found the collision.
 
-With no folder named, the audit still covers everything installed. Editing
+`/skill-audit collection` covers everything installed. Editing
 remains limited to the scope.
 
 ## Limits

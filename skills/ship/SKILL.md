@@ -12,33 +12,47 @@ description: >-
 
 # Ship
 
-Take completed work through the project's authorized release path and verify the changed behavior where users receive it. Establish the intended branch, channel, package version or deployment from the request and repository. A PR-only or local-only limit still applies. Required approvals, protections, spend limits and credentials remain under their existing owners.
+Release finished work through the project's own path, then see it working for users. "PR only" and "do not deploy" are limits.
 
-## Publish the scoped change
+A release request covers the normal commit, push, pull request, merge and configured publication. Ask first for destructive migrations, unexpected destinations, production rollbacks or bypassing a protection. Approvals, spending limits and credentials stay with their owners.
 
-Inspect outgoing commits, staged and unstaged changes. From the repository root, run `node "<installed-skill-directory>/scripts/scan-release.mjs" <release-target>`. Review reported hits and untracked files that will ship. If the scanner is unavailable, inspect the same release diff and disclose the limitation. Preserve unrelated changes, the user's index and existing commit history.
+## 1. Check what is going out
 
-Run the project's required checks, integrate using its branch or merge queue conventions, and publish through the configured path. An explicit release request authorizes the normal commit, push, PR, merge and configured publication for that destination. Destructive migrations, unexpected destinations, production rollbacks and bypassing protections require separate authority. A clean working tree may have outgoing commits or a release in progress. If there is genuinely nothing to release, report the observed state.
+Read outgoing commits and uncommitted changes. Commit only this release's files, by name; leave the index and history alone. If nothing needs releasing, say so. Run required checks and:
 
-Track the actual merged or published revision. Match required CI to the revision it checked, including a provider's verified merge-result mapping where applicable. Check the target's state before retrying a release that may already have succeeded. Diagnose failures from the logs and repair within scope. Retain the existing limit of four corrective attempts per invocation and one evidence-supported infrastructure retry. Continue watching an authorized run through completion while the host is available.
+```sh
+node "<installed-skill-directory>/scripts/scan-release.mjs" <remote>/<release-branch>
+```
 
-## Verify the destination
+Use the published branch, such as `origin/main`, never a local one. Judge every hit; clean means only that no known pattern matched. If a commit carries a credential, even one removed later, do not push: have it rotated and ask before rewriting commits. `SCAN UNAVAILABLE` or `NOT COVERED` is not clean: fix the branch, or inspect the diff and say so.
 
-- For an **application**, confirm the serving revision and exercise the changed live flow, using authorized authentication and a browser when the behavior requires it.
-- For a **package or artifact**, confirm the registry, channel, version, and provenance or digest. Exercise the published artifact from an isolated consumer.
-- For a **repository release**, confirm integration at the requested remote ref and exercise the published change. An installable skill calls for a consumer install check, and rendered documentation calls for inspecting the delivered result.
+If saved data is written or read differently, run `scripts/replay-data.mjs` as its header explains. If the live version is unknown, ask. Never alter old data to pass. `CHANGED` needs the owner's decision before publishing. Pass a skipped or `NOT PROVEN` replay to `--unchecked`.
 
-Reuse a valid check against the same inputs, environment, and affected behavior. Verify can supply a project-owned command. Preserve any required independent review. Give CTO, Checklist, or the existing release record a reference to the same evidence. A passing local check alone cannot establish an external release.
+## 2. Start the watcher, then publish
+
+For a PR-only request, do not start the watcher. Open the PR and report `Live: not yet - PR is open` with its CI state.
+
+Otherwise, write a command that tests the change where users get it and prints what it saw: exit 0 works, 1 fails. For a package or repository, test the published copy in a clean folder. Keep credentials out of commands. **Before** publishing, start in the background:
+
+```sh
+node "<installed-skill-directory>/scripts/watch-release.mjs" --target app --branch main --sha <commit> \
+  --check "<command>" --rev "<prints the live commit>"
+```
+
+To merge a PR, pass `--pr <number>` instead of `--sha`. The script's header lists other options. Heed warnings before `Ready`, then push, merge or deploy.
+
+Stay until it exits, asking nothing meanwhile, then follow its `Agent next` line. Retry with a new watch, only if the release did not already succeed. After three failed attempts at one problem, stop and say so.
+
+Afterwards, fast-forward the local release branch if safe, remove worktrees you made and, after a GitHub PR, offer branch auto-delete once.
 
 ## Required final step on every invocation
 
-When preparing your final response, always build a [JSON receipt](references/release-evidence.md) even without a release record. Pipe it to the helper on stdin. Never write the receipt inside the repository or commit it.
+End with these three lines, from the watcher if it ran:
 
-```sh
-node "<installed-skill-directory>/scripts/validate-proof.mjs" --evidence -
+```text
+Live: <yes, no or not yet> - <why>
+You need to do: <action, or nothing>
+Not proven: <what, or nothing>
 ```
 
-- Use actual check results, destination readback, assertions, sources and verification time. Refresh mutable destinations for current status. If CI is absent, give the reason in `ci.notConfigured` and the configuration source in `ci.evidence`.
-- If blocked or interrupted, supply `blocked` with `stage`, `reason`, `evidence` and `next`, plus the top-level `revision` (`null` before a release commit). Respect interruptions and report the last verified step.
-
-For PR-only handoffs, identify the PR and any outstanding publication. End your final response with exactly one line copied verbatim from the helper, either `SHIP PROOF` (exit 0) or `SHIP BLOCKED` (exit 2).
+Write `Live: yes` only if the watcher exited 0 for this release. Mark hand checks as not machine-checked.

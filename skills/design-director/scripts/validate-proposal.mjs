@@ -20,6 +20,8 @@ const DOMAINS = new Set([
 ]);
 const RESOLUTIONS = new Set(['not_applicable', 'preserve', 'create', 'amend']);
 const HASH = /^[a-f0-9]{64}$/u;
+// ' Floor.x' names the floor to a reader, so it must not slip past a case or space.
+const isFloor = (id) => String(id ?? '').trim().toLowerCase().startsWith('floor.');
 
 function fail(path, message) {
   throw new Error(`${path}: ${message}`);
@@ -118,7 +120,7 @@ function clause(value, path) {
     'confidence', 'evidence', 'verification', 'revisit_triggers',
   ], path);
   text(input.clause_id, `${path}.clause_id`);
-  if (input.clause_id.startsWith('floor.')) fail(`${path}.clause_id`, 'product clauses cannot amend the universal floor');
+  if (isFloor(input.clause_id)) fail(`${path}.clause_id`, 'product clauses cannot amend the universal floor');
   oneOf(input.domain, DOMAINS, `${path}.domain`);
   oneOf(input.lifecycle, LIFECYCLES, `${path}.lifecycle`);
   text(input.statement, `${path}.statement`);
@@ -145,7 +147,7 @@ function changeSet(value, path) {
     exact(operation, ['operation', 'clause_id', 'replaces_clause_id'], operationPath);
     oneOf(operation.operation, new Set(['add', 'replace', 'retire']), `${operationPath}.operation`);
     text(operation.clause_id, `${operationPath}.clause_id`);
-    if (operation.clause_id.startsWith('floor.') || String(operation.replaces_clause_id ?? '').startsWith('floor.')) fail(operationPath, 'cannot amend universal floor');
+    if (isFloor(operation.clause_id) || isFloor(operation.replaces_clause_id)) fail(operationPath, 'cannot amend universal floor');
     if (operation.replaces_clause_id !== null) text(operation.replaces_clause_id, `${operationPath}.replaces_clause_id`);
     if (operation.operation === 'add' && operation.replaces_clause_id !== null) fail(`${operationPath}.replaces_clause_id`, 'add operations cannot replace a clause');
     if (operation.operation === 'replace' && operation.replaces_clause_id !== operation.clause_id) fail(`${operationPath}.replaces_clause_id`, 'replace operations must preserve and replace the same stable clause id');
@@ -240,13 +242,13 @@ function main() {
     console.log(USAGE);
     return;
   }
-  if (!path) {
+  if (!path || process.argv.length > 3) {
     console.error(USAGE);
     process.exit(2);
   }
   try {
     validateDesignResolution(JSON.parse(readFileSync(path, 'utf8')));
-    console.log(`PASS ${path} conforms to design_resolution.v1`);
+    console.log(`PASS ${path} conforms to design_resolution.v1 (format only; not proof that the design was rendered, seen or approved)`);
   } catch (error) {
     console.error(`FAIL ${error instanceof Error ? error.message : String(error)}`);
     process.exit(1);

@@ -9,6 +9,9 @@ principles reference gained a table of contents, and the practices reference now
 names the principles reference in prose instead of linking it, so every
 reference is reached from SKILL.md.
 
+Since 2026-12-21 the user picks a new or replaced look from rendered options and
+the JSON record is optional. This reverses the checkpoint rejection under Intent.
+
 ## Human-factors laws and principles
 
 The design principles reference synthesizes Hick's Law, Fitts's Law, Jakob's

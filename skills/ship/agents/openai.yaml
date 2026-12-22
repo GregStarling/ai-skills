@@ -1,4 +1,4 @@
 interface:
   display_name: "Ship"
-  short_description: "Take completed work through a verified release"
-  default_prompt: "Use $ship to release the current changes and verify the published result."
+  short_description: "Release finished work and see it live"
+  default_prompt: "Use $ship to release the current changes, watch CI and the live result, and tell me whether it is live."

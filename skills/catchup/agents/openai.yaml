@@ -1,4 +1,4 @@
 interface:
   display_name: "Catchup"
-  short_description: "Get a concise briefing on the current project"
-  default_prompt: "Use $catchup to brief me on this project, unfinished work, and next steps without changing anything."
+  short_description: "Sync safely and see what is still open"
+  default_prompt: "Use $catchup to sync this checkout safely and tell me what is still open. Do not start any work."

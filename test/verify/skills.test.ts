@@ -33,8 +33,9 @@ const cases: [string, () => unknown, string][] = [
   ['missing documented helper', () => append(skill, 'Run `node <skill-folder>/scripts/missing.mjs`.'), 'Missing copied reference: scripts/missing.mjs'],
   ['retired consumer', () => mkdirSync(path('skills/delegate')), 'Retired skill must be absent: delegate'],
   ['retired maintainer', () => mkdirSync(path('skills/refresh-models')), 'Retired skill must be absent: refresh-models'],
+  ['retired Impact', () => mkdirSync(path('skills/impact')), 'Retired skill must be absent: impact'],
   ['orphan cycle', () => append('skills/cto/orphan.md', '[Self](orphan.md)'), 'Unreachable consumer guidance: orphan.md'],
-  ['removed link', () => edit('skills/cto/SKILL.md', /\[escalation guide\]\(references\/escalation.md\)/, 'guide'), 'Unreachable consumer guidance: references/escalation.md'],
+  ['removed link', () => edit(skill, /\]\(references\/worker-handoff.md\)/, ']'), 'Unreachable consumer guidance: references/worker-handoff.md'],
   ['nonexecutable direct command', () => {
     mkdirSync(path('skills/orchestrator/scripts'), {recursive:true});
     writeFileSync(path('skills/orchestrator/scripts/check.sh'), '#!/bin/sh\nexit 0\n', {mode:0o644});
@@ -42,7 +43,7 @@ const cases: [string, () => unknown, string][] = [
   }, 'Direct invocation requires executable'],
   ['broken syntax', () => append('skills/skill-audit/scripts/inventory.mjs', 'const broken = ;'), 'Invalid syntax: skill-audit/scripts/inventory.mjs'],
   ['missing import', () => append('skills/skill-audit/scripts/inventory.mjs', "import './absent.mjs';"), 'Missing consumer import: ./absent.mjs'],
-  ['escaping import', () => append('skills/skill-audit/scripts/inventory.mjs', "import '../../cto/scripts/validate-ledger.mjs';"), 'External consumer import: ../../cto'],
+  ['escaping import', () => append('skills/skill-audit/scripts/inventory.mjs', "import '../../checklist/scripts/compare.mjs';"), 'External consumer import: ../../checklist'],
   ['fake builtin', () => append('skills/skill-audit/scripts/inventory.mjs', "import 'node:nonexistent';"), 'Unknown Node builtin'],
   ['symlinked skill', () => symlinkSync(path('skills/focus'), path('skills/alias'), 'dir'), 'Symlink in skills'],
   ['hidden file omitted from digest', () => append('skills/cto/.env', 'example'), 'Hidden file excluded'],

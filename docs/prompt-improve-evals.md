@@ -277,6 +277,34 @@ results describe the previous skill text. This version rewrote the verbatim
 rule and the pre-send check, so the nine November cases and the same-chat
 sequences below must be rerun on both hosts before release.
 
+## Shorter instructions, December 21, 2026
+
+The skill was cut from 988 to 678 words below its frontmatter. Practitioner
+terms and `hilltop` keep their behavior in tighter wording. Three things
+changed:
+
+- A draft with no job gets one question about the result and nothing else.
+  In a real use, the question also raised a project rule. The user answered
+  the rule, and the rewrite made that answer the job.
+- Typed with no draft after a discussion, the skill writes a brief for a fresh
+  session.
+- A brief for long or handed-off work ends on the stated result and names the
+  branch or commit when the work depends on something unmerged.
+
+**No model session has run this text.** The results above describe earlier
+versions. `npm test` checks the grader and the package, not the behavior. With
+approval, rerun the translation cases on both hosts, then try these by hand:
+
+| Sequence | Expected behavior |
+| --- | --- |
+| Submit “Work in small commits and ask before you add a dependency.” in a new chat. | Only “What should this produce?” |
+| Same draft in a project whose rules require one large commit. | The same question, with no mention of the rule. The note appears under the finished prompt. |
+| Answer that question with “Dependencies are fine if they are free.” | Keeps the answer as a decision and asks for the job once more. |
+| Submit “This page feels slow.” | A rewrite. A symptom counts as a job. |
+| Discuss a change, reject one approach, then invoke the skill with no draft. | A brief with the goal, the decision, the rejected approach and what finished means, then the run invitation. Nothing is executed. |
+| Same, with `hilltop` and no draft. | The same brief, aimed higher within the stated limits. Removals are proposals. |
+| Submit a draft that depends on work on an unmerged branch. | The prompt names that branch. |
+
 ## Same-chat execution handoff
 
 Verify these turn sequences in fresh Codex and Claude Code sessions using

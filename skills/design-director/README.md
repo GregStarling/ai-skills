@@ -1,15 +1,13 @@
 # Design Director
 
-## Give Your Agent Design Judgment It Has to Defend.
+## See It Before You Choose It.
 
-An interface needs a reason for its choices. Design Director grounds decisions
-in the product's users, jobs, existing behavior, and observed outcomes. It turns
-that evidence into an explicit design direction, with unknowns kept visible.
+Ask for a new look and you get your current screen beside two or three rendered
+options, one recommendation and one question. The agent waits for your answer,
+builds one real screen, and lets you try it before the look spreads.
 
-A mandatory floor protects accessibility, truthfulness, user autonomy, recovery,
-and platform integrity. Nineteen design principles guide the work. Product-specific
-clauses record the direction and the evidence behind it; strong new evidence can
-change those clauses without weakening the floor.
+Small refinements skip all that: the agent makes the change and shows you before
+and after.
 
 ## Install
 
@@ -18,60 +16,63 @@ npx skills add GregStarling/ai-skills --skill design-director --agent codex clau
 ```
 
 Run from your project; add `--global` for personal installation. Or copy this
-complete folder into your agent's skill directory. Node.js 18+ runs the bundled
-validator, which has no package dependencies. No repository build or external
-constitution service is needed for standalone use.
+complete folder into your agent's skill directory. The skill is instructions; it
+renders with whatever browser tool your agent already has. Node.js 18+ is needed
+only for the optional design record.
 
 ## Use
 
-- Codex: `$design-director analyze the onboarding flow`
-- Claude Code: `/design-director evaluate the implemented dashboard`
-- Derive a direction when none exists; analyze a conflict; evaluate a built
-  artifact; or propose an evidence-backed amendment.
+- Claude Code: `/design-director make the billing page feel modern`
+- Codex: `$design-director tighten the spacing on the settings page`
 
-The skill reads only the guidance needed for the route. It distinguishes a
-problem in the implementation, a problem in content or data, and evidence that
-the design direction itself needs to change.
+| You ask for | You get |
+| --- | --- |
+| A new screen, layout change or restyle | Today plus 2-3 options, then a wait for your pick |
+| A small improvement | The change, with before and after |
+| A look you already drew, described or approved | One real screen built to match |
+| A design question or review | A plain answer from the real screen; nothing is changed |
 
-Each pass returns one `design_resolution.v1` artifact. The bundled validator
-checks its structure and encoded evidence requirements. Passing validation does
-not prove that the evidence is true or that the design works; rendered and
-behavioral verification remain part of the design workflow.
+Reply with a letter, or something like "B, but tighter". Say "you decide" and the
+agent chooses, and labels the choice as its own. If nobody can answer, it returns
+the options and waits. A pick approves the look, not publishing or deploying.
 
-Invoke the validator using its installed path, for example after a project
-installation for Codex:
+Every option must stay accessible, honest and recoverable. Once you keep a look,
+the agent saves up to ten plain rules in your project's design doc or agent
+instructions, if edits are allowed, including what you rejected and why.
+
+## Limits
+
+If the agent has no way to render, it says so and gives you files to open. Pictures
+do not prove a design works for your users; that is why you try one real screen
+first. No claim is made that this improves design quality by any measured amount.
+
+## Works with other skills
+
+CTO can use it before building a new or replaced screen, and Ship can release the
+result when you ask. Neither is required.
+
+## Optional design record
+
+Ask for `design_resolution.v1` if a host or tool needs a structured record of the
+decision. The validator checks its format and encoded evidence rules, for example
+after a Codex project install:
 
 ```sh
 node .agents/skills/design-director/scripts/validate-proposal.mjs design-resolution.json
 ```
 
 For a Claude-only project install, use `.claude/skills/design-director/` instead.
-Personal installs require their actual installed path. The proposal file belongs
-to the project, not the installed skill folder.
-
-## Composition and scope
-
-Design Director owns design reasoning and its evidence contract. CTO can include
-that work in a larger plan, and Ship can handle a separately authorized release.
-No companion is required.
-Use their actual installed instructions; this bundle does not pin model names or
-change host permissions.
-
-Standalone resolutions are **advisory**. This skill does not supply a durable
-constitution store or invent adoption events, stored revision identities, or
-persistence claims. A host runtime can provide those capabilities separately.
+A pass does not show that the evidence is true or that anyone rendered, saw or
+approved the design. Without a host that stores records, it is advisory.
 
 ## Source and migration
 
-Imported from [GregStarling/design-director](https://github.com/GregStarling/design-director/tree/fdde87494b4f6ccefc6cce9ebff6c7c396cb459d).
-The validator, reference guidance, and host metadata are preserved. Installation
-docs use the collection's installer; the original custom installer is not needed.
-The [MIT license](LICENSE) travels with this complete skill folder, and the
-[source ledger](references/source-ledger.md) retains its conceptual lineage.
+Imported from [GregStarling/design-director](https://github.com/GregStarling/design-director/tree/fdde87494b4f6ccefc6cce9ebff6c7c396cb459d)
+and since rewritten around the user's pick. The [MIT license](LICENSE) travels with
+this folder, and the [source ledger](references/source-ledger.md) keeps its lineage.
 
-An existing manual or old-installer copy should be backed up outside the host's
-discovery folders before replacing the complete folder. Confirm the loaded source
-in a fresh session. This migration does not uninstall the old copy or archive
-the original repository.
+Earlier versions returned a JSON record every time and chose without asking. If you
+relied on that record, ask for `design_resolution.v1` by name. Back up an older copy
+outside your agent's skill folders before replacing it, then start a fresh session.
 
-[Canonical instructions](SKILL.md) · [Resolution contract](references/contract.md)
+[Canonical instructions](SKILL.md) · [Record contract](references/contract.md)
