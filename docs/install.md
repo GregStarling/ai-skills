@@ -10,20 +10,20 @@ needs Git 2.40 or newer. Verify's page check uses the project's own Playwright. 
 
 ## Install from your project
 
-With Node.js 22.20+ LTS or a newer LTS release and npm, run the following command from your project.
-It copies all fifteen consumer skills for Codex and Claude Code from the downloaded
-package. Run it outside this library checkout. The initial download needs network
-access or a populated npm cache. The copy step uses no separate repository fetch.
+With Git, Node.js 22.20+ LTS or a newer LTS release and npm, run the following command from your project.
+It downloads this repository and copies all fifteen consumer skills for Codex and Claude Code.
+Run it outside this library checkout. It needs network access. npm 12 and later refuse to install
+from GitHub without `--allow-git=root`. Earlier versions work with or without it.
 The full collection includes Verify, which also updates your personal Claude instructions.
 
 ```sh
-npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills
+npx --yes --allow-git=root github:GregStarling/ai-skills
 ```
 
 Pass skill names to install a subset. To make Repo Audit available in every project for both Codex and Claude Code, run
 
 ```sh
-npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --global repo-audit
+npx --yes --allow-git=root github:GregStarling/ai-skills --global repo-audit
 ```
 
 Start a fresh session and ask “Audit this repo for bugs our checks could miss,” or invoke
@@ -34,7 +34,7 @@ Its folder includes the [MIT notice](../skills/repo-audit/LICENSE) from Dietrich
 For a personal install of just Verify for Claude Code, run
 
 ```sh
-npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --global --agent claude-code verify
+npx --yes --allow-git=root github:GregStarling/ai-skills --global --agent claude-code verify
 ```
 
 Whenever the installer installs Verify for Claude Code, it adds the following line to
@@ -168,13 +168,15 @@ See the [skill overview](../skills/design-director/README.md#source-and-migratio
 
 ## Update or remove
 
-**Bundled installer.** Rerun the same command to update. Each installed skill
+**Bundled installer.** Rerun the same command to update. Earlier versions of this guide
+used an address ending in `archive/main.tar.gz`. Use the command below instead: npm can keep
+reusing that old download and report `Already installed`, and npm 12 refuses it. Each installed skill
 is overwritten with the downloaded version, and the installer reports `Updated`
 for each one it replaced. Keep the original host and scope flags. For example,
 to update only the project Codex copy of CTO, run
 
 ```sh
-npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills --agent codex cto
+npx --yes --allow-git=root github:GregStarling/ai-skills --agent codex cto
 ```
 
 Updating deletes local changes and obsolete files in each selected skill, so

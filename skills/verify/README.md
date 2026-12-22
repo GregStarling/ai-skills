@@ -11,7 +11,7 @@ works, what was unexpected, what you need to do and what was not proven.
 ## Install and use
 
 ```sh
-npx --yes --package=https://github.com/GregStarling/ai-skills/archive/main.tar.gz install-ai-skills verify
+npx --yes --allow-git=root github:GregStarling/ai-skills verify
 ```
 
 For Claude Code, the installer adds the Verify instruction to your personal
